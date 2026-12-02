@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Relay | A voice assistant for Galaxy Watch</title>
+<meta name="description" content="Relay is a voice assistant for Galaxy Watch 4 and newer. Press Home, say what you want, and a timer, alarm, reminder or note is set about half a second after you stop talking." />
+<meta property="og:title" content="Relay | A voice assistant for Galaxy Watch" />
+<meta property="og:description" content="Press Home, say it, it's done. Timers, alarms, reminders and notes in half a second. Questions answered by an AI that never claims it did something it didn't." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://naresh-ai.com/relay/" />
+<meta property="og:image" content="https://naresh-ai.com/relay/poster.jpg" />
+<meta name="theme-color" content="#060B22" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0B1437;--deep:#060B22;--paper:#EFEBE0;--marker:#FFE34D;--volt:#5C85FF;--steel:#9AA6D1;--line:rgba(160,178,255,.16);
+--display:'Bricolage Grotesque','Avenir Next Condensed','Helvetica Neue',Arial,sans-serif;--text:'Newsreader','Iowan Old Style',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(40% 40% at 75% 8%,rgba(92,133,255,.28),transparent 70%),radial-gradient(40% 40% at 10% 60%,rgba(126,84,255,.18),transparent 70%),var(--deep);color:var(--paper);font-family:var(--text);font-size:clamp(18px,1.3vw,21px);line-height:1.62;-webkit-font-smoothing:antialiased}
+::selection{background:var(--marker);color:var(--deep)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--marker);outline-offset:4px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,56px);font-family:var(--display);font-weight:600}
+header a{text-decoration:none}
+header .back{color:var(--steel);font-weight:500;font-size:16px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.02}
+h1{font-size:clamp(52px,9vw,120px);font-weight:800;margin:6vh 0 24px}
+h1 em{font-style:normal;color:var(--marker)}
+h2{font-size:clamp(34px,5vw,58px);font-weight:700;margin-bottom:28px}
+h3{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.lede{max-width:34em;font-size:clamp(20px,1.7vw,26px);color:var(--paper)}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin:32px 0 0;align-items:center}
+.btn{font-family:var(--display);font-weight:700;font-size:18px;padding:16px 28px;border-radius:60px;background:var(--marker);color:var(--deep);text-decoration:none;display:inline-block}
+.btn.off{background:transparent;color:var(--steel);border:2px dashed var(--line);cursor:default}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding-bottom:80px}
+video{width:100%;max-width:380px;aspect-ratio:9/16;border-radius:28px;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px var(--line);justify-self:center}
+section.sec{padding:80px 0;border-top:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px}
+.nums strong{display:block;font-family:var(--display);font-size:clamp(44px,6vw,72px);font-weight:800;color:var(--marker);line-height:1}
+.nums span{display:block;margin-top:10px;color:var(--steel);font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{padding:26px;border:1px solid var(--line);border-radius:18px;background:rgba(11,20,55,.55)}
+.card p{color:var(--steel);font-size:18px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.tools span{font-family:var(--display);font-weight:600;padding:10px 20px;border-radius:40px;border:1px solid rgba(160,178,255,.35);background:rgba(11,20,55,.7)}
+.shots{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px}
+.shots figure{width:180px}
+.shots img{width:180px;height:180px;border-radius:50%;box-shadow:0 0 0 6px #1b2552,0 0 0 8px #3a4a8f;display:block}
+.shots figcaption{font-family:var(--display);color:var(--steel);font-size:15px;text-align:center;margin-top:16px}
+.note{margin-top:28px;color:var(--steel);font-size:17px;max-width:38em}
+footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--steel);font-size:16px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.nums{grid-template-columns:1fr}.cards{grid-template-columns:1fr}video{max-width:320px}}
+@media(prefers-reduced-motion:reduce){video{display:block}}
+</style>
+</head>
+<body>
+<header><a href="/">Naresh R</a><a class="back" href="/">← naresh-ai.com</a></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Press Home.<br>Say it.<br><em>It's done.</em></h1>
+    <p class="lede">Relay is a voice assistant for Galaxy Watch 4 and newer. Ask for a timer and it's running about half a second after you stop talking. Ask it a question and you get the answer on your wrist, out loud.</p>
+    <div class="btns">
+      <span class="btn off" aria-disabled="true">Store link coming soon</span>
+      <a class="btn" style="background:transparent;color:var(--paper);border:2px solid var(--line)" href="mailto:rnaresh23032003r@gmail.com?subject=Relay%20early%20access">Get early access</a>
+    </div>
+  </div>
+  <video src="relay-demo.mp4" poster="poster.jpg" controls playsinline muted loop preload="metadata" aria-label="Relay demo: setting a timer and asking a question on a Galaxy Watch"></video>
+</div>
+
+<div class="wrap">
+<section class="sec">
+  <h2>Quick is the whole point</h2>
+  <div class="nums">
+    <div><strong>0.5 s</strong><span>from the end of your sentence to a timer, alarm, reminder or stopwatch actually happening. Measured on a Galaxy Watch4.</span></div>
+    <div><strong>~2 s</strong><span>to the first spoken words when you ask a real question, on Wi-Fi.</span></div>
+    <div><strong>1.4 s</strong><span>cold start. Pressing Home brings it up in about a fifth of a second once it's warm.</span></div>
+  </div>
+  <p class="note">The simple commands never wait for an AI. Relay recognises "set a ten minute timer" on the watch itself and just does it. Only open-ended questions go to a language model.</p>
+</section>
+
+<section class="sec">
+  <h2>It only says "done" when it's done</h2>
+  <p class="lede">Most assistants will happily tell you the volume is changed when it isn't. Relay can't. Every action returns a real result from the watch, and a reply that claims "timer set" without one gets replaced with an honest "I can't do that from the watch yet."</p>
+  <div class="cards" style="margin-top:32px">
+    <article class="card"><h3>Checked, not assumed</h3><p>A timer is confirmed only if an alarm actually exists. A reminder with no time says it was saved to your inbox, not that it will ring.</p></article>
+    <article class="card"><h3>Hands-free follow-ups</h3><p>After it answers, Relay keeps listening for six seconds. Say the next thing without touching the screen. It ignores its own voice and gives up quietly if you stay silent.</p></article>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>13 things it can do on the watch</h2>
+  <div class="tools">
+    <span>Timers</span><span>Alarms</span><span>Reminders</span><span>Stopwatch</span><span>Notes</span><span>Search notes</span><span>Volume</span><span>Heart rate</span><span>Battery</span><span>Time and date</span><span>Smart home</span><span>Cancel timers</span>
+  </div>
+  <div class="shots">
+    <figure><img src="shot-listening.jpg" alt="Relay listening"><figcaption>Listening</figcaption></figure>
+    <figure><img src="shot-answer.jpg" alt="Relay speaking an answer"><figcaption>Answering</figcaption></figure>
+    <figure><img src="shot-time.jpg" alt="Relay showing the time"><figcaption>Done</figcaption></figure>
+  </div>
+  <p class="note">Press Home or tap the tile and it opens straight to listening, no menus. It runs on Wi-Fi.</p>
+</section>
+
+<section class="sec">
+  <h2>Yours, and asks first</h2>
+  <div class="cards">
+    <article class="card"><h3>Consent before anything runs</h3><p>On first launch Relay shows what it sends where, and nothing happens until you agree. Then it helps you make it your watch's default assistant instead of Bixby.</p></article>
+    <article class="card"><h3>Your notes stay on the watch</h3><p>Cloud sync exists but it's off until you turn it on. Heart-rate readings and notes only leave the watch when you ask a question that needs them.</p></article>
+  </div>
+</section>
+</div>
+</main>
+<div class="wrap"><footer>Relay is built by <a href="/">Naresh R</a>. Currently in testing on Galaxy Watch4. The store listing isn't live yet, so for now it's early access by email.</footer></div>
+</body>
+</html>
