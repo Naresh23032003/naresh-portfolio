@@ -1,645 +1,717 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Naresh R | AI agents and retrieval systems, built inside your environment</title>
-<meta name="description" content="Naresh R is a forward deployed engineer who builds AI agents and verifiable retrieval systems inside the client's own environment: an Azure tenant, or hardware with no internet at all." />
-<meta property="og:title" content="Naresh R | AI that works inside your walls" />
-<meta property="og:description" content="AI agents and verifiable retrieval systems, built and run inside the client's own environment." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://naresh-ai.com/" />
-<meta name="theme-color" content="#060B22" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1437'/%3E%3Crect x='7' y='9' width='18' height='3' fill='%23EFEBE0'/%3E%3Crect x='7' y='15' width='18' height='3' fill='%23FFE34D'/%3E%3Crect x='7' y='21' width='11' height='3' fill='%23EFEBE0'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<title>Naresh R · AI agents you can check</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Naresh R, applied AI engineer in Chennai. Agents that prove what they did, retrieval that abstains, and research on how parallel search agents share capacity. Every claim links to its evidence.">
+<link rel="canonical" href="https://naresh-ai.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://naresh-ai.com/">
+<meta property="og:title" content="Naresh R · AI agents you can check">
+<meta property="og:description" content="Run an incident through my agents, watch retrieval cite or abstain, and check every claim against its evidence.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121212'/%3E%3Cpath d='M8 17l5 5 11-13' fill='none' stroke='%23ffe600' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Naresh R","url":"https://naresh-ai.com/","jobTitle":"Applied AI engineer","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Madras"},{"@type":"CollegeOrUniversity","name":"Birla Institute of Technology and Science, Pilani"}],"sameAs":["https://github.com/Naresh23032003","https://linkedin.com/in/naresh23","https://orcid.org/0009-0000-0735-2066"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --navy:#0B1437;
-    --deep:#060B22;
-    --paper:#EFEBE0;
-    --marker:#FFE34D;      /* highlighter: cited things, and things you can press */
-    --volt:#5C85FF;        /* light behind the glass */
-    --steel:#9AA6D1;
-    --line:rgba(160,178,255,.16);
-    --display:'Bricolage Grotesque','Avenir Next Condensed','Helvetica Neue',Arial,sans-serif;
-    --text:'Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif;
-    --pad:clamp(20px,5vw,76px);
-    --col:560px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{
-    background:var(--deep);color:var(--paper);
-    font-family:var(--text);font-size:clamp(17px,1.25vw,20px);line-height:1.62;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
-  }
-  ::selection{background:var(--marker);color:var(--deep)}
-  a{color:inherit}
-  :focus-visible{outline:2px solid var(--marker);outline-offset:4px;border-radius:2px}
-
-  /* atmosphere: two slow lights and a film grain, all behind the particles */
-  .air{position:fixed;inset:-20%;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(38% 42% at 72% 34%,rgba(92,133,255,.30),transparent 70%),
-      radial-gradient(34% 38% at 18% 78%,rgba(126,84,255,.20),transparent 70%),
-      radial-gradient(60% 60% at 50% 50%,var(--navy),var(--deep) 75%);
-    animation:drift 26s ease-in-out infinite alternate}
-  @keyframes drift{to{transform:translate3d(-4%,3%,0) scale(1.08)}}
-  .grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-  #scene{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
-  #scene.on{opacity:1}
-  #caption{position:fixed;z-index:2;right:0;bottom:6vh;width:50vw;text-align:center;
-    font-family:var(--display);font-size:15px;font-weight:500;color:var(--steel);
-    font-variant-numeric:tabular-nums;pointer-events:none;transition:opacity .45s ease}
-  #caption b{color:var(--marker);font-weight:600}
-  #rail{position:fixed;z-index:6;right:14px;top:22vh;bottom:22vh;width:2px;background:var(--line);border-radius:2px;pointer-events:none}
-  #rail i{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--marker);transform-origin:top;transform:scaleY(0);border-radius:2px;box-shadow:0 0 12px rgba(255,227,77,.7)}
-
-  header.bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:18px var(--pad);font-family:var(--display);font-size:16px;transition:background .3s ease,box-shadow .3s ease}
-  header.bar.stuck{background:rgba(6,11,34,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-  .who{font-weight:700;letter-spacing:-.01em;text-decoration:none}
-  .bar nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
-  .bar nav a{text-decoration:none;color:var(--steel);transition:color .2s}
-  .bar nav a:hover{color:var(--paper)}
-  .bar nav a.mail{color:var(--deep);background:var(--marker);padding:8px 16px;border-radius:4px;font-weight:600}
-  .bar nav a.mail:hover{background:#fff08a}
-  @media(max-width:700px){.bar nav a.opt{display:none}}
-
-  main{position:relative;z-index:4}
-  .wrap{padding-left:var(--pad);padding-right:var(--pad)}
-  .col{max-width:var(--col)}
-  h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.02}
-  h1{font-size:clamp(50px,8.6vw,138px);line-height:.9;letter-spacing:-.045em}
-  h2{font-size:clamp(34px,5vw,76px);letter-spacing:-.035em;line-height:.98}
-  h3{font-size:clamp(21px,1.9vw,27px);letter-spacing:-.015em;line-height:1.15}
-  p{max-width:34em}
-  .dim{color:var(--steel)}
-
-  /* lines that rise out of a mask */
-  .ln{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
-  .ln > span{display:block;transform:translateY(112%);transition:transform 1.1s cubic-bezier(.16,.84,.24,1)}
-  .ready .hero .ln > span,.rise.in .ln > span{transform:none}
-  .ln:nth-child(2) > span{transition-delay:.09s}.ln:nth-child(3) > span{transition-delay:.18s}
-  .fade{opacity:0;transform:translateY(20px);transition:opacity 1s ease .35s,transform 1s cubic-bezier(.2,.7,.2,1) .35s}
-  .ready .hero .fade,.rise.in .fade{opacity:1;transform:none}
-  .ready .hero .fade.f2{transition-delay:.5s}
-
-  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:70px}
-  .hero .lede{margin-top:clamp(24px,3vw,40px);max-width:26em;font-size:1.12em}
-  .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:clamp(26px,3vw,40px);font-family:var(--display)}
-  .btn{display:inline-block;background:var(--marker);color:var(--deep);font-weight:650;font-size:17px;padding:15px 26px;border-radius:4px;text-decoration:none;
-    box-shadow:0 0 0 0 rgba(255,227,77,.5);transition:transform .25s ease,box-shadow .35s ease,background .2s}
-  .btn:hover{background:#fff08a;transform:translateY(-2px);box-shadow:0 14px 44px -8px rgba(255,227,77,.55)}
-  .lnk{font-size:17px;font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--steel)}
-  .lnk:hover{text-decoration-color:var(--marker)}
-  .hint{position:absolute;left:var(--pad);bottom:26px;font-family:var(--display);font-size:14px;color:var(--steel);display:flex;gap:10px;align-items:center}
-  .hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--marker),transparent);animation:drop 1.8s ease-in-out infinite}
-  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-  /* giant outlined type sliding past */
-  .tape{overflow:hidden;padding:5vh 0;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(64px,11vw,178px);letter-spacing:-.045em;line-height:1;
-    color:transparent;-webkit-text-stroke:1px rgba(170,186,255,.42);user-select:none}
-  .tape div{display:inline-block;will-change:transform}
-  .tape em{font-style:normal;color:var(--marker);-webkit-text-stroke:0;opacity:.95}
-
-  /* full-screen scenes: text left, the 3D form right */
-  .scene{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:10vh;padding-bottom:10vh}
-  .scene .inner{will-change:opacity,transform}
-  .scene .n{font-family:var(--display);font-weight:600;font-size:15px;color:var(--marker);font-variant-numeric:tabular-nums;margin-bottom:14px}
-  .scene h3{font-size:clamp(30px,3.6vw,54px);letter-spacing:-.03em;line-height:1;max-width:11em}
-  .scene h2{max-width:8.5em}
-  .scene p{margin-top:20px}
-  .sealed{margin-top:22px;padding:14px 16px;border:1px dashed rgba(255,227,77,.45);border-radius:6px;font-size:.92em;color:var(--steel);max-width:30em;background:rgba(6,11,34,.5)}
-  .story-head{padding-top:16vh;padding-bottom:2vh}
-  .story-head p{margin-top:18px}
-
-  .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:6vh}
-  .proof > div{background:rgba(6,11,34,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:clamp(26px,4vw,54px) var(--pad)}
-  .proof strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(52px,7.4vw,118px);letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
-  .proof span{display:block;margin-top:14px;color:var(--steel);max-width:17em;font-size:.95em}
-
-  .sec{padding-top:clamp(90px,15vh,170px);padding-bottom:clamp(40px,7vh,80px)}
-  .sec > h2 + p{margin-top:20px}
-
-  /* glass cards that tilt toward the pointer */
-  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(34px,5vw,60px);max-width:1120px;perspective:1400px}
-  .card{position:relative;padding:clamp(24px,3vw,40px);min-height:250px;border-radius:14px;border:1px solid rgba(170,186,255,.18);
-    background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.015));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .35s;
-    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,227,77,.20),rgba(92,133,255,.14) 40%,transparent 65%)}
-  .card:hover{border-color:rgba(255,227,77,.5)}
-  .card:hover::before{opacity:1}
-  .card svg{position:absolute;top:clamp(20px,3vw,34px);left:clamp(24px,3vw,40px);width:46px;height:46px;stroke:var(--marker);fill:none;stroke-width:1.4;transform:translateZ(40px)}
-  .card h3,.card p{position:relative;transform:translateZ(26px)}
-  .card h3{font-size:clamp(23px,2.3vw,33px);letter-spacing:-.025em;margin-top:70px}
-  .card p{margin-top:12px;color:var(--steel);font-size:.95em}
-
-  .record{margin-top:clamp(30px,4vw,52px);max-width:1000px;font-size:.95em}
-  .record > div{position:relative;display:grid;grid-template-columns:12em 6.5em minmax(0,1fr);gap:clamp(14px,3vw,40px);padding:24px 14px;border-top:1px solid var(--line);align-items:baseline;
-    background:linear-gradient(90deg,rgba(92,133,255,.13),transparent 70%) 0 0/0% 100% no-repeat;transition:background-size .55s cubic-bezier(.2,.7,.2,1)}
-  .record > div:hover{background-size:100% 100%}
-  .record .co{font-family:var(--display);font-weight:700;font-size:1.3em;letter-spacing:-.02em;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-  .record > div:hover .co{transform:translateX(8px)}
-  .record .co small{display:block;font-weight:400;color:var(--steel);font-size:.64em;letter-spacing:0}
-  .record .yr{font-family:var(--display);color:var(--steel);font-variant-numeric:tabular-nums;font-size:.92em}
-
-  .papers{margin-top:clamp(26px,3vw,40px);max-width:880px;list-style:none;font-size:.95em}
-  .papers li{padding:16px 14px;border-top:1px solid var(--line)}
-  .papers cite{font-style:italic}
-  .papers span{display:block;color:var(--steel);font-size:.9em;font-family:var(--display);margin-top:3px}
-
-  .contact{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:14vh;padding-bottom:10vh}
-  .contact h2{font-size:clamp(46px,8vw,128px);letter-spacing:-.045em;line-height:.9;max-width:8em}
-  .contact p{margin-top:26px;max-width:27em}
-  .contact .mailto{display:inline-block;margin-top:30px;font-family:var(--display);font-weight:650;font-size:clamp(20px,2.6vw,36px);letter-spacing:-.02em;text-decoration:none;
-    background:linear-gradient(var(--marker),var(--marker)) 0 100%/100% 4px no-repeat;transition:background-size .25s ease,color .25s;padding:0 2px 8px;word-break:break-all}
-  .contact .mailto:hover{background-size:100% 100%;color:var(--deep)}
-  .else{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-family:var(--display)}
-  footer{padding:26px var(--pad) 40px;font-family:var(--display);font-size:14px;color:var(--steel);position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--line)}
-
-  /* intro curtain and pointer ring are added by script, so the page still works without it */
-  #pre{position:fixed;inset:0;z-index:60;background:var(--deep);display:flex;align-items:flex-end;justify-content:space-between;padding:var(--pad);
-    font-family:var(--display);transition:transform .95s cubic-bezier(.75,0,.2,1)}
-  #pre.gone{transform:translateY(-101%)}
-  #pre b{font-size:clamp(20px,2vw,26px);font-weight:700;letter-spacing:-.02em}
-  #pre span{font-size:clamp(72px,16vw,240px);font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--marker);font-variant-numeric:tabular-nums}
-  #ring{position:fixed;left:0;top:0;z-index:70;width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid var(--paper);border-radius:50%;pointer-events:none;
-    mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s;opacity:0}
-  #ring.big{width:78px;height:78px;margin:-39px 0 0 -39px;background:rgba(239,235,224,.9)}
-
-  @media(max-width:860px){
-    #caption{width:100vw;bottom:auto;top:54vh;font-size:13.5px}
-    #rail{display:none}
-    .hero{justify-content:flex-end;padding-bottom:12vh}
-    .scene{justify-content:flex-end;padding-bottom:9vh}
-    .scene .inner{background:linear-gradient(180deg,rgba(6,11,34,0),rgba(6,11,34,.88) 22%);margin:0 calc(var(--pad)*-1);padding:60px var(--pad) 0}
-    .proof{grid-template-columns:1fr}
-    .cards{grid-template-columns:1fr}
-    .record > div{grid-template-columns:1fr auto;gap:4px 16px}
-    .record > div p{grid-column:1/-1;margin-top:6px}
-  }
-  @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .ln > span,.fade{transform:none!important;opacity:1!important;transition:none!important}
-    .air,.hint i{animation:none}
-    .card,.btn{transition:none}
-  }
+/* VOICE  precise, plain, a little dry: an engineer who shows his working
+   IDEA   an auditor's working paper: every claim carries a tick that points at its evidence, and the machines on the page prove what they did
+   PICTURE an agent flight recorder you can run and approve; then a filing verifier; then a capacity simulator
+   COLOUR white paper, ink, concrete planes; highlighter yellow for verified, audit-pencil red for refusals and ticks, a dark recorder panel
+   TYPE   Hanken Grotesk throughout; Plex Mono only for logs and evidence paths
+   LAYOUT laptop: wide title, recorder band, ruled credentials, then ledgers and explorables; phone: one column in the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#121212,#ecebe6);--mute:light-dark(#5b5b57,#a8a7a0);--rule:light-dark(#d9d9d3,#35342f);--plane:light-dark(#e6e5df,#21201d);--paper:light-dark(#ffffff,#2b2a26);--hi:#ffe600;--red:light-dark(#c8231b,#ff6a5c);--ok:light-dark(#1b6b3a,#5fd08a);--pn:light-dark(#141414,#0b0b0a);--pt:#ecebe6;--pm:#a3a29b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--red)}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px)}
+.mute{color:var(--mute)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="air" aria-hidden="true"></div>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<div id="caption" aria-hidden="true"></div>
-<div id="rail" aria-hidden="true"><i></i></div>
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px)}
+.top .w{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding-block:10px}
+.me{font-weight:700;text-decoration:none;margin-right:auto}
+.tb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);cursor:pointer;font-weight:600}
+.tb svg{width:18px;height:18px}
+.tb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#cnt{font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+.segs{position:relative;display:flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--plane);margin-inline:auto;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.segs::-webkit-scrollbar{display:none}
+.segs a{flex:none;position:relative;z-index:1;display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;white-space:nowrap;transition:color .3s}
+.segs a:hover{color:var(--ink)}
+.segs a[aria-current=true]{color:var(--bg)}
+.thumb{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;background:var(--ink);opacity:0;transition:transform .45s cubic-bezier(.3,1.25,.5,1),width .45s cubic-bezier(.3,1.25,.5,1),opacity .3s}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+.me{margin-right:0}
+@media(max-width:1200px){.lg{display:none}}
+@media(max-width:980px){.segs{order:5;flex:1 1 100%;margin:0;border-radius:12px}.segs a{border-radius:9px}.thumb{border-radius:9px}.me{margin-right:auto}}
+@media(max-width:480px){.tb{padding:0 10px}#cnt{display:none}.segs a{padding:0 12px}}
+</style>
+<header class="top"><div class="w">
+  <a class="me" href="#top">Naresh R</a>
+  <nav class="segs" id="segs" aria-label="Sections"><i class="thumb" id="thumb" aria-hidden="true"></i><a href="#agents" data-s="agents">Agents</a><a href="#retrieval" data-s="retrieval">Retrieval</a><a href="#research" data-s="research">Research</a><a href="#papers" data-s="papers">Papers</a><a href="#products" data-s="products">Products</a><a href="#experience" data-s="experience">Experience</a></nav>
+  <button class="tb" id="askb" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ask</button>
+  <button class="tb" id="chk" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11 l4 4 L17 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Check<span class="lg"> this page</span></span><span id="cnt"></span></button>
+</div><i class="prog" id="prog" aria-hidden="true"></i></header>
 
-<header class="bar" id="bar">
-  <a class="who" href="#top">Naresh R</a>
-  <nav aria-label="Sections">
-    <a class="opt" href="#agents">Agents</a>
-    <a class="opt" href="#build">A build</a>
-    <a class="opt" href="#work">Services</a>
-    <a class="opt" href="#record">Track record</a>
-    <a class="mail" href="mailto:rnaresh23032003r@gmail.com?subject=Project%20enquiry">Email me</a>
-  </nav>
-</header>
-
+<style>
+.hero{padding-block:clamp(28px,3.4vw,52px) 0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(42px,5.2vw,78px)}
+.lede{font-size:clamp(17px,1.35vw,19px);margin:0}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;font-size:15.5px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;background:none;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.docs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-weight:600}
+.docs a{display:inline-flex;align-items:center;min-height:32px;text-decoration-color:var(--rule)}
+.btn:hover{text-decoration:none;box-shadow:0 3px 0 var(--red)}
+.cl{color:inherit;text-decoration:none}
+.checking .cl{cursor:pointer;background:linear-gradient(var(--red),var(--red)) 0 100%/100% 1.5px no-repeat;padding-bottom:1px}
+.checking .cl:hover{background-color:color-mix(in srgb,var(--hi) 45%,transparent)}
+.checking .cl::after{content:attr(data-c);display:inline-block;margin-left:3px;padding-left:15px;font:600 12px/1 "Hanken Grotesk",sans-serif;color:var(--red);vertical-align:super;background:no-repeat 0 50%/13px 13px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 9l4 4 8-11' fill='none' stroke='%23d0261d' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");animation:tk .4s cubic-bezier(.2,.8,.3,1.4) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes tk{from{opacity:0;transform:translateY(-6px) scale(.5)}}
+.checking .cl[data-s=nda]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23d0261d' stroke-width='1.8'/%3E%3Cpath d='M3.5 12.5l9-9' stroke='%23d0261d' stroke-width='1.8'/%3E%3C/svg%3E")}
+.checking .cl[data-s=cv]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 9l4 4 8-11' fill='none' stroke='%23d0261d' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='2.5 2'/%3E%3C/svg%3E")}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background-color:var(--hi);color:#121212}}
+</style>
 <main id="top">
-
-  <section class="hero wrap" data-stage>
-    <h1><span class="ln"><span>AI that works</span></span><span class="ln"><span>inside your</span></span><span class="ln"><span>walls.</span></span></h1>
-    <p class="lede fade">I'm Naresh R, a forward deployed engineer. I build AI agents and retrieval systems inside the client's own environment, whether that's an Azure tenant or a server room with no internet, and I own them from architecture to production.</p>
-    <div class="acts fade f2">
-      <a class="btn" href="mailto:rnaresh23032003r@gmail.com?subject=Project%20enquiry">Email me about a project</a>
-      <a class="lnk" href="#agents">See what I'm building</a>
+<section class="band hero"><div class="w">
+  <div class="hgrid">
+    <h1>I build AI agents you can check.</h1>
+    <div>
+      <p class="lede">Applied AI engineer in Chennai. I <a class="cl" data-c="a">lead engineering on a Microsoft 365 agent for executives</a>, build agents that have to prove what they did, ship retrieval that abstains, and research how parallel search agents share capacity.</p>
+      <div class="acts"><a class="btn solid" href="#agents">See the agents</a><a class="btn" href="#research">Research result ↓</a></div>
+      <p class="docs"><a href="resume.pdf">Résumé (PDF)</a><a href="research/cv.pdf">Research CV (PDF)</a></p>
     </div>
-    <div class="hint" aria-hidden="true"><i></i>Scroll. It changes.</div>
-  </section>
+  </div>
+</div></section>
 
-  <div class="tape" aria-hidden="true"><div id="tape">Agents in your tenant <em>/</em> Air-gapped retrieval <em>/</em> Answers you can audit <em>/</em> Planning and optimisation <em>/</em> Agents in your tenant <em>/</em> Air-gapped retrieval <em>/</em> Answers you can audit <em>/</em> Planning and optimisation <em>/</em> </div></div>
+<style>
+.recband{padding-top:24px;padding-bottom:0}
+.rec{background:var(--pn);color:var(--pt);border-radius:10px;padding:clamp(16px,2.2vw,28px);display:grid;gap:18px}
+.rhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.rhead h2{font-size:clamp(20px,1.8vw,24px);color:var(--pt)}
+.rtabs{display:flex;flex-wrap:wrap;gap:8px}
+.rtabs button{min-height:44px;padding:0 14px;border:1.5px solid #4a4944;border-radius:6px;background:transparent;color:var(--pt);cursor:pointer;font-weight:500}
+.rtabs button[aria-pressed=true]{background:var(--pt);color:#121212;border-color:var(--pt)}
+.rwrap{position:relative}
+.rfill{position:absolute;z-index:1;left:0;top:8px;height:3px;width:0;background:var(--pt);transition:width .6s cubic-bezier(.4,0,.2,1)}
+.rfill::after{content:"";position:absolute;right:-7.5px;top:-6px;width:15px;height:15px;border-radius:50%;background:var(--hi);box-shadow:0 0 0 6px rgba(255,230,0,.22),0 0 18px rgba(255,230,0,.5);opacity:0;transition:opacity .3s,background .3s}
+.rwrap.go .rfill::after{opacity:1}
+.rwrap.stop .rfill::after{background:#ff6a5c;box-shadow:0 0 0 6px rgba(255,106,92,.25)}
+@media(max-width:760px){.rfill{display:none}}
+.route{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+.route li{position:relative;padding:14px 6px 0 0;border-top:3px solid #3a3935;transition:border-color .3s}
+.route li b{display:block;font-size:15px;font-weight:600;color:var(--pm);transition:color .3s}
+.route li span{font-size:13px;color:#8a8983}
+.route li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:#3a3935;transition:background .3s,box-shadow .3s}
+.route li.done{border-top-color:var(--pt)}
+.route li.done::before{background:var(--pt)}
+.route li.done b,.route li.on b{color:var(--pt)}
+.route li.on::before{background:var(--hi);box-shadow:0 0 0 6px rgba(255,230,0,.22)}
+.route li.green::before{background:#5fd08a}
+.route li.red::before{background:#ff6a5c;box-shadow:0 0 0 6px rgba(255,106,92,.25)}
+.route li.bad::before{background:#ff6a5c}
+.route li.bad b{color:#ff6a5c}
+@media(max-width:760px){.route{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}}
+.rbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px}
+@media(max-width:760px){.rbody{grid-template-columns:1fr}}
+.inc{border:1.5px solid #3a3935;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:190px}
+.inc .k{font-size:14px;color:var(--pm);margin:0}
+.inc .h{font-size:22px;font-weight:600;line-height:1.2;margin:0}
+.inc .s{font-weight:700;margin:0}
+.inc .s.ok{color:#5fd08a}.inc .s.no{color:#ff6a5c}.inc .s.wait{color:var(--hi)}
+.appr{display:none;flex-direction:column;gap:10px;margin-top:4px;padding:12px;border:1.5px dashed var(--hi);border-radius:6px}
+.appr.show{display:flex}
+.appr div{display:flex;flex-wrap:wrap;gap:8px}
+.appr button{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--pt);background:transparent;color:var(--pt);cursor:pointer;font-weight:600}
+.appr button.go{background:var(--hi);border-color:var(--hi);color:#121212}
+.appr .sig{font-size:13.5px;color:var(--pm)}
+.appr .sig a{color:var(--pt)}
+.log{margin:0;background:#000;border-radius:8px;padding:14px;font:13px/1.65 "IBM Plex Mono",monospace;color:#d6d5cf;min-height:190px;max-height:236px;overflow:auto;white-space:pre-wrap}
+.log .t{color:#8a8983}.log .hh{color:#9a9785}.log .ok{color:#5fd08a}.log .no{color:#ff6a5c}.log .y{color:var(--hi)}
+.rnote{margin:0;font-size:14px;color:var(--pm)}
+.rnote a{color:var(--pt)}
+</style>
+<style>
+.stripband{padding-top:22px;padding-bottom:0}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.sitem{display:flex;flex-direction:column;gap:4px;padding:14px 18px 14px 0;margin-right:18px;border-right:1px solid var(--rule);color:inherit;text-decoration:none}
+.sitem:last-child{border-right:0;margin-right:0}
+.sitem b{font-size:clamp(30px,3.2vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.sitem span{font-size:15px;color:var(--mute);line-height:1.35}
+.sitem em{font-style:normal;font-weight:600;font-size:14px;margin-top:auto}
+.sitem:hover em{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.checking .sitem{background:none}
+@media(max-width:700px){.strip{grid-template-columns:1fr}.sitem{display:grid;grid-template-columns:6.2em minmax(0,1fr);column-gap:14px;border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding:12px 0}.sitem:last-child{border-bottom:0}.sitem b{grid-row:span 2;font-size:30px;align-self:center}}
+</style>
+<section class="band stripband" aria-label="Results, each linked to the work behind it"><div class="w"><div class="strip">
+  <a class="cl keep sitem" data-c="b" data-q="0 external API calls in a live retrieval deployment" href="#retrieval"><b>0</b><span>external API calls in a live retrieval deployment for a financial compliance team</span><em>VaultStack AI ↓</em></a>
+  <a class="cl keep sitem" data-c="f" data-q="55 of 60 benchmark instances won under equal search work" href="#research"><b>55 / 60</b><span>benchmark instances won under equal search work, in my sole-author preprint</span><em>Research ↓</em></a>
+  <a class="cl keep sitem" data-c="n" data-q="About 4 hours of manual work saved per merchant, across 200+ merchants" href="#experience"><b>~4 h</b><span>of manual work saved per merchant by a dashboard feature, across 200+ merchants</span><em>Razorpay ↓</em></a>
+</div></div></section>
 
-  <section class="scene wrap" id="agents" data-stage aria-labelledby="agents-h"><div class="inner col">
-    <div class="n">In progress, on Azure</div>
-    <h2 id="agents-h">AI agents that work like employees</h2>
-    <p>Right now I'm building virtual employees: agents that take on the day-to-day work of a role inside a company's own Azure environment, with the access and the guardrails a new hire would get.</p>
-    <div class="sealed">The specifics are under NDA. I can walk you through the architecture and the reasoning on a call.</div>
-  </div></section>
-
-  <section id="build" aria-labelledby="build-h">
-    <div class="story-head wrap rise">
-      <h2 id="build-h"><span class="ln"><span>One build,</span></span><span class="ln"><span>start to finish</span></span></h2>
-      <p class="dim fade">A due diligence system for a financial compliance team. Keep scrolling and the documents on the right go through it with you.</p>
+<section class="band recband" aria-label="Agent flight recorder"><div class="w">
+  <div class="rec" id="rec">
+    <div class="rhead"><h2>Run an incident through my agents</h2>
+      <div class="rtabs" role="group" aria-label="Scenario"><button type="button" data-s="0" aria-pressed="true">Service crashed</button><button type="button" data-s="1" aria-pressed="false">Latency fault</button><button type="button" data-s="2" aria-pressed="false">Risky fix: you approve</button></div></div>
+    <div class="rwrap" id="rwrap"><i class="rfill" id="rfill" aria-hidden="true"></i><ol class="route" id="route"><li><b>Detect</b><span>rules, no LLM</span></li><li><b>Triage</b><span>LLM</span></li><li><b>Diagnose</b><span>LLM + tools</span></li><li><b>Plan</b><span>closed catalog</span></li><li><b>Policy gate</b><span>OPA, by tier</span></li><li><b>Execute</b><span>one process</span></li><li><b>Verify</b><span>probes</span></li></ol></div>
+    <div class="rbody">
+      <div class="inc" aria-live="polite"><p class="k" id="ik">Incident</p><p class="h" id="ih">Waiting for a fault</p><p class="s" id="is"></p><p class="k" id="id"></p>
+        <div class="appr" id="appr"><span>Red tier. Nothing runs until a human signs.</span><div><button type="button" class="go" id="ok">Simulate approval</button><button type="button" id="no">Reject</button></div><span class="sig">Demo: your browser makes a real Ed25519 signature over the decision, as the AEGIS console does, but the incident is a replay. Real code: <a href="https://github.com/Naresh23032003/AEGIS/blob/main/apps/console/app/lib/keys.ts">browser signing</a> · <a href="https://github.com/Naresh23032003/AEGIS/blob/main/apps/core/aegis/security.py">server verification</a>.</span></div></div>
+      <pre class="log" id="log" aria-label="Flight recorder log"></pre>
     </div>
+    <p class="rnote">Replay modeled on <a href="https://github.com/Naresh23032003/AEGIS#readme">AEGIS</a>, my open-source incident agent. <a class="cl" data-c="i">The crash heals in 7 seconds</a>; <a class="cl" data-c="k">every step is a hash-chained event, and red-tier fixes wait for a signed approval</a>. The risky-fix case is illustrative. Each log line's hash here really does cover the line before it.</p>
+  </div>
+</div></section>
 
-    <div class="scene wrap" data-stage><div class="inner col">
-      <div class="n">1 of 4</div>
-      <h3>A thousand documents, no two alike</h3>
-      <p>Annual reports, filings, scanned schedules. Due diligence starts with a pile like this one, and the number that matters is usually sitting in a table on page two hundred and something.</p>
-    </div></div>
+<style>
+.credband{padding-block:clamp(20px,2.4vw,32px) 0}
+.creds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:2px solid var(--ink)}
+.creds div{padding:12px 16px 4px 0;border-right:1px solid var(--rule);margin-right:16px}
+.creds div:last-child{border:0}
+.creds dt{font-size:14px;color:var(--mute)}
+.creds dd{margin:2px 0 0;font-weight:500;line-height:1.35}
+@media(max-width:820px){.creds{grid-template-columns:repeat(2,minmax(0,1fr))}.creds div:nth-child(2){border:0}}
+@media(max-width:420px){.creds{grid-template-columns:1fr}.creds div{border:0;border-bottom:1px solid var(--rule);margin:0}}
+</style>
+<section class="band credband" aria-label="Background"><div class="w">
+  <dl class="creds">
+    <div><dt>Now</dt><dd>AI Engineer (Contract), Pixie Services USA</dd></div>
+    <div><dt>Before</dt><dd>VaultStack AI, Accenture, Razorpay</dd></div>
+    <div><dt>Degree</dt><dd><a class="cl" data-c="c">IIT Madras, B.Tech + MBA dual degree</a></dd></div>
+    <div><dt>Studying</dt><dd><a class="cl" data-c="d">M.Sc. Data Science and AI, BITS Pilani</a>, part-time</dd></div>
+  </dl>
+</div></section>
 
-    <div class="scene wrap" data-stage><div class="inner col">
-      <div class="n">2 of 4</div>
-      <h3>Parse them without flattening the tables</h3>
-      <p>Most pipelines turn a table into a paragraph and lose which figure belonged to which row. I extract tables with Docling and keep the cell structure. The corpus then gets split into scope-partitioned indexes, so a question about one entity can't pull numbers from another.</p>
-    </div></div>
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.head p{margin:0;max-width:34em}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:28px;border-top:2px solid var(--ink)}
+.agrid article{padding:18px 0 20px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
+.agrid article.big{grid-column:span 2}
+.agrid h3{font-size:21px}
+.agrid p{margin:0}
+.tag{font-size:14px;color:var(--mute)}
+.how{font-size:15px;border-left:3px solid var(--hi);padding-left:10px}
+.agrid a.go{margin-top:auto;font-weight:600}
+.agrid .aeg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 28px;align-items:start}
+.aegt{display:flex;flex-direction:column;gap:8px;height:100%}
+.aegv{margin:0}
+.aegv video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#000;border-radius:8px;border:1.5px solid var(--ink)}
+.aegv figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:640px){.agrid .aeg{grid-template-columns:1fr}}
+@media(max-width:960px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.agrid{grid-template-columns:1fr}.agrid article.big{grid-column:auto}}
+</style>
+<section class="band" id="agents"><div class="w">
+  <div class="head"><h2>Agents</h2><p class="mute">Each one either shows what it did or says it couldn't. The yellow line is how you'd check.</p></div>
+  <div class="agrid">
+    <article><p class="tag">Pixie Services USA · now · client under NDA</p><h3>A Microsoft 365 agent for executives</h3><p>For senior executives at a global life-sciences company. It joins and speaks in Teams meetings, handles email and calendars, and builds decks. I lead engineering, run the client calls and write the specs.</p><p class="how">Under NDA. I can walk you through the architecture on a call.</p></article>
+    <article class="big aeg"><div class="aegt"><p class="tag">Open source · incident agents</p><h3>AEGIS</h3><p>Rules detect. LangGraph agents diagnose and pick from a closed, typed action catalog. OPA gates every action; red tier waits for an Ed25519-signed human approval, and every step lands in a hash-chained log.</p><p class="how"><a class="cl" data-c="j">Its README admits the trace tool was never called across 29 live diagnoses.</a></p><a class="go" href="https://github.com/Naresh23032003/AEGIS#readme">Code and failure notes</a></div><figure class="aegv"><video controls muted playsinline preload="none" poster="assets/aegis-poster.jpg" src="assets/aegis-replay.mp4" aria-label="AEGIS console replay"></video><figcaption>The real console, 46-second fixture replay: one service recovers, and an injected latency fault stays.</figcaption></figure></article>
+    <article><p class="tag">Galaxy Watch · voice</p><h3>Relay</h3><p>Press Home, say "set a ten minute timer". <a class="cl" data-c="l">It's running about half a second after you stop talking.</a> Simple commands never wait for a language model.</p><p class="how">It can't say "done" without a real result from the watch.</p><a class="go" href="https://github.com/Naresh23032003/naresh-portfolio/blob/relay-subsite/relay/index.html">Relay page and demo</a></article>
+    <article><p class="tag">Local, private · companion</p><h3>Nikki</h3><p>Texts, voice notes and hands-free calls, memory across sessions, and she messages first on WhatsApp. <a class="cl" data-c="m">All on one 6 GB GPU laptop, with 91 deterministic eval cases in CI.</a></p><p class="how">The evals run on every push.</p><a class="go" href="https://github.com/Naresh23032003/Nikki-AI-Companion">Voice stack and evals</a></article>
+    <article><p class="tag">Accenture · planning</p><h3>Planning agents on a solver</h3><p><a class="cl" data-c="o">MILP planning tools on CPLEX and Gurobi with an agent interface</a>, so planners run what-if scenarios without code and watch jobs live in a Django and React app.</p><p class="how">Internal asset; numbers stay internal.</p></article>
+    <article><p class="tag">Open source · coding agents</p><h3>product-factory-skills</h3><p><a class="cl" data-c="p">Eight Agent Skills that take a product from idea to launch with coding agents</a>, in Claude Code, Codex, Cursor, Copilot or Antigravity.</p><p class="how">Each skill ends with an exit check and cites its method.</p><a class="go" href="https://github.com/Naresh23032003/product-factory-skills">The skills</a></article>
+    <article class="big"><p class="tag">Building now</p><h3>mcp-approval-gateway</h3><p><a class="cl" data-c="q">A self-hosted MCP gateway: Claude and ChatGPT can read your apps, and every write waits for your approval on a page only your network can reach.</a> The design is done; the build is in progress.</p><p class="how">The repo says plainly that it isn't ready to run yet.</p><a class="go" href="https://github.com/Naresh23032003/mcp-approval-gateway">Design and progress</a></article>
+  </div>
+</div></section>
 
-    <div class="scene wrap" data-stage><div class="inner col">
-      <div class="n">3 of 4</div>
-      <h3>Retrieve, then check the answer</h3>
-      <p>Hybrid dense and sparse search with BGE-M3 finds candidates and a cross-encoder reranks them. Before anything is shown, a deterministic verifier traces each figure in the answer back to a source page. If a figure has no trace, the system abstains and says the documents don't cover it.</p>
-    </div></div>
-
-    <div class="scene wrap" data-stage><div class="inner col">
-      <div class="n">4 of 4</div>
-      <h3>All of it stays in the building</h3>
-      <p>Self-hosted models through Ollama, Qdrant on the client's hardware, zero external API calls. It runs with the network cable unplugged. That's the one version of "your data stays private" a compliance team can test for themselves.</p>
-    </div></div>
-
-    <div class="proof">
-      <div><strong data-count="0" data-from="64">0</strong><span>external API calls. The models are self-hosted and the system runs offline.</span></div>
-      <div><strong data-count="1000" data-suffix="+">1,000+</strong><span>documents the indexes are designed to hold, tables intact.</span></div>
-      <div><strong data-count="100" data-suffix="%">100%</strong><span>of figures in an answer traced to a source page. Otherwise there is no answer.</span></div>
+<style>
+.figband{background:var(--plane);padding-block:clamp(36px,4vw,56px)}
+.fig{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);min-height:480px;align-items:center}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage{min-height:470px}
+.ans{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;padding-block:12px}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.modes button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);cursor:pointer;font-weight:500}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.q{font-size:clamp(20px,2vw,26px);font-weight:600;line-height:1.2;margin:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps li{padding:8px 8px 0 0;font-size:14px;color:var(--mute);transition:color .3s}
+.steps li b{display:block;font-size:15px}
+.steps li.on{color:var(--ink)}
+.steps li.done b::after{content:" ✓";color:var(--ok)}
+.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:16px 18px;min-height:112px;transition:opacity .4s,transform .4s}
+.card.wait{opacity:.25;transform:translateY(6px)}
+.card .st{font-weight:700;font-size:14px;margin:0 0 6px}
+.card .st.ok{color:var(--ok)}
+.card .st.no{color:var(--red)}
+.card p{margin:0;font-size:18px;line-height:1.4}
+.card mark{background:var(--hi);color:#121212;padding:0 3px}
+.small{font-size:14px;color:var(--mute);margin:0}
+.rhd{margin-bottom:8px}
+@media(max-width:760px){.fig{grid-template-columns:1fr;min-height:0}.stage{min-height:clamp(300px,92vw,470px)}}
+</style>
+<section class="band figband" id="retrieval" aria-label="Retrieval that abstains"><div class="w">
+  <div class="head rhd"><h2>Retrieval that abstains</h2><p>At VaultStack AI, analysts needed figures from filings and scanned tables without data leaving their network. I recommended the hardware, set it up on site, took it live, and built the source verifier and the staged evaluation harness that other VaultStack projects adopted.</p></div>
+  <div class="fig" id="fig">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="stage" role="img" aria-label="A filing page assembles from scattered dots, a scan line passes over it, and the figure 48.6 in the cash row is highlighted and carried to the answer."></div>
+    <div class="ans">
+      <div class="modes" role="group" aria-label="Example"><button type="button" id="m1" aria-pressed="true">Cited answer</button><button type="button" id="m2" aria-pressed="false">Missing evidence</button><button type="button" id="pz" aria-pressed="false">Pause</button></div>
+      <p class="q" id="q">What was cash and cash equivalents at year-end 2025?</p>
+      <ol class="steps" id="steps"><li><b>Read</b>keep the table's cells</li><li><b>Check</b>find the figure on a page</li><li><b>Answer</b>cite it, or abstain</li></ol>
+      <div class="card wait" id="card" aria-live="polite"><p class="st ok" id="st">Verified · page 42</p><p id="at">Cash and cash equivalents were <mark>$48.6 million</mark> at year-end 2025.</p></div>
+      <p class="small">Illustration with a fictional filing. The real system <a class="cl" data-c="b">runs on the client's own hardware with zero external API calls</a>. Same rule in a free tool: <a class="cl" data-c="u">InHand checks that every quote it shows appears in your offer letter</a>.</p>
     </div>
-  </section>
+  </div>
+</div></section>
 
-  <section class="sec wrap" id="work" aria-labelledby="work-h">
-    <div class="rise"><h2 id="work-h"><span class="ln"><span>Work I take on</span></span></h2></div>
-    <div class="cards">
-      <article class="card">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="5"/><circle cx="8" cy="10" r="3"/><circle cx="40" cy="10" r="3"/><circle cx="8" cy="38" r="3"/><circle cx="40" cy="38" r="3"/><path d="M20 21 10.5 12M28 21l9.5-9M20 27l-9.5 9M28 27l9.5 9"/></svg>
-        <h3>Agents inside your cloud tenant</h3>
-        <p>Multi-agent systems that do real work with your tools and your permissions model, deployed in your own Azure subscription instead of someone else's SaaS.</p>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="2"/><path d="M15 14h18M15 21h18M15 35h10"/><path d="M15 28h18" stroke-width="4"/></svg>
-        <h3>Retrieval you can audit</h3>
-        <p>On-premise or air-gapped RAG over the documents your team argues about. Every figure cited to a page, and a system that knows when to say it doesn't know.</p>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V26M20 40V14M30 40V22M40 40V8"/><path d="m8 18 10-9 10 7 12-11"/></svg>
-        <h3>Evaluation for a system you already have</h3>
-        <p>If you can't tell whether last week's change made things better, you need an evaluation harness before you need a new model. I build staged ones, with gates that stop a bad release.</p>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 36 18 14l10 14 6-9 8 17z"/><circle cx="18" cy="14" r="2.5"/><circle cx="34" cy="19" r="2.5"/></svg>
-        <h3>Planning and optimisation tools</h3>
-        <p>Supply chain and production planning on MILP solvers (CPLEX, Gurobi), with an agent layer so planners can ask for a scenario in plain language.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="sec wrap" id="record" aria-labelledby="record-h">
-    <div class="rise"><h2 id="record-h"><span class="ln"><span>Before going</span></span><span class="ln"><span>independent</span></span></h2></div>
-    <div class="record">
-      <div>
-        <div class="co">Accenture<small>AI Decision Science</small></div>
-        <div class="yr">2025 to 2026</div>
-        <p>Architected a multi-agent decision platform for manufacturing and production planning. Built MILP supply-chain planning tools on Django and React. Kept enterprise data pipelines healthy for a Fortune 100 consumer goods manufacturer, and shipped customer segmentation for the world's largest tools manufacturer.</p>
+<style>
+.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:28px;align-items:start}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}}
+.toy{border:1.5px solid var(--ink);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.toy label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.toy output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+.port{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:14px}
+.port div{background:var(--plane);border-radius:6px;padding:8px 10px}
+.port b{display:flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink)}
+.sa{background:var(--ink)}.sb{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 5px)}.sc{background:var(--mute);border-color:var(--mute)}
+.strat{display:grid;gap:6px}
+.strat .top2{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.strat .gain{font-variant-numeric:tabular-nums;white-space:nowrap}
+.trk{position:relative;height:30px;background:var(--plane);border-radius:4px;overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;border-right:2px solid var(--bg);transition:left .35s,width .35s}
+.capl{position:absolute;top:0;bottom:0;width:2px;background:var(--red);transition:left .25s}
+.strat .note{font-size:14px;color:var(--mute);margin:0}
+.verdict{margin:0;font-weight:600}
+.bars{border-top:2px solid var(--ink);padding-top:14px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center;margin:10px 0}
+.bar i{display:block;height:22px;background:var(--ink)}
+.bar.b i{background:var(--mute)}
+.bar span{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.axis{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;font-size:13px;color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+.loses{margin-top:18px;padding:16px 18px;background:var(--plane);border-radius:6px}
+.loses h3{font-size:18px;margin-bottom:6px}
+@media(max-width:600px){.bar,.axis{grid-template-columns:minmax(0,8em) minmax(0,1fr) auto}.port{grid-template-columns:1fr}}
+</style>
+<section class="band" id="research"><div class="w">
+  <div class="head"><h2>How should parallel search agents share capacity?</h2><p class="mute">Optimisation research: <a class="cl" data-c="e">sole-author preprint, 4 December 2026</a>.</p></div>
+  <div class="rgrid">
+    <div>
+      <p style="margin-top:0">In large neighborhood search, several agents repair parts of one solution at the same time, and their moves draw on one shared capacity. My method has each agent propose a portfolio of moves with different capacity demands; at each sync step it picks one per agent and checks that the combined moves fit. Try the idea:</p>
+      <div class="toy">
+        <label for="cap">Shared capacity <output id="capv" for="cap">10 units</output></label>
+        <input type="range" id="cap" min="5" max="16" step="1" value="10">
+        <div class="port" id="port"></div>
+        <div class="strat"><div class="top2"><span>Each agent grabs its best move, first come first served</span><span class="gain" id="g1"></span></div><div class="trk" id="t1"></div><p class="note" id="n1"></p></div>
+        <div class="strat"><div class="top2"><span>Pick one move per agent so the set fits</span><span class="gain" id="g2"></span></div><div class="trk" id="t2"></div><p class="note" id="n2"></p></div>
+        <p class="verdict" id="vd"></p>
+        <p class="small">Toy example with made-up moves; the red line is the capacity. The paper's real benchmark is beside it.</p>
       </div>
-      <div>
-        <div class="co">Razorpay<small>Two internships</small></div>
-        <div class="yr">2023, 2024</div>
-        <p>Integrated Razorpay scripts for 200+ merchants with A/B testing, and built an admin dashboard feature that saved about four hours per merchant.</p>
-      </div>
-      <div>
-        <div class="co">TVS Electronics<small>ML internship</small></div>
-        <div class="yr">2024</div>
-        <p>A RAG workflow over service data on AWS Bedrock with Llama 3, taken to a working prototype.</p>
-      </div>
-      <div>
-        <div class="co">IIT Madras<small>B.Tech + MBA, dual degree</small></div>
-        <div class="yr">2020 to 2025</div>
-        <p>Mechanical engineering and technology management. Now finishing an M.Sc in Data Science and AI at BITS Pilani alongside client work.</p>
-      </div>
     </div>
-  </section>
-
-  <section class="sec wrap" id="research" aria-labelledby="research-h">
-    <div class="rise"><h2 id="research-h"><span class="ln"><span>Published research</span></span></h2></div>
-    <ul class="papers">
-      <li><cite>GenAI-Driven Intelligent Email Ticketing for Sentiment-Aware Customer Support</cite><span>ICACECS 2025, Springer Nature (Smart Innovation, Systems and Technologies)</span></li>
-      <li><cite>Optimizing Delivery Operations in Dynamic Urban Environments: A Comprehensive Model</cite><span>Society of Operations Management, XXVII Annual International Conference, 2024. With IIT Madras and TCS.</span></li>
-      <li><cite>Enhancing Sentiment Analysis on Amazon Reviews Using Ensemble Learning Models</cite><span>IJIRT 11(8), 2025</span></li>
-      <li><cite>Automated Assessment of Fruit Quality Using Transfer Learning and MobileNetV2</cite><span>IJRASET 13(IV), 2025</span></li>
-    </ul>
-  </section>
-
-  <section class="contact wrap rise" id="contact" data-stage aria-labelledby="contact-h">
-    <h2 id="contact-h"><span class="ln"><span>Tell me what</span></span><span class="ln"><span>can't leave</span></span><span class="ln"><span>the building.</span></span></h2>
-    <p class="fade">A short email is enough to start. What the work is, who needs it done, and which data has to stay where it is.</p>
-    <div class="fade"><a class="mailto" href="mailto:rnaresh23032003r@gmail.com?subject=Project%20enquiry">rnaresh23032003r@gmail.com</a></div>
-    <div class="else fade">
-      <a class="lnk" href="https://linkedin.com/in/naresh23" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="lnk" href="https://github.com/Naresh23032003" target="_blank" rel="noopener">GitHub</a>
-      <a class="lnk" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+    <div>
+      <p style="margin:0 0 10px;font-weight:600">Mean gap to best known under equal search work. Lower is better.</p>
+      <div class="bars">
+        <div class="bar"><b>Portfolio coordination</b><i style="width:73.4%"></i><span>1.468%</span></div>
+        <div class="bar b"><b>Serial commit</b><i style="width:82.1%"></i><span>1.642%</span></div>
+        <div class="axis"><span></span><div><span>0%</span><span>1%</span><span>2%</span></div><span></span></div>
+      </div>
+      <p><a class="cl" data-c="f">Ahead on 55 of 60 synthetic instances, five runs each</a>. <a class="cl" data-c="g">Paired difference −0.174 percentage points (95% CI −0.206 to −0.142)</a>. Every method gets the same repair passes per agent; a separate wall-clock benchmark counts coordination time.</p>
+      <div class="loses"><h3>Where it loses</h3><p style="margin:0">With loose capacities, optimistic rules did better (slide the toy up and its advantage vanishes too). On <a class="cl" data-c="h">26 classical multiple-choice knapsack instances, an exact MILP solver (HiGHS) reached a 0.20% gap against about 2.6% for the LNS methods</a> under the same wall-clock budget.</p></div>
+      <div class="acts"><a class="btn solid" href="https://doi.org/10.21203/rs.3.rs-11884800/v1">Read the preprint</a><a class="btn" href="https://github.com/Naresh23032003/PC-MALNS">Code and data</a></div>
     </div>
-  </section>
+  </div>
+</div></section>
 
+<style>
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.paper{background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--plane);transition:transform .2s,box-shadow .2s}
+.paper:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--hi)}
+.paper .f{font-size:14px;color:var(--mute);margin:0}
+.paper h3{font-size:18px;line-height:1.2}
+.paper p{margin:0;font-size:15px}
+.paper .st2{margin-top:auto;font-weight:600;font-size:14px}
+@media(max-width:960px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.shelf{grid-template-columns:1fr}}
+</style>
+<section class="band" id="papers" style="border-top:1px solid var(--rule)"><div class="w">
+  <div class="head"><h2>Four papers, three fields</h2><p class="mute">Optimisation, empirical finance and applied NLP. <a href="https://orcid.org/0009-0000-0735-2066">ORCID</a></p></div>
+  <div class="shelf">
+    <article class="paper"><p class="f">Optimisation · 2026</p><h3>Portfolio conflict resolution in concurrent multi-agent LNS</h3><p>Coupled multiple-choice allocation; equal-work and wall-clock benchmarks.</p><a class="st2" href="https://doi.org/10.21203/rs.3.rs-11884800/v1">Preprint, sole author · under review, Journal of Heuristics</a></article>
+    <article class="paper"><p class="f">Empirical finance · 2026</p><h3>Where does the Indonesian cryptocurrency premium come from?</h3><p><a class="cl" data-c="r">1,414 central-bank-synchronized days across BTC, ETH and XRP, with a one-command replication package and SHA-256 data manifests.</a></p><a class="st2" href="https://github.com/Naresh23032003/idr-stablecoin-fx-basis">Sole author · under review, Asia-Pacific Financial Markets</a></article>
+    <article class="paper"><p class="f">Applied NLP · 2025</p><h3>GenAI-driven intelligent email ticketing</h3><p>Sentiment-aware triage and routing with a local Llama 3 model. <a class="cl" data-c="s">Published in the ICACECS 2025 proceedings, Springer Nature.</a></p><a class="st2" href="https://doi.org/10.1007/978-3-032-22114-8_29">Chapter, with DOI</a></article>
+    <article class="paper"><p class="f">Operations research · 2024</p><h3>Optimizing delivery operations in dynamic urban environments</h3><p><a class="cl" data-c="t">With S. Sunkeswaram, G. Viswanath and C. Rajendran.</a></p><span class="st2">SOM 2024 conference</span></article>
+  </div>
+</div></section>
+
+<style>
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:28px;border-top:2px solid var(--ink)}
+.prod article{padding:18px 0;border-bottom:1px solid var(--rule)}
+.prod h3{font-size:20px;margin-bottom:6px}
+.prod p{margin:0 0 8px}
+@media(max-width:860px){.prod{grid-template-columns:1fr}}
+.ledger{margin-top:28px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr) minmax(0,1.2fr);gap:8px 32px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.row h3{font-size:19px}
+.row .when{font-size:14px;color:var(--mute);margin-top:4px}
+.row p{margin:0}
+.row .res{font-weight:600}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+</style>
+<section class="band" id="products" style="border-top:1px solid var(--rule)"><div class="w">
+  <div class="head"><h2>Small products I shipped</h2><p class="mute">Built for one clear person, and private by design.</p></div>
+  <div class="prod">
+    <article><h3>InHand</h3><p>Reads a job offer letter and tells a fresher what lands in the bank each month, which parts are guaranteed, and which clauses to ask HR about. Names and IDs are redacted in the browser first.</p><a href="https://github.com/Naresh23032003/Project1">Code and how privacy works</a></article>
+    <article><h3>Dripcheck</h3><p>Drop in a bank statement; it lists every subscription and what each costs a year. <a class="cl" data-c="v">No server at all: the security policy blocks connections to any other site.</a></p><a href="https://github.com/Naresh23032003/Project2">Code and how to check it</a></article>
+    <article><h3>Pocket Professor</h3><p><a class="cl" data-c="w">Turns videos and PDFs into flashcards, schedules them with FSRS, and quizzes you out loud.</a> At most one notification a day.</p><a href="https://github.com/Naresh23032003/Pocket-Professor">Code</a></article>
+  </div>
+</div></section>
+
+<section class="band" id="experience" style="border-top:1px solid var(--rule)"><div class="w">
+  <div class="head"><h2>Experience</h2><p><a href="resume.pdf">Résumé (PDF)</a> · <a href="research/cv.pdf">Research CV (PDF)</a></p></div>
+  <div class="ledger">
+    <div class="row"><div><h3>Pixie Services USA</h3><p class="when">Oct 2026 to now · AI Engineer (Contract)</p></div><p>Lead engineer on a Microsoft 365 agent for senior executives at a global life-sciences company.</p><p class="res">Under NDA</p></div>
+    <div class="row"><div><h3>VaultStack AI</h3><p class="when">Jun to Oct 2026 · forward deployed</p></div><p>Air-gapped retrieval for financial due diligence: hardware, install, verifier, evaluation harness.</p><p class="res">Live on site; harness adopted by other projects</p></div>
+    <div class="row"><div><h3>Accenture</h3><p class="when">Jan 2025 to Apr 2026 · AI decision science</p></div><p>Planning tools on CPLEX and Gurobi with an agent interface; enterprise data pipelines for a Fortune 100 client.</p><p class="res">Internal</p></div>
+    <div class="row"><div><h3>Razorpay</h3><p class="when">2023 and 2024 · internships</p></div><p>Merchant script integrations with A/B tests; an admin dashboard feature.</p><p class="res"><a class="cl" data-c="n">200+ merchants; about 4 hours saved per merchant</a></p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(30px,4vw,52px);max-width:18ch}
+.contact .mail{display:inline-block;margin-top:18px;font-size:clamp(20px,2.4vw,30px);font-weight:600;overflow-wrap:anywhere}
+.contact .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.contact .note{margin-top:36px;font-size:14px;opacity:.72}
+</style>
+<section class="band contact" id="contact"><div class="w">
+  <h2>Hiring for agents or applied AI, or supervising work in optimisation?</h2>
+  <a class="mail" href="mailto:rnaresh23032003r@gmail.com">rnaresh23032003r@gmail.com</a>
+  <div class="links"><a href="https://linkedin.com/in/naresh23">LinkedIn</a><a href="https://github.com/Naresh23032003">GitHub</a><a href="https://orcid.org/0009-0000-0735-2066">ORCID</a><a href="resume.pdf">Résumé (PDF)</a><a href="research/cv.pdf">Research CV (PDF)</a></div>
+  <p class="note">Every claim on this page points at its evidence: press Check this page. The filing in the retrieval demo is fictional. Updated December 2026.</p>
+</div></section>
 </main>
 
-<footer>
-  <span>Naresh R. Based in India, UTC+5:30, working remotely with client teams.</span>
-  <span>© 2026</span>
-</footer>
+<style>
+#dr{position:fixed;z-index:30;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);border-left:2px solid var(--ink);padding:18px 22px;display:flex;flex-direction:column;gap:14px;transform:translateX(105%);visibility:hidden;transition:transform .3s,visibility 0s .3s;overflow:auto}
+#dr.open{transform:none;visibility:visible;transition:transform .3s}
+.dbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dbar button{min-height:44px;min-width:44px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);cursor:pointer;padding:0 12px}
+#ev,#ask{display:flex;flex-direction:column;gap:14px}
+#ev[hidden],#ask[hidden],.dbar button[hidden]{display:none}
+#dq{margin:0;font-size:20px;font-weight:600;line-height:1.3}
+.stt{font-weight:700;color:var(--red);margin:0}
+.stt.pub{color:var(--ok)}
+#dr code{font:13px/1.5 "IBM Plex Mono",monospace;background:var(--plane);padding:8px 10px;border-radius:4px;display:block;overflow-wrap:anywhere}
+.legend{margin-top:auto;font-size:14px;color:var(--mute);border-top:1px solid var(--rule);padding-top:12px}
+#af{display:flex;gap:8px}
+#aq{flex:1;min-height:46px;font:16px "Hanken Grotesk",sans-serif;padding:0 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+.sr{position:absolute;left:-9999px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:20px;background:var(--plane);cursor:pointer;font-size:14px}
+.qa{display:flex;flex-direction:column;gap:12px}
+.you{font-weight:600;margin:0}
+.ansr{border:1.5px solid var(--ink);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ansr.no{border-color:var(--red)}
+.ansr p{margin:0}
+.src{font-size:14px;color:var(--mute)}
+.src button{border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-size:14px}
+@media(max-width:600px){#dr{top:auto;width:100%;max-height:80svh;border-left:0;border-top:2px solid var(--ink);transform:translateY(105%)}}
+</style>
+<aside id="dr" aria-label="Side panel" aria-hidden="true" inert>
+  <div class="dbar"><span id="dn" class="mute"></span><span><button type="button" id="pv" aria-label="Previous claim">←</button> <button type="button" id="nx" aria-label="Next claim">→</button> <button type="button" id="cx" aria-label="Close panel">Close</button></span></div>
+  <div id="ev">
+    <p id="dq"></p>
+    <p class="stt" id="ds"></p>
+    <p id="de" style="margin:0"></p>
+    <code id="dp"></code>
+    <a id="dl" href="#" style="font-weight:600">Open the evidence</a>
+  </div>
+  <div id="ask" hidden>
+    <p style="margin:0;font-size:20px;font-weight:600">Ask this page</p>
+    <p class="small">No language model here. Your question is matched against the claims on this page; the answer quotes them with a source, or abstains.</p>
+    <form id="af"><label for="aq" class="sr">Your question</label><input id="aq" placeholder="Has he shipped agents?" autocomplete="off"><button class="btn solid" type="submit">Ask</button></form>
+    <div class="chips" id="chips"></div>
+    <div class="qa" id="qa"></div>
+  </div>
+  <p class="legend">Solid tick: public evidence anyone can open. Dashed tick: on the résumé, not public. Struck circle: abstained, because the work is under NDA. Same rule as the agents and the verifier: say where it came from, or say you can't.</p>
+</aside>
 
 <script>
-(function(){
-  'use strict';
-  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var root = document.documentElement, bar = document.getElementById('bar');
-  var canvas = document.getElementById('scene'), caption = document.getElementById('caption');
-  var railFill = document.querySelector('#rail i'), tape = document.getElementById('tape');
-  var anchors = [].slice.call(document.querySelectorAll('[data-stage]'));   // hero, agents, 4 build steps, contact
-  var scenes = [].slice.call(document.querySelectorAll('.scene .inner'));
-  var CAPTIONS = ['', 'A team of agents, inside one tenant', '1,000+ documents, unparsed', 'Parsed. Every table keeps its cells.',
-                  '<b>5 passages</b> retrieved, 5 traced to a page', 'Sealed. Nothing leaves the network.', ''];
+{
+const G='https://github.com/Naresh23032003/',CV='resume.pdf',CVR='research/cv.pdf';
+const C={
+a:{s:'nda',e:'Client work under NDA. The role is on the résumé; the client and code are not public.',p:'résumé › Pixie Services USA',u:CV},
+b:{s:'nda',e:'Deployed on the client\'s hardware. The code is private, so the figure uses a fictional filing to show the same flow.',p:'résumé › VaultStack AI',u:CV},
+c:{s:'cv',e:'On the résumé with dates and CGPA.',p:'résumé › Education',u:CV},
+d:{s:'cv',e:'On the résumé; part-time alongside work.',p:'résumé › Education',u:CV},
+e:{s:'pub',e:'Research Square preprint with a DOI. Not yet peer reviewed.',p:'doi:10.21203/rs.3.rs-11884800/v1',u:'https://doi.org/10.21203/rs.3.rs-11884800/v1'},
+f:{s:'pub',e:'Per-instance results table in the public repository.',p:'PC-MALNS/results/tables/report_tables.md',u:G+'PC-MALNS/blob/main/results/tables/report_tables.md'},
+g:{s:'pub',e:'Paired comparison and protocol in the experiment report.',p:'PC-MALNS/EXPERIMENT_REPORT.md',u:G+'PC-MALNS/blob/main/EXPERIMENT_REPORT.md'},
+h:{s:'pub',e:'Classical-instance comparison in the same results tables.',p:'PC-MALNS/results/tables/report_tables.md',u:G+'PC-MALNS/blob/main/results/tables/report_tables.md'},
+i:{s:'pub',e:'The README times the demo: once detection fires, the heal takes 7 seconds.',p:'AEGIS/README.md#quickstart',u:G+'AEGIS#quickstart'},
+j:{s:'pub',e:'"What this is not" in the README: zero calls to query_traces across 29 live diagnoses.',p:'AEGIS/README.md#what-this-is-not',u:G+'AEGIS#what-this-is-not'},
+k:{s:'pub',e:'Closed catalog, OPA tiers, Ed25519-signed approvals and the hash-chained event log are described in the README and the architecture doc.',p:'AEGIS/docs/architecture.md',u:G+'AEGIS/blob/main/docs/architecture.md'},
+l:{s:'pub',e:'Measured on a Galaxy Watch4, per the Relay page in the portfolio repository. Not on the live site yet.',p:'naresh-portfolio@relay-subsite/relay/index.html',u:G+'naresh-portfolio/blob/relay-subsite/relay/index.html'},
+m:{s:'pub',e:'Hardware budget and CI evals are in the repository.',p:'Nikki-AI-Companion/README.md',u:G+'Nikki-AI-Companion'},
+n:{s:'cv',e:'Razorpay internship results, listed under Internships on the résumé. Not public.',p:'résumé › Internships › Razorpay',u:CV},
+o:{s:'cv',e:'Internal Accenture assets; described on the résumé only.',p:'résumé › Accenture',u:CV},
+p:{s:'pub',e:'The eight skills and install steps are in the repository.',p:'product-factory-skills/README.md',u:G+'product-factory-skills'},
+q:{s:'pub',e:'The README marks it as under construction: design done, build in progress.',p:'mcp-approval-gateway/README.md',u:G+'mcp-approval-gateway'},
+r:{s:'pub',e:'Replication package with processed panels, manifests and tests.',p:'idr-stablecoin-fx-basis/README.md',u:G+'idr-stablecoin-fx-basis'},
+s:{s:'pub',e:'Published chapter with a DOI.',p:'doi:10.1007/978-3-032-22114-8_29',u:'https://doi.org/10.1007/978-3-032-22114-8_29'},
+t:{s:'cv',e:'Listed with all four authors on the research CV.',p:'research CV › Publications [4]',u:CVR},
+u:{s:'pub',e:'The README explains the quote check and the in-browser redaction.',p:'Project1/README.md',u:G+'Project1'},
+v:{s:'pub',e:'The README shows the connect-src \'self\' policy and how to test it offline.',p:'Project2/README.md',u:G+'Project2'},
+w:{s:'pub',e:'Features and FSRS settings in the README.',p:'Pocket-Professor/README.md',u:G+'Pocket-Professor'}
+};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ids=Object.keys(C);
+const lab={pub:'Traced to public evidence',cv:'Traced to the résumé',nda:'Abstained: under NDA'};
+const els=[...document.querySelectorAll('.cl')];
+els.forEach((b,i)=>{b.dataset.s=C[b.dataset.c].s;b.style.setProperty('--i',i)});
+const n=k=>ids.filter(i=>C[i].s===k).length;
+const $=id=>document.getElementById(id);
+const dr=$('dr'),ev=$('ev'),ask=$('ask'),chk=$('chk');
+let cur=0;
+function openP(which){ev.hidden=which!=='ev';ask.hidden=which!=='ask';$('pv').hidden=$('nx').hidden=which!=='ev';if(which==='ask')$('dn').textContent='';
+  dr.classList.add('open');dr.setAttribute('aria-hidden','false');dr.inert=false}
+function closeDr(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');dr.inert=true}
+const elFor=k=>els.find(x=>x.dataset.c===k);
+function flash(el){if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+function show(i){cur=(i+ids.length)%ids.length;const k=ids[cur],c=C[k],el=elFor(k);
+  $('dn').textContent='Claim '+k+' of '+ids.length;$('dq').textContent=el?(el.dataset.q||el.textContent):'';
+  const s=$('ds');s.textContent=lab[c.s];s.className='stt'+(c.s==='pub'?' pub':'');
+  $('de').textContent=c.e;$('dp').textContent=c.p;$('dl').href=c.u;openP('ev');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});flash(el)}}
+function setCheck(on){document.body.classList.toggle('checking',on);chk.setAttribute('aria-pressed',on);
+  els.forEach(b=>{if(b.classList.contains('keep'))return;if(on)b.setAttribute('href','#claim-'+b.dataset.c);else b.removeAttribute('href')});
+  $('cnt').textContent=on?'· '+ids.length+': '+n('pub')+' public, '+n('cv')+' résumé, '+n('nda')+' NDA':'';if(!on&&!ev.hidden)closeDr()}
+chk.addEventListener('click',()=>setCheck(!document.body.classList.contains('checking')));
+els.forEach(b=>b.addEventListener('click',e=>{if(!document.body.classList.contains('checking'))return;e.preventDefault();show(ids.indexOf(b.dataset.c))}));
+$('pv').addEventListener('click',()=>show(cur-1));$('nx').addEventListener('click',()=>show(cur+1));$('cx').addEventListener('click',closeDr);
+dr.addEventListener('keydown',e=>{if(e.key==='Escape')closeDr()});
 
-  /* ---------- intro curtain ---------- */
-  var introAt = performance.now();
-  function begin(){ root.classList.add('ready'); introAt = performance.now(); }
-  if (reduce) begin();
-  else {
-    var pre = document.createElement('div'); pre.id = 'pre'; pre.setAttribute('aria-hidden','true');
-    pre.innerHTML = '<b>Naresh R</b><span>0</span>'; document.body.appendChild(pre);
-    var num = pre.lastChild, p0 = performance.now();
-    (function tick(now){
-      var p = Math.min(1,(now-p0)/1150); num.textContent = Math.round(100*(1-Math.pow(1-p,3)));
-      if (p < 1) requestAnimationFrame(tick);
-      else { pre.classList.add('gone'); begin(); setTimeout(function(){ pre.remove(); }, 1100); }
-    })(p0);
+/* Ask this page: keyword retrieval over the page's own claims; abstains when nothing matches */
+const KB=[
+{k:'agent agents agentic langgraph built shipped build autonomous assistant copilot',a:'He leads engineering on a Microsoft 365 agent for executives at Pixie Services (under NDA), and built AEGIS, open-source incident agents that act only through a closed action catalog behind an OPA policy gate.',c:['a','k']},
+{k:'weak weakest weakness fail failure failed limitation limitations honest wrong mistake lose loses worst',a:'Two he states himself: AEGIS\'s trace tool was never called across 29 live diagnoses, and on 26 classical instances an exact MILP solver (HiGHS) reached 0.20% against about 2.6% for the LNS methods.',c:['j','h']},
+{k:'study studied education degree university college iit madras bits pilani gpa cgpa masters msc btech mba',a:'IIT Madras, B.Tech + MBA dual degree. Now an M.Sc. in Data Science and AI at BITS Pilani, part-time.',c:['c','d']},
+{k:'research paper papers publication publications published preprint journal conference phd academic',a:'Four papers: a sole-author optimisation preprint (Dec 2026, under review at the Journal of Heuristics), a sole-author empirical finance paper under review at Asia-Pacific Financial Markets with a replication package, a Springer Nature chapter on email ticketing (ICACECS 2025), and an SOM 2024 paper with C. Rajendran.',c:['e','r','s','t']},
+{k:'code github repository repo repos source public',a:'AEGIS, Nikki, PC-MALNS, product-factory-skills, InHand, Dripcheck and the replication package are public on GitHub.',c:['j','m','f','p']},
+{k:'retrieval rag documents document filing filings airgapped air gapped offline vaultstack diligence citation cite',a:'At VaultStack AI he shipped air-gapped retrieval for financial due diligence; the verifier traces each figure to a page or abstains.',c:['b']},
+{k:'optimization optimisation milp cplex gurobi solver lns neighborhood capacity operations',a:'His preprint coordinates parallel search agents over a shared capacity and finishes ahead on 55 of 60 instances under equal work. At Accenture he built MILP planning tools on CPLEX and Gurobi.',c:['f','o']},
+{k:'current currently now job role employer pixie today company',a:'Since October 2026 he has been an AI Engineer (Contract) at Pixie Services USA, leading engineering on a Microsoft 365 agent for executives.',c:['a']},
+{k:'contact email reach hire hiring interview call',a:'Email rnaresh23032003r@gmail.com. LinkedIn, GitHub and ORCID are linked at the bottom of the page.',c:[]},
+{k:'voice watch relay speech speak whisper tts galaxy',a:'Relay, a Galaxy Watch voice assistant, starts a timer about half a second after you stop talking. Nikki takes hands-free voice calls on one 6 GB GPU laptop.',c:['l','m']},
+{k:'experience years worked companies career internship internships accenture razorpay',a:'Pixie Services (now), VaultStack AI (2026), Accenture (Jan 2025 to Apr 2026), and Razorpay internships in 2023 and 2024.',c:['o','n']},
+{k:'eval evals evaluation test tests testing ci verify verification',a:'Nikki runs 91 deterministic eval cases in CI; VaultStack\'s staged evaluation harness was adopted by other projects; AEGIS verifies each fix with probes.',c:['m','i']}
+];
+const stop=new Set('a an the is are was were be he his him does did do has have had what which who whom how why when where can could would should will of in on at to for from with and or any about me tell naresh this that it its there their you your i my much many ever'.split(' '));
+const norm=w=>w.length>4?w.replace(/(ing|ed|es|s)$/,''):w;
+const toks=q=>q.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w&&!stop.has(w)).map(norm);
+const KBt=KB.map(x=>({...x,t:new Set(x.k.split(' ').map(norm))}));
+function answer(q){const t=toks(q);let best=[],bs=0;
+  for(const x of KBt){let s=0;for(const w of t)if(x.t.has(w))s++;if(s>bs){bs=s;best=[x]}else if(s&&s===bs)best.push(x)}
+  return bs>0?best.slice(0,2):[]}
+const esc=s=>s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function ask1(q){if(!q.trim())return;const r=answer(q);
+  let h='<p class="you">'+esc(q)+'</p>';
+  if(!r.length)h+='<div class="ansr no"><p class="stt">Abstained</p><p>Nothing on this page answers that, so I won\'t guess. Ask Naresh: rnaresh23032003r@gmail.com</p></div>';
+  else for(const x of r){h+='<div class="ansr"><p class="stt pub">From this page</p><p>'+esc(x.a)+'</p>'+(x.c.length?'<p class="src">Sources: '+x.c.map(k=>'<button type="button" data-k="'+k+'">claim '+k+'</button>').join(', ')+'</p>':'')+'</div>'}
+  $('qa').insertAdjacentHTML('afterbegin','<div class="qa">'+h+'</div>')}
+$('qa').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;if(!document.body.classList.contains('checking'))setCheck(true);show(ids.indexOf(b.dataset.k))});
+['Has he shipped agents?','What\'s his weakest result?','Where did he study?','Is he open to relocating?','What has he published?','Can I see code?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>ask1(q));$('chips').appendChild(b)});
+$('af').addEventListener('submit',e=>{e.preventDefault();ask1($('aq').value);$('aq').value=''});
+const openAsk=()=>{openP('ask');setTimeout(()=>$('aq').focus({preventScroll:true}),320)};
+$('askb').addEventListener('click',openAsk);
+
+
+/* Section switch in the top bar: follows the scroll */
+const segs=$('segs'),thumb=$('thumb'),prog=$('prog'),links=[...segs.querySelectorAll('a')];
+const secs=links.map(a=>$(a.dataset.s));let curS='';
+function moveThumb(a){thumb.style.width=a.offsetWidth+'px';thumb.style.transform='translateX('+a.offsetLeft+'px)';thumb.style.opacity=1;
+  if(segs.scrollWidth>segs.clientWidth)segs.scrollTo({left:a.offsetLeft-(segs.clientWidth-a.offsetWidth)/2,behavior:reduce?'auto':'smooth'})}
+function spy(){const y=innerHeight*.38;let k=0;secs.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=y)k=i});
+  const id=links[k].dataset.s;if(id!==curS){curS=id;links.forEach((a,i)=>a.setAttribute('aria-current',i===k?'true':'false'));moveThumb(links[k])}
+  const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;spy()})}},{passive:true});
+addEventListener('resize',()=>{const a=links.find(x=>x.dataset.s===curS);if(a)moveThumb(a)});
+document.fonts&&document.fonts.ready.then(()=>{const a=links.find(x=>x.dataset.s===curS);if(a)moveThumb(a)});
+spy();
+
+/* Agent flight recorder */
+const route=[...document.querySelectorAll('#route li')],log=$('log');
+const SC=[
+ {h:'svc-b stopped',steps:[
+  [0,'00:00',-1,'fault','chaos: crash injected on svc-b',''],
+  [700,'00:13',0,'detect','rules engine opened an incident',''],
+  [600,'00:14',1,'triage','severity high, one service down',''],
+  [700,'00:15',2,'diagnose','read metrics and logs: container exited',''],
+  [650,'00:16',3,'plan','restart_service(svc-b) from the catalog',''],
+  [650,'00:16',4,'gate','OPA: green tier, runs now','ok'],
+  [700,'00:17',5,'execute','container restarted',''],
+  [900,'00:20',6,'verify','health probes pass','ok'],
+  [500,'00:20',7,'closed','healed in 7 s from detection, verified','ok']],
+  end:['Healed and verified','ok','7 seconds from detection to a passing probe.']},
+ {h:'svc-b slow',steps:[
+  [0,'00:00',-1,'fault','chaos: latency toxic on svc-b',''],
+  [700,'00:13',0,'detect','p95 latency over threshold',''],
+  [600,'00:14',1,'triage','severity medium',''],
+  [700,'00:15',2,'diagnose','answered on turn 1, no tool called','y'],
+  [650,'00:16',3,'plan','restart_service(svc-b)',''],
+  [650,'00:16',4,'gate','OPA: green tier, runs now','ok'],
+  [700,'00:17',5,'execute','restarted a service that was never down',''],
+  [900,'00:21',6,'verify','latency still over threshold','no'],
+  [600,'00:26',7,'closed','fault still installed; summary says so','no']],
+  end:['Closed, not fixed','no','The agent restarted the wrong thing. The summary says so instead of claiming success.']},
+ {h:'red-tier fix proposed',steps:[
+  [0,'00:00',-1,'fault','chaos: fault injected',''],
+  [700,'00:13',0,'detect','rules engine opened an incident',''],
+  [600,'00:14',1,'triage','severity high',''],
+  [700,'00:15',2,'diagnose','read metrics, logs and traces',''],
+  [650,'00:16',3,'plan','red-tier action from the catalog',''],
+  [650,'00:16',4,'gate','OPA: red tier, blocked until a human signs','no'],
+  [300,'',4,'wait','','']],
+  yes:[[300,'00:41',4,'approve','approval accepted; event appended to the chain','ok'],[700,'00:42',5,'execute','action ran',''],[900,'00:45',6,'verify','probes pass','ok'],[500,'00:45',7,'closed','fixed with a signed approval on record','ok']],
+  no:[[300,'00:41',4,'reject','rejected by you; nothing ran','no'],[600,'00:41',7,'closed','escalated to on-call with the evidence pack','y']],
+  endY:['Fixed, after a signed approval','ok','In AEGIS the signed approval becomes an event in the hash chain. Here it was simulated.'],endN:['Escalated, nothing ran','wait','A human picks it up with the full record.']}
+];
+let run=0,sc=0,hash=0x811c9dc5,timers=[],gate='';
+const fnv=s=>{let h=hash;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h};
+function line(t,kind,msg,cls){hash=fnv(t+kind+msg);const hx=('0000'+(hash&0xffff).toString(16)).slice(-4);
+  log.insertAdjacentHTML('beforeend','<span class="t">'+t+'</span>  <span class="hh">#'+hx+'</span>  '+(kind+'         ').slice(0,9)+'<span class="'+(cls||'')+'">'+msg+'</span>\n');log.scrollTop=log.scrollHeight}
+let vb=false;
+function paint(i,cls){if(i===6)vb=cls==='no';route.forEach((li,j)=>{let c=j<i?'done':(j===i?'on':'');if(j===4&&gate&&j<=i)c+=' '+gate;if(j===6&&vb&&i>=6)c='bad';li.className=c});
+  $('rfill').style.width='calc('+(Math.max(0,Math.min(i,6))/7*100)+'% + 7.5px)';const rw=$('rwrap');rw.classList.toggle('go',i>=0&&i<7);rw.classList.toggle('stop',vb||(i===4&&gate==='red'))}
+function card(k,h,s,cls,d){$('ik').textContent=k;$('ih').textContent=h;const e=$('is');e.textContent=s;e.className='s '+(cls||'');$('id').textContent=d||''}
+function play(steps,id,after){let t=0;steps.forEach((st,ix)=>{t+=reduce?0:st[0];timers.push(setTimeout(()=>{if(id!==run)return;
+  const [,tm,si,kind,msg,cls]=st;
+  if(kind==='wait'){card('Incident · '+SC[sc].h,'Waiting for your signature','Red tier','wait','');$('appr').classList.add('show');return}
+  if(si===4)gate=cls==='ok'?'green':(kind==='gate'?'red':gate);
+  if(si>=0)paint(si,cls);
+  line(tm,kind,msg,cls);if(after&&ix===steps.length-1)after()},t))})}
+function start(k){sc=k;run++;timers.forEach(clearTimeout);timers=[];hash=0x811c9dc5;gate='';vb=false;$('rfill').style.width='0';$('rwrap').className='rwrap';log.textContent='';$('appr').classList.remove('show');route.forEach(li=>li.className='');
+  document.querySelectorAll('.rtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==k));
+  const S=SC[k],id=run;card('Incident · '+S.h,'Running','In progress','','');
+  play(S.steps,id,()=>{if(S.end)card('Incident · '+S.h,S.end[0],S.end[1]==='ok'?'Verified':'Not verified',S.end[1],S.end[2])})}
+document.querySelectorAll('.rtabs button').forEach(b=>b.addEventListener('click',()=>start(+b.dataset.s)));
+async function edSign(decision){try{if(!window.crypto||!crypto.subtle)return null;
+  const kp=await crypto.subtle.generateKey({name:'Ed25519'},false,['sign','verify']);
+  const payload=JSON.stringify({action_id:'act-'+(hash>>>8).toString(16),decision,ts:new Date().toISOString().replace(/\.\d+Z$/,'Z')});
+  const m=new TextEncoder().encode(payload),sig=new Uint8Array(await crypto.subtle.sign('Ed25519',kp.privateKey,m));
+  const ok=await crypto.subtle.verify('Ed25519',kp.publicKey,sig,m);return{hx:[...sig].map(b=>b.toString(16).padStart(2,'0')).join(''),ok}}catch(e){return null}}
+async function decide(yes){$('appr').classList.remove('show');const S=SC[2],id=run,e=yes?S.endY:S.endN;
+  const r=await edSign(yes?'approve':'reject');if(id!==run)return;
+  if(r){line('00:41','sign','Ed25519 in your browser: '+r.hx.slice(0,12)+'…'+r.hx.slice(-6),'y');line('00:41','check','signature '+(r.ok?'verifies':'FAILS')+' against your public key',r.ok?'ok':'no')}
+  else line('00:41','sign','simulated: this browser has no Ed25519','y');
+  play(yes?S.yes:S.no,id,()=>card('Incident · '+S.h,e[0],yes?'Verified':'Escalated',e[1],e[2]))}
+$('ok').addEventListener('click',()=>decide(true));$('no').addEventListener('click',()=>decide(false));
+let seen=false;const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting&&!seen){seen=true;start(0)}},{threshold:.12});io.observe($('rec'));
+
+/* Capacity toy */
+const AG=[{n:'A',c:'sa',m:[[6,9],[4,7],[2,3]]},{n:'B',c:'sb',m:[[5,8],[3,5],[2,3]]},{n:'C',c:'sc',m:[[4,6],[3,5],[1,2]]}];
+const MAX=16;
+$('port').innerHTML=AG.map(a=>'<div><b><i class="sw '+a.c+'"></i>Agent '+a.n+'</b>'+a.m.map(x=>x[0]+'u +'+x[1]).join(' · ')+'</div>').join('');
+function greedy(cap){let used=0,g=0;const pick=[],drop=[];for(const a of AG){const [u,v]=a.m[0];if(used+u<=cap){pick.push([a,u,v]);used+=u;g+=v}else drop.push([a,u])}return{pick,drop,g,used}}
+function coord(cap){let best={g:-1,used:0,pick:[]};const opts=a=>[null,...a.m];
+  for(const x of opts(AG[0]))for(const y of opts(AG[1]))for(const z of opts(AG[2])){const ch=[x,y,z];let u=0,g=0;ch.forEach(m=>{if(m){u+=m[0];g+=m[1]}});
+    if(u<=cap&&(g>best.g||(g===best.g&&u<best.used)))best={g,used:u,pick:ch.map((m,i)=>m?[AG[i],m[0],m[1]]:null).filter(Boolean)}}return best}
+function bar(el,pick,cap){let x=0;el.innerHTML=pick.map(([a,u])=>{const s='<i class="seg '+a.c+'" style="left:'+(x/MAX*100)+'%;width:'+(u/MAX*100)+'%"></i>';x+=u;return s}).join('')+'<i class="capl" style="left:calc('+(cap/MAX*100)+'% - 1px)"></i>'}
+function toy(){const cap=+$('cap').value;$('capv').textContent=cap+' units';
+  const r1=greedy(cap),r2=coord(cap);bar($('t1'),r1.pick,cap);bar($('t2'),r2.pick,cap);
+  $('g1').textContent='gain '+r1.g;$('g2').textContent='gain '+r2.g;
+  $('n1').textContent=(r1.pick.map(([a,u,v])=>a.n+' '+u+'u +'+v).join(' · ')||'nothing fits')+(r1.drop.length?'. Dropped: '+r1.drop.map(([a,u])=>a.n+'\'s '+u+'u move').join(', '):'');
+  $('n2').textContent=r2.pick.map(([a,u,v])=>a.n+' '+u+'u +'+v).join(' · ');
+  $('vd').textContent=r2.g>r1.g?'Coordinating wins by '+(r2.g-r1.g)+' while capacity is tight.':'A tie: with room to spare there is little to coordinate.'}
+$('cap').addEventListener('input',toy);toy();
+
+/* Filing verifier */
+const fig=$('fig'),cvs=$('cv'),cx=cvs.getContext('2d');
+const stage=fig.querySelector('.stage'),fcard=$('card');
+const fsteps=[...document.querySelectorAll('#steps li')];
+let W=0,H=0,dpr=1,P=[],pg={},mode=1,t0=performance.now(),paused=reduce,tp=0,col={},live=false;
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+function colors(){const tmp=document.createElement('i');document.body.appendChild(tmp);const r={};
+  for(const v of['--ink','--mute','--paper','--red','--rule']){tmp.style.color='var('+v+')';r[v]=getComputedStyle(tmp).color}tmp.remove();col=r}
+function layout(){const r=fig.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cvs.width=W*dpr;cvs.height=H*dpr;
+  const s=stage.getBoundingClientRect();const sx=s.left-r.left,sy=s.top-r.top;
+  const pw=Math.min(s.width*.86,440),ph=Math.min(pw*1.02,s.height-24);
+  pg={x:sx+(s.width-pw)/2,y:sy+(s.height-ph)/2,w:pw,h:ph};
+  const m=pw*.09,iw=pw-2*m,lh=Math.max(9,ph*.041);sd=7;P=[];
+  const ln=(y,f)=>{const len=iw*f;for(let x=0;x<len;x+=3.4)P.push({tx:pg.x+m+x,ty:y,sx:rnd()*W,sy:H*(.55+.45*rnd()),d:rnd()*.7})};
+  let y=pg.y+ph*.17;for(let i=0;i<4;i++){ln(y,i===3?.55:.82+rnd()*.18);y+=lh}
+  pg.tab=y+lh*.6;y=pg.tab+lh*5.2;
+  for(let i=0;i<7;i++){ln(y,i===6?.4:.78+rnd()*.22);y+=lh}
+  pg.m=m;pg.iw=iw;pg.lh=lh}
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const seg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
+function draw(now){
+  if(!live&&!reduce){requestAnimationFrame(draw);return}
+  const t=paused?tp:((now-t0)/1000)%(mode===1?9.5:9);if(!paused)tp=t;
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  const T=reduce?99:t,LP=mode===1?9.5:9,out=reduce?0:ease(seg(T,LP-1.1,LP-.2)),A=1-out;
+  const a1=seg(T,0,.6);
+  cx.globalAlpha=(.25+.75*a1)*(1-out*.7);cx.fillStyle=col['--paper'];cx.shadowColor='rgba(0,0,0,.16)';cx.shadowBlur=24;cx.shadowOffsetY=10;
+  cx.fillRect(pg.x,pg.y,pg.w,pg.h);cx.shadowColor='transparent';cx.globalAlpha=1;
+  cx.fillStyle=col['--mute'];
+  for(const p of P){const k=ease(seg(T,p.d,p.d+1.1))*(1-ease(seg(T,LP-1.1+p.d*.6,LP-.3)));cx.fillRect(p.sx+(p.tx-p.sx)*k,p.sy+(p.ty-p.sy)*k,1.8,1.8)}
+  const a2=seg(T,1.6,2.2)*A;cx.globalAlpha=a2;cx.fillStyle=col['--ink'];
+  const fs=Math.max(10,pg.w*.03),m=pg.m,L=pg.x+m,R=pg.x+pg.w-m,c1=R-pg.iw*.32,c2=R;
+  cx.font='600 '+fs+'px "Hanken Grotesk",sans-serif';cx.textBaseline='middle';cx.textAlign='left';
+  cx.fillText('Ashford Components · Annual report 2025',L,pg.y+pg.h*.08);cx.textAlign='right';cx.fillStyle=col['--mute'];cx.fillText('Page 42',R,pg.y+pg.h*.08);
+  const rh=pg.lh*1.25,ty=pg.tab+rh*.6;
+  [['USD millions','FY 2025','FY 2024'],['Cash and cash equivalents','48.6','43.1'],['Trade receivables','71.2','67.5']].forEach((rw,i)=>{const yy=ty+i*rh*1.15;cx.font=(i?'500 ':'600 ')+fs+'px "Hanken Grotesk",sans-serif';cx.fillStyle=i?col['--ink']:col['--mute'];
+    cx.textAlign='left';cx.fillText(rw[0],L,yy);cx.textAlign='right';cx.fillText(rw[1],c1,yy);cx.fillText(rw[2],c2,yy);
+    cx.globalAlpha=a2*.6;cx.fillStyle=col['--rule'];cx.fillRect(L,yy+rh*.55,pg.iw,1);cx.globalAlpha=a2});
+  cx.globalAlpha=1;
+  const cellY=ty+rh*1.15,cw=cx.measureText('48.6').width;
+  const stop=mode===1?cellY:pg.y+pg.h-10,sc2=seg(T,2.3,mode===1?3.6:4.4);
+  if(sc2>0&&sc2<1){const yy=pg.y+12+(stop-pg.y-12)*ease(sc2);cx.fillStyle='rgba(255,230,0,.38)';cx.fillRect(pg.x,yy-pg.lh*.6,pg.w,pg.lh*1.2);cx.fillStyle='rgba(200,170,0,.9)';cx.fillRect(pg.x,yy,pg.w,1.5)}
+  fsteps[0].className=T<1.6?'on':'done';fsteps[1].className=T<2.3?'':(T<(mode===1?3.6:4.4)?'on':'done');
+  if(mode===1){
+    cx.globalAlpha=A;const h=seg(T,3.6,4.2);if(h>0){cx.fillStyle='#ffe600';cx.fillRect(c1-cw-6,cellY-rh*.45,(cw+12)*h,rh*.9);if(h>.6){cx.fillStyle='#121212';cx.textAlign='right';cx.fillText('48.6',c1,cellY)}}
+    const e=seg(T,4.2,4.9);if(e>0){cx.strokeStyle=col['--red'];cx.lineWidth=1.8;cx.beginPath();cx.ellipse(c1-cw/2,cellY,cw*.95+8,rh*.75,-.08,-1.2,-1.2+Math.PI*2.15*e);cx.stroke()}
+    const th=seg(T,4.9,5.8),fr=fig.getBoundingClientRect(),cr=fcard.getBoundingClientRect(),stk=cr.top-fr.top>pg.y+pg.h-4;
+    if(th>0&&!stk){const sx=c1+cw*.45+10,sy=cellY,ex=cr.left-fr.left-2,ey=cr.top-fr.top+cr.height/2,mx=(sx+ex)/2,my=sy-60;
+      cx.strokeStyle=col['--red'];cx.lineWidth=1.6;cx.beginPath();const N=40,k=Math.round(N*ease(th));
+      for(let i=0;i<=k;i++){const u=i/N,x=(1-u)*(1-u)*sx+2*(1-u)*u*mx+u*u*ex,y=(1-u)*(1-u)*sy+2*(1-u)*u*my+u*u*ey;i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+      if(th>=1){cx.fillStyle=col['--red'];cx.beginPath();cx.arc(ex,ey,3.5,0,7);cx.fill()}}
+    fsteps[2].className=T<4.9?'':(T<5.8?'on':'done');fcard.classList.toggle('wait',T<5.6);
+  }else{
+    const s=seg(T,4.4,5.2);if(s>0){cx.save();cx.translate(pg.x+pg.w*.62,pg.y+pg.h*.62);cx.rotate(-.12);const sca=1.25-.25*ease(s);cx.scale(sca,sca);cx.globalAlpha=ease(s)*A;
+      cx.strokeStyle=col['--red'];cx.fillStyle=col['--red'];cx.lineWidth=2.5;const sw=pg.w*.5,sh=pg.w*.13;cx.strokeRect(-sw/2,-sh/2,sw,sh);
+      cx.font='700 '+(fs*1.35)+'px "Hanken Grotesk",sans-serif';cx.textAlign='center';cx.fillText('No source found',0,1);cx.restore()}
+    fsteps[2].className=T<4.4?'':(T<5.2?'on':'done');fcard.classList.toggle('wait',T<5.1);
   }
-
-  /* ---------- pointer ring, tilting cards ---------- */
-  var mx = 0, my = 0, mouseOn = false;
-  if (fine && !reduce){
-    var ring = document.createElement('div'); ring.id = 'ring'; document.body.appendChild(ring);
-    var cx = 0, cy = 0, tx = 0, ty = 0;
-    addEventListener('pointermove', function(e){ tx = e.clientX; ty = e.clientY; ring.style.opacity = 1;
-      mx = e.clientX/innerWidth*2-1; my = e.clientY/innerHeight*2-1; mouseOn = true; }, {passive:true});
-    document.addEventListener('pointerover', function(e){ ring.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button'))); });
-    (function follow(){ cx += (tx-cx)*0.2; cy += (ty-cy)*0.2; ring.style.transform = 'translate3d('+cx+'px,'+cy+'px,0)'; requestAnimationFrame(follow); })();
-    [].forEach.call(document.querySelectorAll('.card'), function(c){
-      c.addEventListener('pointermove', function(e){
-        var r = c.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
-        c.style.setProperty('--mx', x*100+'%'); c.style.setProperty('--my', y*100+'%');
-        c.style.transform = 'rotateX('+((0.5-y)*9)+'deg) rotateY('+((x-0.5)*11)+'deg) translateZ(8px)';
-      });
-      c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
-    });
-  }
-
-  /* ---------- headings rise once, counters run once ---------- */
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:0.3});
-    [].forEach.call(document.querySelectorAll('.rise'), function(el){ io.observe(el); });
-    var co = new IntersectionObserver(function(es){ es.forEach(function(e){
-      if (!e.isIntersecting) return; co.unobserve(e.target);
-      var el = e.target, to = +el.dataset.count, from = +(el.dataset.from||0), suf = el.dataset.suffix||'', s = performance.now();
-      if (reduce) return;
-      (function run(now){ var p = Math.min(1,(now-s)/1500), v = Math.round(from+(to-from)*(1-Math.pow(1-p,4)));
-        el.textContent = v.toLocaleString('en-US')+suf; if (p<1) requestAnimationFrame(run); })(s);
-    }); }, {threshold:0.6});
-    [].forEach.call(document.querySelectorAll('[data-count]'), function(el){ co.observe(el); });
-  } else [].forEach.call(document.querySelectorAll('.rise'), function(el){ el.classList.add('in'); });
-
-  /* ---------- scroll state ---------- */
-  var stage = 0, stageTarget = 0, dimTarget = 1, dim = 1, capIdx = -1, centres = [], innerC = [], storyEnd = 0, contactC = 0;
-  function mid(el){ var r = el.getBoundingClientRect(); return r.top + scrollY + r.height/2; }
-  function measure(){
-    centres = anchors.map(mid); centres[0] = innerHeight/2;
-    innerC = scenes.map(function(el){ return mid(el.parentNode); });
-    storyEnd = centres[centres.length-2]; contactC = centres[centres.length-1];
-  }
-  function ease(x){ x = Math.min(1,Math.max(0,x)); return x*x*(3-2*x); }
-  function onScroll(){
-    var vh = innerHeight, y = scrollY + vh/2, t = centres.length-1, i;
-    bar.classList.toggle('stuck', scrollY > 30);
-    for (i=0;i<centres.length-1;i++){
-      if (y < centres[i+1]){
-        var win = Math.min(centres[i+1]-centres[i], vh*0.95);          // each change happens in the last screen before the next scene
-        t = i + ease(((y-(centres[i+1]-win))/win - 0.12)/0.76); break;
-      }
-    }
-    stageTarget = t;
-    var past = ease((y - storyEnd - vh*0.4)/(vh*0.5)), back = ease((y - contactC + vh*0.95)/(vh*0.7));
-    dimTarget = Math.max(1 - past*0.88, back*0.9);
-    var idx = Math.round(t);
-    if (idx !== capIdx){ capIdx = idx; caption.innerHTML = CAPTIONS[idx]; }
-    caption.style.opacity = (CAPTIONS[idx] && past < 0.3) ? 1 : 0;
-    var max = root.scrollHeight - vh; railFill.style.transform = 'scaleY('+(max>0?scrollY/max:0)+')';
-    if (!reduce) for (i=0;i<scenes.length;i++){
-      var d = Math.abs(innerC[i]-y)/(vh*0.62), o = 1-ease(d-0.25);
-      scenes[i].style.opacity = 0.08+0.92*o; scenes[i].style.transform = 'translate3d(0,'+((1-o)*(innerC[i]>y?46:-46))+'px,0)';
-    }
-  }
-  addEventListener('scroll', onScroll, {passive:true});
-  addEventListener('resize', function(){ measure(); onScroll(); });
-  addEventListener('load', function(){ measure(); onScroll(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); onScroll(); });
-  measure(); onScroll();
-
-  /* ---------- the 3D piece: one particle field, six arrangements ---------- */
-  var gl = canvas.getContext('webgl', {antialias:true, alpha:true, premultipliedAlpha:false});
-  var tapeX = 0;
-  function tapeOnly(now){ if (!reduce && tape){ tape.style.transform = 'translate3d('+(-((scrollY*0.5 + now*0.03) % (tape.scrollWidth/2)))+'px,0,0)'; } requestAnimationFrame(tapeOnly); }
-  if (!gl || gl.getParameter(gl.MAX_VERTEX_ATTRIBS) < 8) { caption.style.display = 'none'; requestAnimationFrame(tapeOnly); return; }
-
-  var small = innerWidth <= 860;
-  var N = small ? 6000 : 16000;
-  var PAGES = 12, LINES = 24, PW = 1.36, PH = 1.8, HOTN = small ? 44 : 72;
-  var PASS = [[1,5],[4,13],[6,8],[9,17],[11,10]];            // five (page,line) pairs that turn out to hold the answer
-  var NH = PASS.length*HOTN;
-  function rnd(){ return Math.random(); }
-  function gauss(){ return (rnd()+rnd()+rnd()+rnd()-2)/1.15; }
-  function onSphere(r){ var th = rnd()*6.2832, ph = Math.acos(2*rnd()-1); return [r*Math.sin(ph)*Math.cos(th), r*Math.cos(ph), r*Math.sin(ph)*Math.sin(th)]; }
-  function add(a,b){ return [a[0]+b[0],a[1]+b[1],a[2]+b[2]]; }
-  function lerp3(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
-
-  var lineLen = [];
-  for (var p=0;p<PAGES;p++){ lineLen[p]=[]; for (var l=0;l<LINES;l++){
-    var blank = (l===0 || l===LINES-1 || rnd()<0.13);
-    lineLen[p][l] = blank ? 0 : (rnd()<0.2 ? 0.35+rnd()*0.3 : 0.78+rnd()*0.22);
-  }}
-  PASS.forEach(function(q){ lineLen[q[0]][q[1]] = 0.95; });
-  function isPass(p,l){ for (var k=0;k<PASS.length;k++) if (PASS[k][0]===p && PASS[k][1]===l) return true; return false; }
-  function pagePos(p,l,u){ return [ -PW/2 + u*lineLen[p][l]*PW + (p-(PAGES-1)/2)*0.022, PH/2-(l+0.5)*PH/LINES, (p-(PAGES-1)/2)*0.2 ]; }
-  function answerPos(k,u,z,s){ return [ (-PW/2 + u*0.95*PW)*s, (0.32 - k*0.16)*s, z ]; }
-
-  // the agent team: a core, seven agents around it, spokes, links and two orbits
-  var NODES = [[0,0,0]], AG = 7;
-  for (var a=0;a<AG;a++){ var yy = 1-(a+0.5)*2/AG, rr = Math.sqrt(1-yy*yy), an = a*2.39996; NODES.push([Math.cos(an)*rr*1.3, yy*1.05, Math.sin(an)*rr*1.3]); }
-  function netPos(){
-    var r = rnd(), n, m, t;
-    if (r < 0.13) return onSphere(0.30);
-    if (r < 0.45){ n = 1+Math.floor(rnd()*AG); return add(NODES[n], onSphere(0.17)); }
-    if (r < 0.70){ n = 1+Math.floor(rnd()*AG); t = 0.2+rnd()*0.68; return add(lerp3(NODES[0],NODES[n],t), onSphere(0.012)); }
-    if (r < 0.82){ n = 1+Math.floor(rnd()*AG); m = 1+(n%AG); return add(lerp3(NODES[n],NODES[m],rnd()), onSphere(0.01)); }
-    var th = rnd()*6.2832, R = rnd()<0.5?1.62:1.84, tilt = R<1.7?0.5:-0.75, x = Math.cos(th)*R, z = Math.sin(th)*R;
-    return [x, z*Math.sin(tilt), z*Math.cos(tilt)];
-  }
-
-  var S = 6, P = [], i, k;
-  for (k=0;k<S;k++) P.push(new Float32Array(N*3));
-  var seed = new Float32Array(N), hot = new Float32Array(N);
-  function put(arr,i,v){ arr[i*3]=v[0]; arr[i*3+1]=v[1]; arr[i*3+2]=v[2]; }
-  var H = 0.86, EDGES = [];
-  [-1,1].forEach(function(a){ [-1,1].forEach(function(b){ EDGES.push([0,a,b],[1,a,b],[2,a,b]); }); });
-  var GOLD = Math.PI*(3-Math.sqrt(5));
-
-  for (i=0;i<N;i++){
-    seed[i] = rnd();
-    var isHot = i < NH, pg, ln, u = rnd(); k = Math.floor(i/HOTN);
-    if (isHot){ pg = PASS[k][0]; ln = PASS[k][1]; hot[i] = 1; }
-    else { do { pg = Math.floor(rnd()*PAGES); ln = Math.floor(rnd()*LINES); } while (lineLen[pg][ln]===0 || isPass(pg,ln)); }
-
-    // 0: orb. An even shell with some dust inside; the shader makes it breathe.
-    if (rnd() < 0.84){ var fy = 1-(i+0.5)*2/N, fr = Math.sqrt(1-fy*fy), fa = i*GOLD; put(P[0],i,[Math.cos(fa)*fr*1.32, fy*1.32, Math.sin(fa)*fr*1.32]); }
-    else put(P[0],i,onSphere(0.25+rnd()*0.95));
-    // 1: agent team
-    put(P[1],i, isHot ? add(NODES[i%NODES.length], onSphere(i%NODES.length===0?0.13:0.07)) : netPos());
-    // 2: the pile
-    var r = 1.02 + gauss()*0.36, sp = onSphere(r); put(P[2],i,[sp[0]*1.15, sp[1]*0.9, sp[2]]);
-    // 3: parsed pages
-    var pp = pagePos(pg,ln,u); put(P[3],i,pp);
-    // 4: retrieval. The stack opens up; five passages come forward as the answer.
-    put(P[4],i, isHot ? answerPos(k,u,1.15,1) : [pp[0],pp[1],pp[2]*1.3-0.25]);
-    // 5: sealed box, the answer resting inside
-    if (isHot) put(P[5],i,answerPos(k,u,0,0.72));
-    else if (rnd()<0.42){
-      var e = EDGES[Math.floor(rnd()*12)], v=[0,0,0], ax=e[0], o=[0,1,2].filter(function(x){return x!==ax;});
-      v[ax]=(rnd()*2-1)*H; v[o[0]]=e[1]*H; v[o[1]]=e[2]*H; put(P[5],i,v);
-    } else {
-      var f = Math.floor(rnd()*3), w=[(rnd()*2-1)*H,(rnd()*2-1)*H,(rnd()*2-1)*H], g = 9;
-      w = w.map(function(x){ return rnd()<0.75 ? Math.round(x/H*g)/g*H : x; });
-      w[f] = (rnd()<0.5?-1:1)*H; put(P[5],i,w);
-    }
-  }
-
-  // threads from each source passage to its line in the answer
-  var L = PASS.length*2, LP = [];
-  for (k=0;k<S;k++) LP.push(new Float32Array(L*3));
-  var ls = new Float32Array(L), lh = new Float32Array(L);
-  PASS.forEach(function(q,k){
-    var src = pagePos(q[0],q[1],0.5), src2=[src[0],src[1],src[2]*1.3-0.25], ans = answerPos(k,0.5,1.15,1);
-    [0,1].forEach(function(end){ var j=k*2+end; lh[j]=1;
-      put(LP[3],j,src); put(LP[4],j,end?ans:src2); put(LP[5],j,answerPos(k,0.5,0,0.72)); });
-  });
-
-  var VS = [
-    'attribute vec3 a0,a1,a2,a3,a4,a5; attribute float aSeed,aHot;',
-    'uniform float uT,uTime,uAspect,uIntro,uPx,uScale,uGlow,uDim,uOrb,uNet; uniform vec2 uRot,uShift,uMouse;',
-    'varying float vHot,vA,vDepth;',
-    'void main(){',
-    '  float s=floor(min(uT,5.999)), f=uT-s;',
-    '  float fl=clamp(f*1.5-aSeed*0.5,0.,1.); fl=fl*fl*(3.-2.*fl);',
-    '  vec3 A,B;',
-    '  if(s<0.5){A=a0;B=a1;} else if(s<1.5){A=a1;B=a2;} else if(s<2.5){A=a2;B=a3;} else if(s<3.5){A=a3;B=a4;} else if(s<4.5){A=a4;B=a5;} else {A=a5;B=a0;}',
-    '  vec3 p=mix(A,B,fl);',
-    '  p+=normalize(p+vec3(.001))*sin(fl*3.14159)*0.42*(aSeed-0.3);',                          // fly out a little on the way
-    '  p+=normalize(p+vec3(.001))*uOrb*(.11*sin(p.y*4.5+uTime*1.2+p.x*2.5)+.06*sin(p.x*7.-uTime*.9+p.z*4.));', // the orb breathes
-    '  float loose=.12+.9*smoothstep(1.3,2.,uT)*(1.-smoothstep(2.,2.7,uT));',
-    '  p+=loose*0.07*vec3(sin(uTime*.6+aSeed*40.),cos(uTime*.5+aSeed*31.),sin(uTime*.4+aSeed*57.));',
-    '  p*=uIntro;',
-    '  float cy=cos(uRot.x),sy=sin(uRot.x),cx=cos(uRot.y),sx=sin(uRot.y);',
-    '  p=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z);',
-    '  p=vec3(p.x,cx*p.y-sx*p.z,sx*p.y+cx*p.z);',
-    '  float d=4.8-p.z;',
-    '  vec2 c=vec2(p.x*uScale/d/uAspect+uShift.x,p.y*uScale/d+uShift.y);',
-    '  vec2 dd=(c-uMouse)*vec2(uAspect,1.); float m=exp(-dot(dd,dd)*7.);',                      // particles step aside for the pointer
-    '  c+=normalize(dd+vec2(.0001))*m*.085/vec2(uAspect,1.);',
-    '  gl_Position=vec4(c,0.,1.);',
-    '  float pulse=uNet*pow(max(0.,sin(length(a1)*8.-uTime*2.6)),10.);',                        // work moving through the team
-    '  gl_PointSize=uPx*(1.+aHot*uGlow*.9+m*1.2+pulse*1.3)*(4.2/d)*(.55+aSeed*.85);',
-    '  vHot=clamp(aHot*uGlow+pulse*.9+m*.35,0.,1.);',
-    '  vDepth=clamp((p.z+1.5)/3.,0.,1.);',
-    '  vA=clamp(.38+.62*vDepth,.24,1.)*(1.-uDim*.45*(1.-aHot))+pulse*.6;',
-    '}'].join('\n');
-  var FS = [
-    'precision mediump float; varying float vHot,vA,vDepth; uniform float uLine,uAlpha;',
-    'void main(){',
-    '  float a=1.;',
-    '  if(uLine<.5){ float d=length(gl_PointCoord-.5)*2.; a=exp(-d*d*4.5)*.75+smoothstep(.42,.0,d)*.7; a*=smoothstep(1.,.8,d); }',
-    '  vec3 c=mix(vec3(.38,.54,1.),vec3(.95,.93,.89),smoothstep(.15,.85,vDepth));',
-    '  c=mix(c,vec3(1.,.89,.30),vHot);',
-    '  gl_FragColor=vec4(c,a*mix(vA,1.,vHot*.6)*uAlpha);',
-    '}'].join('\n');
-  function sh(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
-    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
-  var prog;
-  try{
-    prog = gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(prog);
-    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-  }catch(err){ console.warn('3D scene disabled:', err.message); caption.style.display='none'; requestAnimationFrame(tapeOnly); return; }
-  gl.useProgram(prog);
-  var U = {}; ['uT','uTime','uAspect','uIntro','uPx','uScale','uGlow','uDim','uOrb','uNet','uRot','uShift','uMouse','uLine','uAlpha'].forEach(function(n){ U[n]=gl.getUniformLocation(prog,n); });
-  var LOC = ['a0','a1','a2','a3','a4','a5','aSeed','aHot'].map(function(n){ return gl.getAttribLocation(prog,n); });
-  function buffers(arrs){ return arrs.map(function(a){ var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW); return b; }); }
-  var PB = buffers(P.concat([seed,hot])), LB = buffers(LP.concat([ls,lh]));
-  function bind(set){ set.forEach(function(b,i){ if(LOC[i]<0) return; gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.enableVertexAttribArray(LOC[i]); gl.vertexAttribPointer(LOC[i], i<6?3:1, gl.FLOAT,false,0,0); }); }
-  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.disable(gl.DEPTH_TEST); gl.clearColor(0,0,0,0);
-
-  var W=0,Hh=0,dpr=1, baseX=0, baseY=0, baseScale=2;
-  function resize(){
-    dpr = Math.min(devicePixelRatio||1, 2); W = innerWidth; Hh = innerHeight;
-    canvas.width = Math.round(W*dpr); canvas.height = Math.round(Hh*dpr);
-    gl.viewport(0,0,canvas.width,canvas.height);
-    small = W <= 860; var aspect = W/Hh;
-    if (small){ baseX = 0; baseY = 0.36; baseScale = 1.75*Math.min(1, aspect/0.62); }
-    else { baseX = 0.5; baseY = 0.03; baseScale = 2.75*Math.min(1, aspect/1.5); }
-  }
-  addEventListener('resize', resize); resize();
-
-  var rx=0, ry=0, spin=-0.62, last = performance.now(), t0 = last, running = true, FIX = -0.4;
-  document.addEventListener('visibilitychange', function(){ running = !document.hidden; if (running){ last = performance.now(); requestAnimationFrame(frame); } });
-  function sstep(a,b,x){ x=Math.min(1,Math.max(0,(x-a)/(b-a))); return x*x*(3-2*x); }
-
-  function frame(now){
-    if (!running) return;
-    var dt = Math.min(0.05,(now-last)/1000); last = now;
-    var time = reduce ? 0 : (now-t0)/1000, k = reduce ? 1 : 1-Math.pow(0.0015,dt);
-    stage += (stageTarget-stage)*k; dim += (dimTarget-dim)*k;
-    rx += (mx-rx)*k*0.6; ry += (my-ry)*k*0.6;
-    var intro = reduce ? 1 : 1-Math.pow(1-Math.min(1,Math.max(0,(now-introAt)/2400)),4);
-    if (!root.classList.contains('ready')) intro = 0;
-
-    var orb = 1-sstep(0,0.8,stage) + sstep(5.2,6,stage);
-    var net = sstep(0.3,1,stage)*(1-sstep(1.15,1.8,stage));
-    var flat = sstep(2.3,3,stage)*(1-sstep(4.3,5,stage));          // pages and retrieval want one good angle, not a spin
-    var glow = sstep(3.35,4,stage)*(1-sstep(5.2,6,stage));
-    // free spin, except while the pages are up, when it settles to the nearest turn of a fixed angle
-    var target = FIX + 0.36*sstep(3.35,4,stage) + 6.2832*Math.round((spin-FIX)/6.2832);
-    if (!reduce) spin += dt*(0.07+0.16*net+0.06*orb)*(1-flat) + (target-spin)*Math.min(1,dt*3.2)*flat;
-    else spin = FIX;
-
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(U.uT, stage); gl.uniform1f(U.uTime, time); gl.uniform1f(U.uAspect, W/Hh);
-    gl.uniform1f(U.uIntro, intro); gl.uniform1f(U.uPx, (small?4.2:5.2)*dpr);
-    gl.uniform1f(U.uScale, baseScale*(1-0.04*orb-0.24*net));
-    gl.uniform1f(U.uGlow, glow); gl.uniform1f(U.uDim, glow*(1-0.45*sstep(4.2,5,stage)));
-    gl.uniform1f(U.uOrb, orb); gl.uniform1f(U.uNet, net);
-    gl.uniform2f(U.uRot, spin + 0.1*Math.sin(time*0.2) + rx*0.4, 0.2 + ry*0.24);
-    gl.uniform2f(U.uShift, baseX - (small?0:0.04*net), baseY);
-    gl.uniform2f(U.uMouse, mouseOn ? mx : 9, mouseOn ? -my : 9);
-    gl.uniform1f(U.uAlpha, dim*(small?0.8:0.95)); gl.uniform1f(U.uLine, 0);
-    bind(PB); gl.drawArrays(gl.POINTS,0,N);
-
-    var thread = sstep(3.5,4,stage)*(1-sstep(4.25,4.8,stage));
-    if (thread > 0.01){ gl.uniform1f(U.uLine,1); gl.uniform1f(U.uAlpha, dim*thread*0.55); bind(LB); gl.drawArrays(gl.LINES,0,L); }
-
-    if (!reduce && tape) tape.style.transform = 'translate3d('+(-((scrollY*0.5 + now*0.03) % (tape.scrollWidth/2)))+'px,0,0)';
-    requestAnimationFrame(frame);
-  }
-  canvas.classList.add('on');
-  requestAnimationFrame(frame);
-})();
+  cx.globalAlpha=1;requestAnimationFrame(draw)}
+function setMode(k){mode=k;$('m1').setAttribute('aria-pressed',k===1);$('m2').setAttribute('aria-pressed',k===2);
+  const st=$('st'),at=$('at');
+  if(k===1){$('q').textContent='What was cash and cash equivalents at year-end 2025?';st.textContent='Verified · page 42';st.className='st ok';at.innerHTML='Cash and cash equivalents were <mark>$48.6 million</mark> at year-end 2025.'}
+  else{$('q').textContent='What were Ashford\'s 2025 Scope 3 emissions?';st.textContent='Abstained · no source figure';st.className='st no';at.textContent='I couldn\'t find a 2025 Scope 3 figure in this filing, so I\'m not giving one.'}
+  t0=performance.now();tp=paused?8:0}
+$('m1').addEventListener('click',()=>setMode(1));$('m2').addEventListener('click',()=>setMode(2));
+const pz=$('pz');
+pz.addEventListener('click',()=>{paused=!paused;pz.setAttribute('aria-pressed',paused);pz.textContent=paused?'Play':'Pause';if(!paused)t0=performance.now()-tp*1000});
+if(reduce)pz.hidden=true;
+colors();layout();
+const ro=new ResizeObserver(()=>layout());ro.observe(fig);
+const io2=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting&&!live){live=true;t0=performance.now()-tp*1000}else if(!x.isIntersecting)live=false}},{threshold:.2});io2.observe(fig);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colors);
+const mo=new MutationObserver(colors);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.fonts&&document.fonts.ready.then(()=>layout());
+requestAnimationFrame(draw);
+}
 </script>
 </body>
 </html>
