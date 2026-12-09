@@ -113,6 +113,18 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 @keyframes rip{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.08);opacity:0}}
 .watch{position:relative;width:var(--w);aspect-ratio:1;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),scale 1.2s cubic-bezier(.2,.8,.2,1);scale:.94}
 .ready .watch{scale:1}
+.socket{position:absolute;inset:0;border-radius:50%}
+.head{position:fixed;left:0;top:0;width:var(--w);aspect-ratio:1;z-index:45;transform-origin:0 0;will-change:transform;opacity:0}
+.head.placed{opacity:1}
+.hin{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),scale 1.2s cubic-bezier(.2,.8,.2,1);scale:.94}
+.ready .hin{scale:1}
+.head .face .clock,.head .face .lbl,.head .face .cap,.head .face .lat{transition:opacity .25s}
+.head.small .face .clock,.head.small .face .lbl,.head.small .face .cap,.head.small .face .lat{opacity:0}
+.head.small .face .vis{top:50%;width:84cqw}
+.head.docked .case{box-shadow:0 18px 40px -10px rgba(5,10,34,.65),0 0 0 1.5px rgba(255,255,255,.14) inset}
+.head.docked .face{cursor:pointer}
+.head.listening .case{animation:hpulse 1.2s ease-out infinite}
+@keyframes hpulse{0%{box-shadow:0 0 0 0 rgba(138,151,248,.6)}100%{box-shadow:0 0 0 26px rgba(138,151,248,0)}}
 .floor{position:absolute;bottom:2%;width:calc(var(--w) * .9);height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,18,56,.28),transparent);filter:blur(6px)}
 .strap{position:absolute;left:24%;width:52%;height:calc(var(--w) * .42);background:linear-gradient(90deg,#10131c,#232838 46%,#2a2f41 54%,#10131c);z-index:0}
 .strap::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(255,255,255,.035) 9px 10px)}
@@ -188,9 +200,7 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
       <div class="floor" aria-hidden="true"></div>
       <div class="watch" id="watch">
         <div class="strap t" aria-hidden="true"></div><div class="strap b" aria-hidden="true"></div>
-        <button class="hw home" id="home" aria-label="Home button: press and speak to the watch" title="Press and speak"></button>
-        <span class="hw back" aria-hidden="true"></span>
-        <div class="case"><div class="bezel"><svg class="ticks" viewBox="0 0 100 100" id="ticks" aria-hidden="true"></svg></div><div class="face" data-s="idle" role="img" aria-label="Watch screen"></div><div class="glass"></div></div>
+        <div class="socket" id="socket" aria-hidden="true"></div>
       </div>
     </div>
     <p class="lede">Applied AI engineer in Chennai. I <span class="cl" data-c="a">lead engineering on a Microsoft 365 agent for executives</span>, ship retrieval that cites its source or says it can't, and research how parallel search agents share capacity. <b>Every project below comes with a short film.</b>
@@ -216,102 +226,47 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 <style>
 .night{background:var(--night);color:var(--nink);--line:var(--nline);--mute:var(--nmute)}
 .dusk{height:clamp(60px,12vh,140px);background:linear-gradient(var(--paper),var(--night))}
-.work{padding:clamp(20px,4vh,48px) 0 clamp(64px,10vh,120px)}
-.whead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(28px,5vh,56px)}
-.whead p{color:var(--nmute);max-width:58ch}
-.room{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
-.reel{list-style:none;margin:0;padding:0}
-.grp{font-size:15px;color:var(--nmute);padding:26px 0 10px;border-bottom:1px solid var(--nline)}
-.grp:first-child{padding-top:0}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;width:100%;padding:14px 0 15px;border:0;border-bottom:1px solid var(--nline);background:none;text-align:left;color:var(--nmute);transition:color .25s}
-.it .th{display:none}
-.it .t{font-size:clamp(30px,3.3vw,46px);text-wrap:balance;line-height:1;font-weight:700;font-stretch:72%;letter-spacing:-.01em;transition:color .25s,translate .35s cubic-bezier(.2,.8,.2,1)}
-.it .k{grid-column:1;font-size:15px;margin-top:6px}
-.it.pp .t{font-size:clamp(24px,2.3vw,32px);font-stretch:80%}
-.it .st{grid-column:2;grid-row:1/3;align-self:center;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--nline);white-space:nowrap}
-.it:hover,.it.on{color:var(--nink)}
-.it.on .t{translate:10px 0}
-.it.on .st{border-color:#8a97f8;color:#c9cffd}
-.screen{position:sticky;top:96px;display:grid;gap:16px}
-.track{position:relative}
-.scr{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000 center/cover no-repeat;box-shadow:0 40px 80px -30px #000,0 0 0 1px var(--nline);cursor:pointer}
-.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
-.scr video.show{opacity:1}
-.scr .hint{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(5,10,34,.72);backdrop-filter:blur(8px);font-size:14px;font-weight:600;opacity:0;transition:opacity .25s}
-.scr:hover .hint,.scr:focus-visible .hint{opacity:1}
-.sinfo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.sinfo b{display:block;font-size:22px;font-weight:700;font-stretch:90%}
-.sinfo span{color:var(--nmute);font-size:15px}
-.sacts{display:flex;flex-wrap:wrap;gap:8px}
+.work{padding:clamp(8px,2vh,24px) 0 clamp(64px,10vh,120px)}
+.stack{position:relative;display:grid;gap:28px}
+.snapm{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-margin-top:88px;pointer-events:none}
+.card{--tint:#8a97f8;--d:0;position:sticky;top:88px;height:calc(100vh - 112px);min-height:540px;max-height:860px;display:grid;grid-template-columns:minmax(0,3.5fr) minmax(0,8.5fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(24px,3vw,44px);border-radius:28px;background:radial-gradient(ellipse 60% 70% at 88% 12%,color-mix(in srgb,var(--tint) 30%,transparent),transparent 70%),radial-gradient(ellipse 50% 60% at 0% 100%,color-mix(in srgb,var(--tint) 12%,transparent),transparent 70%),#0c1442;border:1px solid rgba(255,255,255,.08);box-shadow:0 -30px 60px -30px rgba(0,0,0,.7);transform-origin:50% 0;will-change:transform}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#040820;opacity:calc(var(--d) * .62);pointer-events:none}
+.ci{display:grid;gap:18px;align-content:center}
+.ck{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px;color:var(--nmute)}
+.ck .st{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tint) 60%,#ffffff 10%);color:#fff;background:color-mix(in srgb,var(--tint) 22%,transparent)}
+.ct{font-size:clamp(48px,6.4vw,104px);line-height:.92;font-weight:780;font-stretch:72%;letter-spacing:-.02em;text-wrap:balance}
+.ct.long{font-size:clamp(38px,4.2vw,64px);font-stretch:78%}
+.cb{color:#d4d9ee;max-width:42ch;font-size:17px}
+.cacts{display:flex;flex-wrap:wrap;gap:10px}
+.cv{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000 center/cover no-repeat;box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(255,255,255,.08);cursor:pointer}
+.cv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hint{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(5,10,34,.72);backdrop-filter:blur(8px);font-size:14px;font-weight:600;color:#fff;opacity:0;transition:opacity .25s}
+.cv:hover .hint,.cv:focus-visible .hint,.pt:hover .hint,.pt:focus-visible .hint{opacity:1}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pt{display:grid;gap:8px;padding:0;border:0;background:none;color:inherit;text-align:left}
+.pt .cv{border-radius:14px}
+.pt b{font-size:17px;font-weight:650;line-height:1.25}
+.pt span{font-size:14px;color:var(--nmute)}
+.also{margin-top:34px;color:var(--nmute);font-size:15px}
+.also a{color:var(--nink)}
 .night .btn,.th-d .btn{color:var(--nink)}.night .btn:hover,.th-d .btn:hover{background:rgba(255,255,255,.08)}
 .night .btn.solid,.th-d .btn.solid{background:var(--nink);color:#0a1238;border-color:var(--nink)}
 .night .btn.solid:hover,.th-d .btn.solid:hover{background:#8a97f8;border-color:#8a97f8;color:#0a1238}
 .btn small{font:500 13px var(--m);opacity:.7}
-.also{margin-top:30px;color:var(--nmute);font-size:15px}
-.pos,.rail{display:none}
-.picker{padding-top:0}
-.picker .pin{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center}
-.picker .pin>.wrap{width:100%}
-.picker .room{align-items:center}
-.picker .reelbox{position:relative;padding-left:30px}
-.picker .pos{display:block;font-size:15px;color:var(--nmute);margin-bottom:14px;min-height:1.5em}
-.picker .rail{display:grid;position:absolute;left:0;top:50%;translate:0 -50%;gap:7px;padding-top:20px}
-.picker .rail i{display:block;width:3px;height:14px;border-radius:2px;background:var(--nline);transition:height .3s,background .3s}
-.picker .rail i.on{height:34px;background:#8a97f8}
-.picker .reel{position:relative;height:min(520px,calc(100vh - 230px));overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
-.picker .reel .grp{display:none}
-.picker .reel li{position:absolute;left:0;right:0;top:50%;will-change:transform,opacity}
-.picker .it{border-bottom:0;padding:0}
-.picker .it.on .t{translate:none}
-.picker .screen{position:static;top:auto}
-.picker .also{margin-top:10px}
-.also a{color:var(--nink)}
-@media(max-width:900px){
- .whead,.room{grid-template-columns:minmax(0,1fr)}
- .screen{display:none}
- .reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px 16px}
- .grp{grid-column:1/-1;padding-top:18px}
- .it{grid-template-columns:minmax(0,1fr) auto;border:0;padding:0;color:var(--nink)}
- .it .th{display:block;grid-column:1/-1;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#000}
- .it .t{font-size:32px}
- .it .st{grid-row:2/4}
- .it.on .t{translate:none}
+@media(min-width:901px) and (pointer:fine){html.snapy{scroll-snap-type:y proximity}}
+@media(max-width:900px),(max-height:620px){
+ .card{position:relative;top:auto;height:auto;min-height:0;max-height:none;grid-template-columns:minmax(0,1fr);gap:20px;padding:18px;border-radius:22px}
+ .card .cv{order:-1}.card.papers .pgrid{order:-1}
+ .ct{font-size:clamp(40px,12vw,64px)}.ct.long{font-size:clamp(32px,9vw,44px)}
+ .stack{gap:18px}.snapm{display:none}
 }
+@media(max-width:520px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="dusk" aria-hidden="true"></div>
 <section class="night work" id="work" aria-labelledby="workh">
   <h2 class="sr" id="workh">Work: seven products and four papers, each with a short film</h2>
-  <div class="track" id="track"><div class="pin" id="pin">
   <div class="wrap">
-    <div class="room">
-      <div class="reelbox"><p class="pos" id="pos" aria-live="polite"></p><div class="rail" id="rail" aria-hidden="true"></div>
-      <ul class="reel" id="reel">
-        <li class="grp">Products and agents</li>
-        <li><button class="it" data-id="relay"><img class="th" loading="lazy" src="media/relay-poster.jpg" alt=""><span class="t">Relay</span><span class="k">Voice assistant for Galaxy Watch</span><span class="st">Live</span></button></li>
-        <li><button class="it" data-id="nikki"><img class="th" loading="lazy" src="media/nikki-poster.jpg" alt=""><span class="t">Nikki</span><span class="k">A local AI companion on one laptop GPU</span><span class="st">Open source</span></button></li>
-        <li><button class="it" data-id="inhand"><img class="th" loading="lazy" src="media/inhand-poster.jpg" alt=""><span class="t">InHand</span><span class="k">Reads an offer letter, finds your real salary</span><span class="st">Live</span></button></li>
-        <li><button class="it" data-id="dripcheck"><img class="th" loading="lazy" src="media/dripcheck-poster.jpg" alt=""><span class="t">Dripcheck</span><span class="k">Finds every subscription in a statement</span><span class="st">Live</span></button></li>
-        <li><button class="it" data-id="aegis"><img class="th" loading="lazy" src="media/aegis-poster.jpg" alt=""><span class="t">AEGIS</span><span class="k">Incident agents that need a signature</span><span class="st">Open source</span></button></li>
-        <li><button class="it" data-id="pocket"><img class="th" loading="lazy" src="media/pocket-professor-poster.jpg" alt=""><span class="t">Pocket Professor</span><span class="k">Flashcards that quiz you out loud</span><span class="st">Open source</span></button></li>
-        <li><button class="it" data-id="skills"><img class="th" loading="lazy" src="media/skills-poster.jpg" alt=""><span class="t">product-factory-skills</span><span class="k">Eight Agent Skills for coding agents</span><span class="st">Open source</span></button></li>
-        <li class="grp">Papers</li>
-        <li><button class="it pp" data-id="pcmalns"><img class="th" loading="lazy" src="media/pc-malns-poster.jpg" alt=""><span class="t">Sharing capacity in parallel search</span><span class="k">Optimisation, sole author, 2026</span><span class="st">Under review</span></button></li>
-        <li><button class="it pp" data-id="idr"><img class="th" loading="lazy" src="media/idr-premium-poster.jpg" alt=""><span class="t">The Indonesian crypto premium</span><span class="k">Empirical finance, sole author, 2026</span><span class="st">Under review</span></button></li>
-        <li><button class="it pp" data-id="email"><img class="th" loading="lazy" src="media/email-ticketing-poster.jpg" alt=""><span class="t">GenAI email ticketing</span><span class="k">Applied NLP, Springer Nature chapter, 2025</span><span class="st">Published</span></button></li>
-        <li><button class="it pp" data-id="delivery"><img class="th" loading="lazy" src="media/delivery-ops-poster.jpg" alt=""><span class="t">Urban delivery operations</span><span class="k">Operations research, SOM 2024</span><span class="st">Presented</span></button></li>
-      </ul></div>
-      <div class="screen" aria-live="off">
-        <div class="scr" id="scr" tabindex="0" role="button" aria-label="Open the film">
-          <video muted playsinline loop preload="none" aria-hidden="true"></video><video muted playsinline loop preload="none" aria-hidden="true"></video>
-          <span class="hint">Open the full film</span>
-        </div>
-        <div class="sinfo"><div><b id="sT">Relay</b><span id="sK">Voice assistant for Galaxy Watch</span></div>
-          <div class="sacts"><button class="btn solid" id="sFilm">Watch the film <small id="sFd">0:32</small></button><button class="btn" id="sDemo">Demo <small id="sDd">1:29</small></button></div></div>
-      </div>
-    </div>
-  </div>
-  </div></div>
-  <div class="wrap">
+    <div class="stack" id="stack"></div>
     <p class="also">Building now, no film yet: <a href="https://github.com/Naresh23032003/mcp-approval-gateway">mcp-approval-gateway</a>, a self-hosted MCP gateway where every write by Claude or ChatGPT waits for your approval. <span class="cl" data-c="q">The repository says plainly that it isn't ready to run yet.</span></p>
   </div>
 </section>
@@ -528,15 +483,10 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 </main>
 
 <style>
-.mini{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:40;display:grid;justify-items:end;gap:12px;opacity:0;translate:0 20px;pointer-events:none;transition:opacity .35s,translate .35s}
-.mini.up{opacity:1;translate:none;pointer-events:auto}
-.mw{position:relative;width:84px;height:84px;border-radius:50%;border:0;padding:0;background:conic-gradient(from 210deg,#2e323f,#5d6272 12%,#2a2e3a 30%,#151820 52%,#3b3f4d 70%,#6b7081 82%,#2e323f);box-shadow:0 18px 36px -12px rgba(5,10,34,.6),inset 0 0 0 1.5px rgba(255,255,255,.12)}
-.mw .face{inset:8px}
-@media(max-width:600px){.mw{width:64px;height:64px}.mw .face{inset:6px}}
-.mw .face .clock,.mw .face .lbl,.mw .face .cap,.mw .face .lat{display:none}
-.mw .face .vis{top:50%;width:80cqw}
-.mp{width:min(360px,calc(100vw - 28px));padding:16px;border-radius:20px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(5,10,34,.5);display:grid;gap:12px}
-.mp[hidden]{display:none}
+.mini{position:fixed;right:max(2vw,14px);bottom:calc(max(2vw,14px) + 96px);z-index:44;pointer-events:none}
+@media(max-width:600px){.mini{bottom:calc(max(2vw,14px) + 76px)}}
+.mp{width:min(360px,calc(100vw - 28px));padding:16px;border-radius:20px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(5,10,34,.5);display:grid;gap:12px;transform-origin:100% 100%;opacity:0;visibility:hidden;transform:translate(8px,14px) scale(.9);transition:opacity .22s,transform .32s cubic-bezier(.2,.9,.25,1.15),visibility 0s .32s}
+.mp.open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .2s,transform .38s cubic-bezier(.2,.9,.25,1.15),visibility 0s}
 .mp .reply{text-align:left;max-width:none;min-height:3em}
 .mp .ask{width:100%;box-shadow:none}
 .mp .chips{justify-content:flex-start}
@@ -557,8 +507,13 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 .toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;z-index:60;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,translate .3s}
 .toast.on{opacity:1;translate:-50% 0}
 </style>
+<div class="head" id="head"><div class="hin" id="hin">
+  <button class="hw home" id="home" aria-label="Home button: press and speak to the watch" title="Press and speak"></button>
+  <span class="hw back" aria-hidden="true"></span>
+  <div class="case"><div class="bezel"><svg class="ticks" viewBox="0 0 100 100" id="ticks" aria-hidden="true"></svg></div><div class="face" data-s="idle" role="button" tabindex="0" aria-label="Talk to the watch"></div><div class="glass"></div></div>
+</div></div>
 <div class="mini" id="mini">
-  <div class="mp" id="mp" role="dialog" aria-label="Watch assistant" hidden>
+  <div class="mp" id="mp" role="dialog" aria-label="Watch assistant">
     <p class="reply" data-reply aria-live="polite">Ask about the work, or say “play the AEGIS film”.</p>
     <form class="ask" data-ask>
       <button type="button" class="mic" data-mic aria-label="Speak to the watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
@@ -567,7 +522,6 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
     </form>
     <div class="chips" data-chips></div>
   </div>
-  <button class="mw" id="mw" aria-label="Open the watch assistant" aria-expanded="false" aria-controls="mp"><div class="face" data-s="idle"></div></button>
 </div>
 <div class="pop" id="pop" popover="manual" role="dialog" aria-label="Evidence"><p class="pk"><i></i><span></span></p><p class="pe"></p><code></code><div class="pr"><a target="_blank" rel="noopener">Open the evidence</a><button type="button" data-close>Close</button></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -608,45 +562,45 @@ const KL={pub:'Traced to public evidence',cv:'Traced to the résumé',nda:'Absta
 /* ---------- projects ---------- */
 const cl=(c,t)=>'<span class="cl" data-c="'+c+'">'+t+'</span>';
 const P={
-relay:{t:'Relay',k:'Voice assistant for Galaxy Watch',m:[['Film','relay-film','0:32'],['Demo','relay-demo','1:29']],
+relay:{st:'Live',tint:'#5b6cff',t:'Relay',k:'Voice assistant for Galaxy Watch',m:[['Film','relay-film','0:32'],['Demo','relay-demo','1:29']],
  b:'Press Home and say “set a ten minute timer”. '+cl('l','It\'s running about half a second after you stop talking')+', because simple commands never wait for a language model. It can\'t say “done” without a real result from the watch. The watch at the top of this page works the same way.',
  l:[['Open Relay','https://relay.nareshlabs.com']],
  n:['The film and demo show three features that are designed but not built yet: talking over Relay to stop it, a timer that keeps running in the background, and the watch-face shortcut.','Opening Relay with a long press of Home isn\'t confirmed on a real watch yet.','Sample questions and answers are written for the demo.']},
-nikki:{t:'Nikki',k:'A local AI companion on one laptop GPU',m:[['Film','nikki-film','0:30'],['Chat demo','nikki-chat-demo','1:09'],['Web demo','nikki-web-demo','1:14']],
+nikki:{st:'Open source',tint:'#e0457b',t:'Nikki',k:'A local AI companion on one laptop GPU',m:[['Film','nikki-film','0:30'],['Chat demo','nikki-chat-demo','1:09'],['Web demo','nikki-web-demo','1:14']],
  b:'Texts, voice notes and hands-free calls, memory across sessions, and she messages first, on WhatsApp. '+cl('m','All on one 6 GB GPU laptop, with 91 deterministic eval cases that run in CI on every push')+'.',
  l:[['Code',G+'Nikki-AI-Companion']],
  n:['The chat demo shows the conversation in a neutral layout, not WhatsApp\'s own app.','Conversations in the demos are scripted.']},
-inhand:{t:'InHand',k:'Reads an offer letter, finds your real salary',m:[['Film','inhand-film','0:27'],['Demo','inhand-demo','1:31']],
+inhand:{st:'Live',tint:'#22a878',t:'InHand',k:'Reads an offer letter, finds your real salary',m:[['Film','inhand-film','0:27'],['Demo','inhand-demo','1:31']],
  b:'Reads a job offer letter and tells a fresher what lands in the bank each month, which parts are guaranteed, and which clauses to ask HR about. '+cl('u','Names and IDs are redacted in the browser first, and every quote it shows is checked against your letter')+'.',
  l:[['Open InHand','https://inhand.nareshlabs.com'],['Code and how privacy works',G+'Project1']],
  n:['The offer letter in the film and demo is a sample.']},
-dripcheck:{t:'Dripcheck',k:'Finds every subscription in a statement',m:[['Film','dripcheck-film','0:32'],['Demo','dripcheck-demo','1:39']],
+dripcheck:{st:'Live',tint:'#e5484d',t:'Dripcheck',k:'Finds every subscription in a statement',m:[['Film','dripcheck-film','0:32'],['Demo','dripcheck-demo','1:39']],
  b:'Drop in a bank statement; it lists every subscription and what each costs a year. There\'s no server at all: '+cl('v','the page\'s security policy blocks connections to any other site')+'.',
  l:[['Open Dripcheck','https://dripcheck.nareshlabs.com'],['Code and how to check it',G+'Project2']],
  n:['The statement in the film and demo is a sample.']},
-aegis:{t:'AEGIS',k:'Incident agents that need a signature',m:[['Film','aegis-film','0:31']],
+aegis:{st:'Open source',tint:'#2aa198',t:'AEGIS',k:'Incident agents that need a signature',m:[['Film','aegis-film','0:31']],
  b:'Rules detect. LangGraph agents diagnose and choose from a closed, typed action catalog. '+cl('k','OPA gates every action; red-tier fixes wait for an Ed25519-signed human approval, and every step lands in a hash-chained log')+'.',
  l:[['Code and failure notes',G+'AEGIS#readme']],
  n:['Its README admits '+cl('j','the trace tool was never called across 29 live diagnoses')+', and shows a latency fault the agent fails to fix.']},
-pocket:{t:'Pocket Professor',k:'Flashcards that quiz you out loud',m:[['Film','pocket-professor-film','0:29']],
+pocket:{st:'Open source',tint:'#e07a3a',t:'Pocket Professor',k:'Flashcards that quiz you out loud',m:[['Film','pocket-professor-film','0:29']],
  b:'Turns videos and PDFs into flashcards, '+cl('w','schedules them with FSRS')+', and quizzes you out loud. At most one notification a day.',
  l:[['Code',G+'Pocket-Professor']],
  n:['The app screens in the film are illustrations, not screenshots.']},
-skills:{t:'product-factory-skills',k:'Eight Agent Skills for coding agents',m:[['Film','skills-film','0:30']],
+skills:{st:'Open source',tint:'#8a9bb8',t:'product-factory-skills',k:'Eight Agent Skills for coding agents',m:[['Film','skills-film','0:30']],
  b:cl('p','Eight Agent Skills that take a product from idea to launch with coding agents')+', in Claude Code, Codex, Cursor, Copilot or Antigravity. Each skill ends with an exit check and cites its method.',
  l:[['The skills',G+'product-factory-skills']],n:[]},
-pcmalns:{t:'Sharing capacity in parallel search',k:'Optimisation preprint, sole author, under review at the Journal of Heuristics',m:[['Film','pc-malns-film','0:20']],
+pcmalns:{st:'Under review',tint:'#8a97f8',t:'Sharing capacity in parallel search',k:'Optimisation preprint, sole author, under review at the Journal of Heuristics',m:[['Film','pc-malns-film','0:20']],
  b:'How should parallel search agents share one capacity? Each agent proposes a portfolio of moves; a coordinator picks one per agent so the set fits. '+cl('f','Ahead on 55 of 60 instances under equal search work')+'.',
  l:[['Read the preprint','https://doi.org/10.21203/rs.3.rs-11884800/v1'],['Code and data',G+'PC-MALNS'],['Try the toy','#research']],
  n:['Where it loses: optimistic rules did better at loose capacities, and an exact MILP solver beat the LNS methods on 26 classical instances.']},
-idr:{t:'The Indonesian crypto premium',k:'Empirical finance, sole author, under review at Asia-Pacific Financial Markets',m:[['Film','idr-premium-film','0:20']],
+idr:{st:'Under review',tint:'#c9b04a',t:'The Indonesian crypto premium',k:'Empirical finance, sole author, under review at Asia-Pacific Financial Markets',m:[['Film','idr-premium-film','0:20']],
  b:'Where does the Indonesian cryptocurrency premium come from? Currency conversion, the stablecoin–FX basis and transaction costs, over 1,414 central-bank-synchronised days across BTC, ETH and XRP. '+cl('r','One-command replication package with SHA-256 data manifests')+'.',
  l:[['Replication package',G+'idr-stablecoin-fx-basis']],
  n:['The bars in the film are illustrative, not results.']},
-email:{t:'GenAI email ticketing',k:'Applied NLP chapter, Springer Nature',m:[['Film','email-ticketing-film','0:19']],
+email:{st:'Published',tint:'#8a7cf0',t:'GenAI email ticketing',k:'Applied NLP chapter, Springer Nature',m:[['Film','email-ticketing-film','0:19']],
  b:'Sentiment-aware triage and routing for support inboxes with a local Llama 3 model. '+cl('s','Published in the ICACECS 2025 proceedings by Springer Nature')+', with S. Sunkeswaram and L. Chandra Sekhar Reddy.',
  l:[['Chapter (DOI)','https://doi.org/10.1007/978-3-032-22114-8_29']],n:[]},
-delivery:{t:'Urban delivery operations',k:'Operations research, SOM 2024',m:[['Film','delivery-ops-film','0:16']],
+delivery:{st:'Presented',tint:'#4fa3c9',t:'Urban delivery operations',k:'Operations research, SOM 2024',m:[['Film','delivery-ops-film','0:16']],
  b:'Optimizing delivery operations in dynamic urban environments: a comprehensive model. '+cl('t','Presented at SOM 2024 with S. Sunkeswaram, G. Viswanath and C. Rajendran')+'.',
  l:[],n:['The film sketches the problem from the paper\'s title; it doesn\'t show results.']}
 };
@@ -750,82 +704,73 @@ function listen(){
   $('home').classList.add('pressed');setTimeout(()=>$('home').classList.remove('pressed'),160);
   if(!SR){face('err','Type instead','Voice needs Chrome or Edge','');reply('Voice input needs Chrome, Edge or Safari. Type your question below instead.');focusAsk();return}
   try{rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.maxAlternatives=1}catch(e){face('err','Type instead','','');focusAsk();return}
-  let finalT='';listening=true;dev.classList.add('listening');$$('[data-mic]').forEach(m=>m.classList.add('on'));face('listen','Listening','','');reply('Listening…');
+  let finalT='';listening=true;dev.classList.add('listening');head.classList.add('listening');$$('[data-mic]').forEach(m=>m.classList.add('on'));face('listen','Listening','','');reply('Listening…');
   try{speechSynthesis.cancel()}catch(e){}
   rec.onresult=e=>{let s='';for(const r of e.results){s+=r[0].transcript;if(r.isFinal)finalT=s}$$('.face .cap').forEach(c=>c.textContent=s);reply('“'+s+'”')};
   rec.onerror=e=>{const msg=e.error==='not-allowed'||e.error==='service-not-allowed'?'The microphone is blocked here. Type your question instead.':e.error==='no-speech'?'I didn\'t hear anything. Press the top button and try again.':'Voice stopped ('+e.error+'). Type your question instead.';face('err','Didn\'t catch that','','');reply(msg);finalT='';if(e.error!=='no-speech')focusAsk()};
-  rec.onend=()=>{listening=false;dev.classList.remove('listening');$$('[data-mic]').forEach(m=>m.classList.remove('on'));if(finalT)run(finalT,true);else if($$('.face')[0].dataset.s==='listen')idle()};
+  rec.onend=()=>{listening=false;dev.classList.remove('listening');head.classList.remove('listening');$$('[data-mic]').forEach(m=>m.classList.remove('on'));if(finalT)run(finalT,true);else if($$('.face')[0].dataset.s==='listen')idle()};
   try{rec.start()}catch(e){listening=false;dev.classList.remove('listening')}
 }
 $('home').addEventListener('click',listen);
-faces[0].addEventListener('click',listen);
 $$('[data-mic]').forEach(m=>m.addEventListener('click',listen));
-function focusAsk(){const hero=heroVisible?document.querySelector('.talk input'):($('mp').hidden&&openMini(),$('mp').querySelector('input'));hero&&hero.focus({preventScroll:true})}
+function focusAsk(){if(heroVisible){const i=document.querySelector('.talk input');i&&i.focus({preventScroll:true})}else openMini()}
 
 /* tilt the watch toward the pointer */
 const watch=$('watch');
-if(!reduce&&matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{if(!heroVisible)return;const r=watch.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;watch.style.transform='perspective(900px) rotateY('+(x*14).toFixed(2)+'deg) rotateX('+(-y*12).toFixed(2)+'deg)'},{passive:true})}
+if(!reduce&&matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{if(flyT>.02){hin.style.transform='';return}const r=watch.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;const tf='perspective(900px) rotateY('+(x*14).toFixed(2)+'deg) rotateX('+(-y*12).toFixed(2)+'deg)';watch.style.transform=tf;hin.style.transform=tf},{passive:true})}
 
-/* ---------- mini watch, bar colour ---------- */
-let heroVisible=true;const mini=$('mini'),mp=$('mp'),mw=$('mw');
-new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;mini.classList.toggle('up',!heroVisible);if(heroVisible)closeMini()},{threshold:.08}).observe($('dev'));
-function openMini(){mp.hidden=false;mw.setAttribute('aria-expanded','true');mp.querySelector('input').focus({preventScroll:true})}
-function closeMini(){mp.hidden=true;mw.setAttribute('aria-expanded','false')}
-mw.addEventListener('click',()=>mp.hidden?openMini():closeMini());
+/* ---------- the watch head: lifts off its strap and flies to the corner as you scroll ---------- */
+const head=$('head'),hin=$('hin'),socket=$('socket'),watchEl=$('watch'),mini=$('mini'),mp=$('mp'),heroEl=document.querySelector('.hero');
+let heroVisible=true,docked=false,flyT=0;
+const clamp01=x=>Math.max(0,Math.min(1,x)),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3);
+function fly(){
+  const W=socket.offsetWidth||1,a=socket.getBoundingClientRect(),dk=innerWidth<=600?64:84,m=Math.max(innerWidth*.02,14);
+  const R=Math.max(260,heroEl.offsetHeight*.62);let t=clamp01(scrollY/R);if(reduce)t=t>.5?1:0;flyT=t;
+  const ax=a.left+a.width/2,ay=a.top+a.height/2,dx=innerWidth-m-dk/2,dy=innerHeight-m-dk/2;
+  const phone=innerWidth<=600,ex=eio(t),ey=phone?eo(t):eio(t),lift=phone?0:Math.sin(Math.PI*Math.min(1,t*1.15))*-.18*W;
+  const cx=ax+(dx-ax)*ex,cy=ay+(dy-ay)*ey+lift,sc=1+(dk/W-1)*eio(Math.min(1,t*1.08)),rot=-28*eio(t);
+  head.style.transform='translate3d('+(cx-W*sc/2).toFixed(1)+'px,'+(cy-W*sc/2).toFixed(1)+'px,0) scale('+sc.toFixed(4)+') rotate('+rot.toFixed(2)+'deg)';
+  head.style.transformOrigin='0 0';
+  watchEl.style.opacity=(1-clamp01(t*6)).toFixed(3);watchEl.style.translate='0 '+(clamp01(t*3)*24).toFixed(1)+'px';
+  head.classList.toggle('small',t>.45);
+  const nowDocked=t>=.999;if(nowDocked!==docked){docked=nowDocked;head.classList.toggle('docked',docked);if(!docked)closeMini()}
+  heroVisible=t<.5;head.classList.add('placed')}
+function openMini(){mp.classList.add('open');setTimeout(()=>mp.querySelector('input').focus({preventScroll:true}),60)}
+function closeMini(){mp.classList.remove('open')}
+const mpOpen=()=>mp.classList.contains('open');
+head.addEventListener('click',e=>{if(e.target.closest('#home'))return;if(docked){mpOpen()?closeMini():openMini()}else listen()});
+head.querySelector('.face').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();docked?(mpOpen()?closeMini():openMini()):listen()}});
+document.addEventListener('pointerdown',e=>{if(mpOpen()&&!e.target.closest('#mp')&&!e.target.closest('#head'))closeMini()});
+addEventListener('scroll',fly,{passive:true});addEventListener('resize',fly);
 const bar=$('bar'),nights=$$('.night');const barTone=()=>bar.classList.toggle('night',nights.some(n=>{const r=n.getBoundingClientRect();return r.top<=80&&r.bottom>40}));addEventListener('scroll',barTone,{passive:true});barTone();
 
-/* ---------- screening room ---------- */
-const items=$$('.it'),scr=$('scr'),vids=$$('video',scr);let cur=null,front=0,seq=0,roomOn=false;
-const wide=matchMedia('(min-width:901px)');
-function activate(id){if(id===cur)return;cur=id;const p=P[id];
-  items.forEach(b=>b.classList.toggle('on',b.dataset.id===id));
-  $('sT').textContent=p.t;$('sK').textContent=p.k;$('sFd').textContent=p.m[0][2];
-  const d=p.m.find(x=>/demo/i.test(x[0]));$('sDemo').hidden=!d;if(d)$('sDd').textContent=d[2];
-  scr.style.backgroundImage='url(media/'+p.m[0][1].replace('-film','-poster')+'.jpg)';
-  scr.setAttribute('aria-label','Open the '+p.t+' film');
-  if(reduce||!wide.matches)return;
-  const tok=++seq,nx=vids[1-front];nx.src='media/'+p.m[0][1]+'.mp4';
-  nx.addEventListener('loadeddata',()=>{if(tok!==seq)return;if(roomOn)nx.play().catch(()=>{});nx.classList.add('show');const old=vids[front];old.classList.remove('show');setTimeout(()=>old.pause(),460);front=1-front},{once:true});
-  nx.load()}
-/* the reel: on laptops the section pins, each scroll gesture moves one film, and it always settles on one */
-const work=$('work'),track=$('track'),reel=$('reel'),rail=$('rail'),pos=$('pos'),lis=items.map(b=>b.parentElement),N=items.length,PAPER0=items.findIndex(b=>b.classList.contains('pp'));
-rail.innerHTML='<i></i>'.repeat(N);const rticks=[...rail.children];
-let picker=false,stp=0,start=0,pv=-1,anim=null,quietT=0,locked=false,acc=0,lastWheel=0;
-const GAP=()=>Math.max(84,Math.min(108,innerHeight*.11));
-function layout(){picker=wide.matches&&!reduce&&matchMedia('(pointer:fine)').matches;work.classList.toggle('picker',picker);
-  if(!picker){track.style.height='';lis.forEach(li=>{li.style.transform='';li.style.opacity=''});return}
-  stp=Math.round(innerHeight*.5);const pinH=innerHeight-64;track.style.height=(pinH+(N-1)*stp)+'px';
-  start=track.getBoundingClientRect().top+scrollY-64;pv=-1;render()}
-const progress=()=>(scrollY-start)/stp;
-function render(){if(!picker)return;const p=Math.max(-.6,Math.min(N-1+.6,progress()));if(Math.abs(p-pv)<.001)return;pv=p;const g=GAP();
-  lis.forEach((li,i)=>{const d=i-p,a=Math.abs(d);li.style.transform='translateY(calc(-50% + '+(d*g).toFixed(1)+'px)) scale('+(1-Math.min(.16,a*.055)).toFixed(3)+')';li.style.transformOrigin='left center';li.style.opacity=Math.max(0,1-a*.34).toFixed(3);li.style.visibility=a>3.2?'hidden':''});
-  const k=Math.max(0,Math.min(N-1,Math.round(p)));rticks.forEach((t,i)=>t.classList.toggle('on',i===k));
-  pos.textContent=k<PAPER0?'Products and agents, '+(k+1)+' of '+PAPER0:'Papers, '+(k-PAPER0+1)+' of '+(N-PAPER0);
-  activate(items[k].dataset.id)}
-function glide(i,ms){const to=start+i*stp,from=scrollY,t0=performance.now(),D=ms||720;cancelAnimationFrame(anim);locked=true;
-  const ease=t=>1-Math.pow(1-t,4);
-  const f=now=>{const t=Math.min(1,(now-t0)/D);scrollTo({top:from+(to-from)*ease(t),behavior:'instant'});if(t<1)anim=requestAnimationFrame(f);else{anim=null;locked=false}};anim=requestAnimationFrame(f)}
-addEventListener('wheel',e=>{if(!picker||th.open||e.ctrlKey)return;const p=progress(),dy=e.deltaMode===1?e.deltaY*32:e.deltaY;if(!dy)return;
-  const down=dy>0,t=down?Math.floor(p+.02)+1:Math.ceil(p-.02)-1;
-  if(p<-1||p>N||t<0||t>N-1)return;
-  e.preventDefault();const now=performance.now();
-  if(locked||now-lastWheel<170&&quietT>now){lastWheel=now;quietT=now+170;return}
-  lastWheel=now;acc+=dy;
-  if(Math.abs(acc)<38)return;
-  acc=0;quietT=now+170;glide(t)},{passive:false});
-let settleT=0;
-addEventListener('scroll',()=>{requestAnimationFrame(render);if(!picker||locked)return;clearTimeout(settleT);settleT=setTimeout(()=>{const p=progress();if(p>-.25&&p<N-1.02){const i=Math.max(0,Math.round(p));if(Math.abs(p-i)>.01)glide(i,420)}},140)},{passive:true});
-items.forEach((b,i)=>{
-  b.addEventListener('mouseenter',()=>{if(wide.matches&&!picker)activate(b.dataset.id)});
-  b.addEventListener('focus',()=>{if(picker){if(Math.round(progress())!==i)glide(i,520)}else activate(b.dataset.id)});
-  b.addEventListener('click',()=>{if(picker&&Math.round(progress())!==i){glide(i,620);return}openTh(b.dataset.id,0)})});
-const itIO=new IntersectionObserver(es=>{if(!wide.matches||picker)return;for(const e of es)if(e.isIntersecting)activate(e.target.dataset.id)},{rootMargin:'-42% 0px -52% 0px'});items.forEach(b=>itIO.observe(b));
-addEventListener('resize',()=>{clearTimeout(layout.t);layout.t=setTimeout(layout,120)});wide.addEventListener('change',layout);
-document.fonts&&document.fonts.ready.then(layout);addEventListener('load',layout);layout();
-new IntersectionObserver(es=>{roomOn=es[0].isIntersecting;if(roomOn){if(!cur)activate('relay');const v=vids[front];if(!reduce&&v.src)v.play().catch(()=>{})}else vids.forEach(v=>v.pause())},{rootMargin:'200px 0px'}).observe($('work'));
-scr.addEventListener('click',()=>cur&&openTh(cur,0));scr.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&cur){e.preventDefault();openTh(cur,0)}});
-$('sFilm').addEventListener('click',()=>cur&&openTh(cur,0));
-$('sDemo').addEventListener('click',()=>{if(!cur)return;const i=P[cur].m.findIndex(x=>/demo/i.test(x[0]));openTh(cur,i<0?0:i)});
+/* ---------- films: a stack of cards; each new one slides over the last, which sinks back ---------- */
+const stack=$('stack'),prod=order.filter(id=>!['pcmalns','idr','email','delivery'].includes(id)),papers=['pcmalns','idr','email','delivery'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const vsrc=f=>'media/'+f+'.mp4',psrc=f=>'media/'+f.replace(/-film$/,'-poster')+'.jpg';
+function cardHTML(id){const p=P[id],demo=p.m.findIndex(x=>/demo/i.test(x[0])),live=p.l.find(x=>/^Open/.test(x[0])),code=p.l.find(x=>!/^Open/.test(x[0])&&x[1][0]!=='#');
+  return '<article class="card" style="--tint:'+p.tint+'" data-id="'+id+'"><div class="ci"><p class="ck"><span class="st">'+p.st+'</span>'+esc(p.k)+'</p><h3 class="ct'+(p.t.length>14?' long':'')+'">'+esc(p.t)+'</h3><p class="cb">'+p.b+'</p><div class="cacts"><button class="btn solid" data-open="'+id+'" data-m="0">Watch the film <small>'+p.m[0][2]+'</small></button>'+(demo>0?'<button class="btn" data-open="'+id+'" data-m="'+demo+'">'+p.m[demo][0]+' <small>'+p.m[demo][2]+'</small></button>':'')+(live?'<a class="btn" href="'+live[1]+'">'+live[0]+'</a>':code?'<a class="btn" href="'+code[1]+'">'+code[0]+'</a>':'')+'</div></div><div class="cv" style="background-image:url('+psrc(p.m[0][1])+')" data-open="'+id+'" data-m="0" role="button" tabindex="0" aria-label="Open the '+esc(p.t)+' film"><video muted playsinline loop preload="none" data-src="'+vsrc(p.m[0][1])+'" aria-hidden="true"></video><span class="hint">Open the full film</span></div></article>'}
+stack.innerHTML=prod.map(cardHTML).join('')+'<article class="card papers" style="--tint:#8a97f8"><div class="ci"><p class="ck"><span class="st">Research</span>Optimisation, finance, NLP, operations</p><h3 class="ct">Four papers</h3><p class="cb">Two sole-author papers under review, a Springer Nature chapter, and a conference paper. Each has a short film.</p><div class="cacts"><a class="btn solid" href="#research">Try the capacity toy</a></div></div><div class="pgrid">'+papers.map(id=>{const p=P[id];return '<button class="pt" data-open="'+id+'" data-m="0"><span class="cv" style="background-image:url('+psrc(p.m[0][1])+')"><video muted playsinline loop preload="none" data-src="'+vsrc(p.m[0][1])+'" aria-hidden="true"></video><span class="hint">Open the film</span></span><b>'+esc(p.t)+'</b><span>'+p.st+', '+esc(p.k.split(',')[0])+'</span></button>'}).join('')+'</div></article>';
+const cards=$$('.card',stack);markClaims(stack);
+stack.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&!e.target.closest('a')&&!(document.body.classList.contains('rcon')&&e.target.closest('.cl')))openTh(b.dataset.open,+b.dataset.m||0)});
+stack.addEventListener('keydown',e=>{const b=e.target.closest('.cv[role=button]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTh(b.dataset.open,0)}});
+let roomOn=false,curCard=-1,snaps=[];
+const sticky=()=>getComputedStyle(cards[0]).position==='sticky';
+function placeSnaps(){snaps.forEach(x=>x.remove());snaps=[];if(!sticky()||reduce){document.documentElement.classList.remove('snapy');return}
+  cards.forEach(c=>{const i=document.createElement('i');i.className='snapm';i.style.top=c.offsetTop+'px';stack.appendChild(i);snaps.push(i)});document.documentElement.classList.add('snapy')}
+function playOnly(k){cards.forEach((c,i)=>{const near=Math.abs(i-k)<=1;$$('video',c).forEach(v=>{if(near&&!v.src&&!reduce)v.src=v.dataset.src;if(i===k&&roomOn&&!reduce&&!(th&&th.open))v.play().catch(()=>{});else v.pause()})})}
+function stackFx(){
+  if(!roomOn)return;let k=0;
+  if(sticky()){const top=parseFloat(getComputedStyle(cards[0]).top)||88,H=cards[0].offsetHeight;
+    const cov=cards.map(c=>clamp01((top+H+28-c.getBoundingClientRect().top)/(H+28)));
+    for(let i=0;i<cards.length;i++){let d=0;for(let j=i+1;j<cards.length;j++)d+=cov[j];d=Math.min(d,2.5);
+      cards[i].style.transform=reduce?'':'translateY('+(-d*16).toFixed(1)+'px) scale('+(1-d*.05).toFixed(4)+')';cards[i].style.setProperty('--d',Math.min(1,d).toFixed(3));if(cov[i]>.5)k=i}}
+  else{let best=1e9;cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),dist=Math.abs(r.top+r.height/2-innerHeight/2);if(dist<best){best=dist;k=i}})}
+  if(k!==curCard){curCard=k;playOnly(k)}}
+new IntersectionObserver(es=>{roomOn=es[0].isIntersecting;if(roomOn){curCard=-1;stackFx()}else cards.forEach(c=>$$('video',c).forEach(v=>v.pause()))},{rootMargin:'100px 0px'}).observe($('work'));
+addEventListener('scroll',stackFx,{passive:true});
+addEventListener('resize',()=>{clearTimeout(placeSnaps.t);placeSnaps.t=setTimeout(()=>{placeSnaps();stackFx()},150)});
+document.fonts&&document.fonts.ready.then(()=>{placeSnaps();fly()});addEventListener('load',()=>{placeSnaps();fly()});placeSnaps();fly();
 
 /* ---------- theater ---------- */
 const th=$('th'),thV=$('thV');let thId=null,lastFocus=null;
@@ -836,9 +781,9 @@ function openTh(id,i){thId=id;const p=P[id];$('thT').textContent=p.t;$('thK').te
   $('thTabs').hidden=p.m.length<2;
   $('thL').innerHTML=p.l.map((x,j)=>'<a class="btn'+(j===0?' solid':'')+'" href="'+x[1]+'"'+(x[1][0]==='#'?' data-close':'')+'>'+x[0]+'</a>').join('');
   $('thNo').innerHTML=p.n.length?p.n.map(x=>'<li>'+x+'</li>').join(''):'<li>Nothing to flag: the film shows the work as it is.</li>';
-  markClaims(th);setMedia(i||0);if(!th.open){lastFocus=document.activeElement;th.showModal()}vids.forEach(v=>v.pause())}
+  markClaims(th);setMedia(i||0);if(!th.open){lastFocus=document.activeElement;th.showModal()}cards.forEach(c=>$$('video',c).forEach(v=>v.pause()))}
 function closeTh(){thV.pause();thV.removeAttribute('src');thV.load();th.close()}
-th.addEventListener('close',()=>{thV.pause();hidePop();if(roomOn&&!reduce)vids[front].play().catch(()=>{});lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})});
+th.addEventListener('close',()=>{thV.pause();hidePop();curCard=-1;stackFx();lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})});
 $('thTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMedia(+b.dataset.i)});
 $('thX').addEventListener('click',closeTh);
 $('thL').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeTh()});
@@ -901,7 +846,7 @@ $('menux').addEventListener('click',()=>menu.close());
 menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('nav a'))menu.close()});
 document.addEventListener('keydown',e=>{const typing=/input|textarea/i.test(e.target.tagName);
   if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!typing)){e.preventDefault();focusAsk()}
-  if(e.key==='Escape'){hidePop();if(!mp.hidden){closeMini();mw.focus()}}});
+  if(e.key==='Escape'){hidePop();if(mpOpen()){closeMini();head.querySelector('.face').focus({preventScroll:true})}}});
 if(!/Mac|iPhone|iPad/.test(navigator.platform))$('askb').querySelector('kbd').textContent='Ctrl K';
 requestAnimationFrame(()=>document.body.classList.add('ready'));
 }
