@@ -130,9 +130,9 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 .strap::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(255,255,255,.035) 9px 10px)}
 .strap.t{bottom:84%;border-radius:22px 22px 8px 8px;-webkit-mask:linear-gradient(to top,#000 55%,transparent);mask:linear-gradient(to top,#000 55%,transparent)}
 .strap.b{top:84%;border-radius:8px 8px 22px 22px;-webkit-mask:linear-gradient(to bottom,#000 55%,transparent);mask:linear-gradient(to bottom,#000 55%,transparent)}
-.hw{position:absolute;right:-4.6%;width:7.4%;height:19%;border-radius:10px;border:0;padding:0;background:linear-gradient(90deg,#2b2f3b,#575c6c 60%,#3a3e4b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);z-index:1;transition:translate .12s}
-.hw.home{top:22%;transform:rotate(-14deg)}.hw.back{top:59%;transform:rotate(14deg)}
-.hw.home:active,.hw.home.pressed{translate:-5px 0}
+.hw{position:absolute;left:50%;top:50%;width:7.6%;height:17%;border-radius:9px;border:0;padding:0;background:linear-gradient(90deg,#2b2f3b,#5b6070 55%,#3a3e4b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset -2px 0 3px rgba(0,0,0,.35);z-index:1;transform:translate(-50%,-50%) rotate(var(--a)) translateX(calc(var(--w) * .502 - var(--push,0px)));transition:transform .12s}
+.hw.home{--a:-31deg}.hw.back{--a:31deg}
+.hw.home:active,.hw.home.pressed{--push:4px}
 .case{position:absolute;inset:0;border-radius:50%;z-index:2;background:conic-gradient(from 210deg,#2e323f,#5d6272 12%,#2a2e3a 30%,#151820 52%,#3b3f4d 70%,#6b7081 82%,#2e323f);box-shadow:0 30px 60px -18px rgba(10,18,56,.55),0 8px 18px rgba(10,18,56,.22),inset 0 0 0 1.5px rgba(255,255,255,.12)}
 .bezel{position:absolute;inset:6.5%;border-radius:50%;background:#0b0c11;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 2px 6px rgba(0,0,0,.8)}
 .ticks{position:absolute;inset:0;width:100%;height:100%}
@@ -227,7 +227,7 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 .night{background:var(--night);color:var(--nink);--line:var(--nline);--mute:var(--nmute)}
 .dusk{height:clamp(60px,12vh,140px);background:linear-gradient(var(--paper),var(--night))}
 .work{padding:clamp(8px,2vh,24px) 0 clamp(64px,10vh,120px)}
-.stack{position:relative;display:grid;gap:28px}
+.stack{position:relative;display:grid;gap:0}
 .snapm{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-margin-top:88px;pointer-events:none}
 .card{--tint:#8a97f8;--d:0;position:sticky;top:88px;height:calc(100vh - 112px);min-height:540px;max-height:860px;display:grid;grid-template-columns:minmax(0,3.5fr) minmax(0,8.5fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(24px,3vw,44px);border-radius:28px;background:radial-gradient(ellipse 60% 70% at 88% 12%,color-mix(in srgb,var(--tint) 30%,transparent),transparent 70%),radial-gradient(ellipse 50% 60% at 0% 100%,color-mix(in srgb,var(--tint) 12%,transparent),transparent 70%),#0c1442;border:1px solid rgba(255,255,255,.08);box-shadow:0 -30px 60px -30px rgba(0,0,0,.7);transform-origin:50% 0;will-change:transform}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#040820;opacity:calc(var(--d) * .62);pointer-events:none}
@@ -242,7 +242,21 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 .cv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hint{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(5,10,34,.72);backdrop-filter:blur(8px);font-size:14px;font-weight:600;color:#fff;opacity:0;transition:opacity .25s}
 .cv:hover .hint,.cv:focus-visible .hint,.pt:hover .hint,.pt:focus-visible .hint{opacity:1}
+.beats{list-style:none;margin:0;padding:0 0 0 22px;position:relative;display:grid;gap:14px;max-width:42ch}
+.beats::before,.beats::after{content:"";position:absolute;left:0;top:7px;width:2px;border-radius:2px}
+.beats::before{bottom:7px;background:rgba(255,255,255,.12)}
+.beats::after{height:calc((100% - 14px) * var(--bp,0));background:color-mix(in srgb,var(--tint) 65%,#ffffff 35%)}
+.beats li{font-size:17px;line-height:1.45;color:#d4d9ee;opacity:.28;transform:translateX(-6px);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1),color .45s}
+.beats li.on{opacity:.7;transform:none}
+.beats li.cur{opacity:1;color:#fff}
+.lit .beats li{opacity:1;transform:none}
+.lit .beats::after{height:calc(100% - 14px)}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.papers .pt{opacity:.38;transform:scale(.97);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.papers .pt.on{opacity:.72;transform:none}
+.papers .pt.cur{opacity:1}
+.papers .pt.cur .cv{box-shadow:0 30px 60px -24px #000,0 0 0 2px color-mix(in srgb,var(--tint) 80%,#fff 20%)}
+.papers.lit .pt{opacity:1;transform:none}
 .pt{display:grid;gap:8px;padding:0;border:0;background:none;color:inherit;text-align:left}
 .pt .cv{border-radius:14px}
 .pt b{font-size:17px;font-weight:650;line-height:1.25}
@@ -259,6 +273,7 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
  .card .cv{order:-1}.card.papers .pgrid{order:-1}
  .ct{font-size:clamp(40px,12vw,64px)}.ct.long{font-size:clamp(32px,9vw,44px)}
  .stack{gap:18px}.snapm{display:none}
+ .card .beats{gap:8px}
 }
 @media(max-width:520px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -293,6 +308,7 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 .thi h4{margin:0 0 6px;font-size:15px;color:var(--nmute);font-weight:600}
 .thi ul{margin:0;padding-left:18px;color:#d4d9ee}
 .thi li+li{margin-top:6px}
+@media(max-width:600px){.thh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.thh>div:first-child{display:contents}.thh h3{grid-column:1;grid-row:1;align-self:center}.thh p{grid-column:1/-1;grid-row:2;margin:0}.thn{grid-column:2;grid-row:1}.thn button{min-width:40px;height:40px;padding:0 12px}}
 @media(max-width:900px){.thg{grid-template-columns:minmax(0,1fr)}.thin{margin:0;border-radius:0;min-height:100dvh;max-height:100dvh}.th-d[open]{align-items:start}}
 </style>
 <dialog class="th-d" id="th" aria-labelledby="thT">
@@ -635,8 +651,9 @@ const KB=[
 {k:'agent agents agentic langgraph built shipped build autonomous assistant copilot',a:'He leads engineering on a Microsoft 365 agent for executives (under NDA), and built AEGIS: open-source incident agents that act only through a closed action catalog behind an OPA policy gate.',go:'aegis'},
 {k:'weak weakest weakness fail failure failed limitation limitations honest wrong mistake lose loses worst',a:'Two he states himself: AEGIS\'s trace tool was never called across 29 live diagnoses, and on 26 classical instances an exact MILP solver reached a 0.20% gap against about 2.6% for his LNS methods.',c:'j'},
 {k:'study studied education degree university college iit madras bits pilani gpa cgpa masters msc btech mba school',a:'IIT Madras, dual degree (B.Tech Mechanical Engineering + MBA in Technology). Now an M.Sc. in Data Science and AI at BITS Pilani, part-time.',to:'experience'},
-{k:'research paper papers publication publications published preprint journal conference phd academic',a:'Four papers: a sole-author optimisation preprint (under review, Journal of Heuristics), a sole-author empirical finance paper (under review, Asia-Pacific Financial Markets), a Springer Nature chapter on email ticketing, and an SOM 2024 paper with C. Rajendran.',to:'work'},
-{k:'code github repository repo repos source public open',a:'AEGIS, Nikki, PC-MALNS, product-factory-skills, InHand, Dripcheck, Pocket Professor and the replication package are public on GitHub.',u:G},
+{k:'research paper papers publication publications published preprint journal conference academic',a:'Four papers: a sole-author optimisation preprint (under review, Journal of Heuristics), a sole-author empirical finance paper (under review, Asia-Pacific Financial Markets), a Springer Nature chapter on email ticketing, and an SOM 2024 paper with C. Rajendran.',to:'work'},
+{k:'remote relocate relocation available availability notice period salary visa joining start offer phd looking seeking applying',a:'This page doesn\'t say, and I won\'t guess. Ask him directly: rnaresh23032003r@gmail.com'},
+{k:'code github repository repo repos source public',a:'AEGIS, Nikki, PC-MALNS, product-factory-skills, InHand, Dripcheck, Pocket Professor and the replication package are public on GitHub.',u:G},
 {k:'retrieval rag documents document filing filings airgapped air gapped offline vaultstack diligence citation cite compliance',a:'At VaultStack AI he shipped air-gapped retrieval for a financial compliance team: zero external API calls, and a verifier that traces each figure to its page or abstains.',c:'b'},
 {k:'optimization optimisation milp cplex gurobi solver capacity operations',a:'His preprint coordinates parallel search agents over a shared capacity and finishes ahead on 55 of 60 instances under equal work. At Accenture he built MILP planning tools on CPLEX and Gurobi.',to:'research'},
 {k:'current currently now job role employer pixie today company doing',a:'Since October 2026 he has been an AI Engineer (Contract) at Pixie Services USA, leading engineering on a Microsoft 365 agent for executives.',c:'a'},
@@ -668,19 +685,21 @@ function parse(raw){
   if(/\bwhat('s| is)? the time\b|\bwhat time\b|\btime is it\b/.test(q)){const d=new Date();return{s:'done',l:d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),say:'It\'s '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.'}}
   if(/\b(hide|turn off|stop showing)\b.*\breceipts?\b/.test(q))return{s:'done',l:'Receipts off',say:'Receipts are off.',run:()=>setRc(false)};
   if(/\breceipts?\b|\bevidence\b|\bproof\b|\bprove\b|\bcheck (this|the) page\b|\bverify\b|\bsources?\b/.test(q))return{s:'done',l:'Receipts on',say:'Receipts are on. Every highlighted claim opens its evidence.',run:()=>setRc(true)};
+  const isQ=/^\s*(is|are|does|do|did|can|could|has|have|will|would|should|what|whats|who|how|why|when|which|explain|tell me)\b/.test(q),playV=/\b(play|watch|show|open|see|film|video|demo|run)\b/.test(q);
   const pid=projOf(q);
+  if(pid&&isQ&&!playV){const p=P[pid];return{s:'done',l:'Answered',cap:p.t,say:'<b>'+p.t+'</b>: '+p.k+'. <a href="#work" data-film="'+pid+'">Watch the film</a>'}}
   if(pid){const p=P[pid];let mi=0;
     if(/\bdemo\b/.test(q)){mi=p.m.findIndex(x=>/demo/i.test(x[0]));if(pid==='nikki'&&/\bweb\b/.test(q))mi=2;if(mi<0)return{s:'err',l:'No demo',say:p.t+' has a film but no demo yet. Playing the film.',run:()=>openTh(pid,0)}}
     if(/\b(live|site|open|try|use)\b/.test(q)&&!/\b(film|video|demo|play|watch)\b/.test(q)){const live=p.l.find(x=>/^Open/.test(x[0]));if(live)return{s:'done',l:'Here\'s the link',say:'<b>'+p.t+'</b> is live: <a href="'+live[1]+'">'+live[1].replace('https://','')+'</a>'}}
     const what=p.m[mi][0].toLowerCase();
     return{s:'done',l:'Playing',cap:p.t,say:'<b>'+p.t+'</b>: '+p.k+'. Playing the '+what+'.',run:()=>openTh(pid,mi)}}
   const nav=[[/\b(services?|offer|what can (he|you) (build|do)|hire him for|skills?)\b/,'build','Here\'s what he can build for your team.'],[/\b(research|optimi[sz]ation|toy|capacity)\b/,'research','Here\'s the research.'],[/\b(experience|career|jobs?|worked|resume|cv|background|education|history)\b/,'experience','Here\'s his experience, as a commit graph.'],[/\b(films?|videos?|projects?|portfolio|products?|work|built)\b/,'work','Here are the films.'],[/\b(contact|email|mail|hire|hiring|reach|linkedin)\b/,'contact','Here\'s how to reach him: rnaresh23032003r@gmail.com'],[/\b(top|home|start)\b/,'top','Back to the top.']];
-  if(/\b(show|go|take|open|jump|scroll|see|where|let)\b/.test(q)||toks(raw).length<=2)for(const [re,id,say] of nav)if(re.test(q))return{s:'done',l:'Going there',say,run:()=>go(id)};
+  if((!isQ&&/\b(show|go|take|open|jump|scroll|see|let)\b/.test(q))||toks(raw).length<=2)for(const [re,id,say] of nav)if(re.test(q))return{s:'done',l:'Going there',say,run:()=>go(id)};
   if(/^\s*(hi|hello|hey|yo|hola|namaste|vanakkam)\b/.test(q))return{s:'done',l:'Hi',say:'Hi. Try “play the Nikki film”, “show me the research” or “set a ten minute timer”.'};
   const t=toks(raw);let best=null,bs=0;for(const x of KBt){let s=0;for(const w of t)if(x.t.has(w))s++;if(s>bs){bs=s;best=x}}
   if(best){let say=best.a;if(best.c)say+=' <a href="'+C[best.c].u+'">Source</a>';if(best.u)say+=' <a href="'+best.u+'">GitHub</a>';if(best.to)say+=' <a href="#'+best.to+'">See it on the page</a>';if(best.go)say+=' <a href="#work" data-film="'+best.go+'">Watch the film</a>';
     return{s:'done',l:'Answered',say}}
-  for(const [re,id,say] of nav)if(re.test(q))return{s:'done',l:'Going there',say,run:()=>go(id)};
+  if(!isQ)for(const [re,id,say] of nav)if(re.test(q))return{s:'done',l:'Going there',say,run:()=>go(id)};
   return{s:'err',l:'I can\'t answer that',say:'I can\'t answer that from this page, and I won\'t guess. Try “play the AEGIS film”, “what\'s under NDA?”, or email him.'};
 }
 function go(id){const el=id==='top'?document.body:$(id);if(id==='top')scrollTo({top:0,behavior:reduce?'auto':'smooth'});else el.scrollIntoView({behavior:reduce?'auto':'smooth'})}
@@ -706,9 +725,10 @@ function listen(){
   try{rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.maxAlternatives=1}catch(e){face('err','Type instead','','');focusAsk();return}
   let finalT='';listening=true;dev.classList.add('listening');head.classList.add('listening');$$('[data-mic]').forEach(m=>m.classList.add('on'));face('listen','Listening','','');reply('Listening…');
   try{speechSynthesis.cancel()}catch(e){}
-  rec.onresult=e=>{let s='';for(const r of e.results){s+=r[0].transcript;if(r.isFinal)finalT=s}$$('.face .cap').forEach(c=>c.textContent=s);reply('“'+s+'”')};
+  const dog=setTimeout(()=>{if(listening){try{rec.abort()}catch(e){}listening=false;dev.classList.remove('listening');head.classList.remove('listening');$$('[data-mic]').forEach(m=>m.classList.remove('on'));face('err','Didn\'t catch that','','');reply('I didn\'t hear anything. Press the top button and try again, or type below.')}},9000);
+  rec.onresult=e=>{let s='';for(const r of e.results){s+=r[0].transcript;if(r.isFinal)finalT=s}$$('.face .cap').forEach(c=>c.textContent=s);reply('“'+s.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'”')};
   rec.onerror=e=>{const msg=e.error==='not-allowed'||e.error==='service-not-allowed'?'The microphone is blocked here. Type your question instead.':e.error==='no-speech'?'I didn\'t hear anything. Press the top button and try again.':'Voice stopped ('+e.error+'). Type your question instead.';face('err','Didn\'t catch that','','');reply(msg);finalT='';if(e.error!=='no-speech')focusAsk()};
-  rec.onend=()=>{listening=false;dev.classList.remove('listening');head.classList.remove('listening');$$('[data-mic]').forEach(m=>m.classList.remove('on'));if(finalT)run(finalT,true);else if($$('.face')[0].dataset.s==='listen')idle()};
+  rec.onend=()=>{clearTimeout(dog);listening=false;dev.classList.remove('listening');head.classList.remove('listening');$$('[data-mic]').forEach(m=>m.classList.remove('on'));if(finalT)run(finalT,true);else if($$('.face')[0].dataset.s==='listen')idle()};
   try{rec.start()}catch(e){listening=false;dev.classList.remove('listening')}
 }
 $('home').addEventListener('click',listen);
@@ -724,14 +744,15 @@ const head=$('head'),hin=$('hin'),socket=$('socket'),watchEl=$('watch'),mini=$('
 let heroVisible=true,docked=false,flyT=0;
 const clamp01=x=>Math.max(0,Math.min(1,x)),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3);
 function fly(){
-  const W=socket.offsetWidth||1,a=socket.getBoundingClientRect(),dk=innerWidth<=600?64:84,m=Math.max(innerWidth*.02,14);
   const R=Math.max(260,heroEl.offsetHeight*.62);let t=clamp01(scrollY/R);if(reduce)t=t>.5?1:0;flyT=t;
+  watchEl.style.opacity=(1-clamp01(t*6)).toFixed(3);watchEl.style.translate='0 '+(clamp01(t*3)*24).toFixed(1)+'px';
+  const W=socket.offsetWidth||1,a0=socket.getBoundingClientRect(),dk=innerWidth<=600?64:84,m=Math.max(innerWidth*.02,14);
+  const a={left:a0.left,top:a0.top-clamp01(t*3)*24,width:a0.width,height:a0.height};
   const ax=a.left+a.width/2,ay=a.top+a.height/2,dx=innerWidth-m-dk/2,dy=innerHeight-m-dk/2;
   const phone=innerWidth<=600,ex=eio(t),ey=phone?eo(t):eio(t),lift=phone?0:Math.sin(Math.PI*Math.min(1,t*1.15))*-.18*W;
-  const cx=ax+(dx-ax)*ex,cy=ay+(dy-ay)*ey+lift,sc=1+(dk/W-1)*eio(Math.min(1,t*1.08)),rot=-28*eio(t);
+  const cx=ax+(dx-ax)*ex,cy=ay+(dy-ay)*ey+lift,sc=1+(dk/W-1)*eio(Math.min(1,t*1.08)),rot=-28*Math.sin(Math.PI*t);
   head.style.transform='translate3d('+(cx-W*sc/2).toFixed(1)+'px,'+(cy-W*sc/2).toFixed(1)+'px,0) scale('+sc.toFixed(4)+') rotate('+rot.toFixed(2)+'deg)';
   head.style.transformOrigin='0 0';
-  watchEl.style.opacity=(1-clamp01(t*6)).toFixed(3);watchEl.style.translate='0 '+(clamp01(t*3)*24).toFixed(1)+'px';
   head.classList.toggle('small',t>.45);
   const nowDocked=t>=.999;if(nowDocked!==docked){docked=nowDocked;head.classList.toggle('docked',docked);if(!docked)closeMini()}
   heroVisible=t<.5;head.classList.add('placed')}
@@ -745,28 +766,48 @@ addEventListener('scroll',fly,{passive:true});addEventListener('resize',fly);
 const bar=$('bar'),nights=$$('.night');const barTone=()=>bar.classList.toggle('night',nights.some(n=>{const r=n.getBoundingClientRect();return r.top<=80&&r.bottom>40}));addEventListener('scroll',barTone,{passive:true});barTone();
 
 /* ---------- films: a stack of cards; each new one slides over the last, which sinks back ---------- */
+/* three beats per product: what it is, the proof, the honest note */
+const BEATS={relay:['Press Home and say “set a ten minute timer”.',cl('l','It\'s running about half a second after you stop talking')+': simple commands never wait for a language model.','It can\'t say “done” without a real result from the watch.'],nikki:['Texts, voice notes and hands-free calls, with memory across sessions.','She messages first, on WhatsApp.',cl('m','All on one 6 GB GPU laptop, with 91 deterministic eval cases that run in CI on every push')+'.'],inhand:['Reads a job offer letter and tells a fresher what lands in the bank each month.','Shows which parts of the CTC are guaranteed, and which clauses to ask HR about.',cl('u','Names and IDs are redacted in the browser first, and every quote is checked against your letter')+'.'],dripcheck:['Drop in a bank statement.','It lists every subscription and what each one costs you a year.','There\'s no server at all: '+cl('v','the page\'s security policy blocks connections to any other site')+'.'],aegis:['Rules detect. LangGraph agents diagnose and pick from a closed, typed action catalog.',cl('k','OPA gates every action; red-tier fixes wait for an Ed25519-signed human approval, and every step lands in a hash-chained log')+'.','Its README admits '+cl('j','the trace tool was never called across 29 live diagnoses')+'.'],pocket:['Turns videos and PDFs into flashcards.',cl('w','Schedules them with FSRS')+' and quizzes you out loud.','At most one notification a day.'],skills:[cl('p','Eight Agent Skills that take a product from idea to launch with coding agents')+'.','Works in Claude Code, Codex, Cursor, Copilot or Antigravity.','Each skill ends with an exit check and cites its method.']};
 const stack=$('stack'),prod=order.filter(id=>!['pcmalns','idr','email','delivery'].includes(id)),papers=['pcmalns','idr','email','delivery'];
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const vsrc=f=>'media/'+f+'.mp4',psrc=f=>'media/'+f.replace(/-film$/,'-poster')+'.jpg';
 function cardHTML(id){const p=P[id],demo=p.m.findIndex(x=>/demo/i.test(x[0])),live=p.l.find(x=>/^Open/.test(x[0])),code=p.l.find(x=>!/^Open/.test(x[0])&&x[1][0]!=='#');
-  return '<article class="card" style="--tint:'+p.tint+'" data-id="'+id+'"><div class="ci"><p class="ck"><span class="st">'+p.st+'</span>'+esc(p.k)+'</p><h3 class="ct'+(p.t.length>14?' long':'')+'">'+esc(p.t)+'</h3><p class="cb">'+p.b+'</p><div class="cacts"><button class="btn solid" data-open="'+id+'" data-m="0">Watch the film <small>'+p.m[0][2]+'</small></button>'+(demo>0?'<button class="btn" data-open="'+id+'" data-m="'+demo+'">'+p.m[demo][0]+' <small>'+p.m[demo][2]+'</small></button>':'')+(live?'<a class="btn" href="'+live[1]+'">'+live[0]+'</a>':code?'<a class="btn" href="'+code[1]+'">'+code[0]+'</a>':'')+'</div></div><div class="cv" style="background-image:url('+psrc(p.m[0][1])+')" data-open="'+id+'" data-m="0" role="button" tabindex="0" aria-label="Open the '+esc(p.t)+' film"><video muted playsinline loop preload="none" data-src="'+vsrc(p.m[0][1])+'" aria-hidden="true"></video><span class="hint">Open the full film</span></div></article>'}
+  return '<article class="card" style="--tint:'+p.tint+'" data-id="'+id+'"><div class="ci"><p class="ck"><span class="st">'+p.st+'</span>'+esc(p.k)+'</p><h3 class="ct'+(p.t.length>14?' long':'')+'">'+esc(p.t)+'</h3><ol class="beats">'+BEATS[id].map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="cacts"><button class="btn solid" data-open="'+id+'" data-m="0">Watch the film <small>'+p.m[0][2]+'</small></button>'+(demo>0?'<button class="btn" data-open="'+id+'" data-m="'+demo+'">'+p.m[demo][0]+' <small>'+p.m[demo][2]+'</small></button>':'')+(live?'<a class="btn" href="'+live[1]+'">'+live[0]+'</a>':code?'<a class="btn" href="'+code[1]+'">'+code[0]+'</a>':'')+'</div></div><div class="cv" style="background-image:url('+psrc(p.m[0][1])+')" data-open="'+id+'" data-m="0" role="button" tabindex="0" aria-label="Open the '+esc(p.t)+' film"><video muted playsinline loop preload="none" data-src="'+vsrc(p.m[0][1])+'" aria-hidden="true"></video><span class="hint">Open the full film</span></div></article>'}
 stack.innerHTML=prod.map(cardHTML).join('')+'<article class="card papers" style="--tint:#8a97f8"><div class="ci"><p class="ck"><span class="st">Research</span>Optimisation, finance, NLP, operations</p><h3 class="ct">Four papers</h3><p class="cb">Two sole-author papers under review, a Springer Nature chapter, and a conference paper. Each has a short film.</p><div class="cacts"><a class="btn solid" href="#research">Try the capacity toy</a></div></div><div class="pgrid">'+papers.map(id=>{const p=P[id];return '<button class="pt" data-open="'+id+'" data-m="0"><span class="cv" style="background-image:url('+psrc(p.m[0][1])+')"><video muted playsinline loop preload="none" data-src="'+vsrc(p.m[0][1])+'" aria-hidden="true"></video><span class="hint">Open the film</span></span><b>'+esc(p.t)+'</b><span>'+p.st+', '+esc(p.k.split(',')[0])+'</span></button>'}).join('')+'</div></article>';
 const cards=$$('.card',stack);markClaims(stack);
 stack.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&!e.target.closest('a')&&!(document.body.classList.contains('rcon')&&e.target.closest('.cl')))openTh(b.dataset.open,+b.dataset.m||0)});
 stack.addEventListener('keydown',e=>{const b=e.target.closest('.cv[role=button]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTh(b.dataset.open,0)}});
-let roomOn=false,curCard=-1,snaps=[];
+let roomOn=false,curCard=-1,snaps=[],statics=[],beatStep=0,cardTop=88,cardH=0,stOn=false;
 const sticky=()=>getComputedStyle(cards[0]).position==='sticky';
-function placeSnaps(){snaps.forEach(x=>x.remove());snaps=[];if(!sticky()||reduce){document.documentElement.classList.remove('snapy');return}
-  cards.forEach(c=>{const i=document.createElement('i');i.className='snapm';i.style.top=c.offsetTop+'px';stack.appendChild(i);snaps.push(i)});document.documentElement.classList.add('snapy')}
-function playOnly(k){cards.forEach((c,i)=>{const near=Math.abs(i-k)<=1;$$('video',c).forEach(v=>{if(near&&!v.src&&!reduce)v.src=v.dataset.src;if(i===k&&roomOn&&!reduce&&!(th&&th.open))v.play().catch(()=>{});else v.pause()})})}
+const nBeats=i=>cards[i].classList.contains('papers')?4:3;
+function placeSnaps(){snaps.forEach(x=>x.remove());snaps=[];stOn=sticky()&&!reduce;beatStep=Math.round(innerHeight*.2);
+  cards.forEach((c,i)=>{c.style.marginBottom=stOn?Math.round((nBeats(i)-1+.8)*beatStep+(i<cards.length-1?28:0))+'px':'';c._b=-1;c.classList.toggle('lit',!stOn)});
+  const also=document.querySelector('.work .also'),lastM=parseFloat(cards[cards.length-1].style.marginBottom||0);also.style.marginTop=stOn?(34-lastM)+'px':'';
+  if(!stOn)return;
+  cardTop=parseFloat(getComputedStyle(cards[0]).top)||88;cardH=cards[0].offsetHeight;
+  const docTop=stack.getBoundingClientRect().top+scrollY;let y=0;
+  statics=cards.map(c=>{const v=y;y+=cardH+parseFloat(c.style.marginBottom||0);return v});
+  statics=statics.map(v=>v+docTop)}
+function beatOf(i){return Math.max(0,Math.min(nBeats(i)-1,Math.floor((scrollY-(statics[i]-cardTop))/beatStep+.5)))}
+function playOnly(k){cards.forEach((c,i)=>{const near=Math.abs(i-k)<=1,pap=c.classList.contains('papers');$$('video',c).forEach((v,j)=>{if(near&&!v.src&&!reduce)v.src=v.dataset.src;
+  const go=i===k&&roomOn&&!reduce&&!(th&&th.open)&&(!pap||(stOn&&j===c._b));if(go)v.play().catch(()=>{});else v.pause()})})}
 function stackFx(){
   if(!roomOn)return;let k=0;
-  if(sticky()){const top=parseFloat(getComputedStyle(cards[0]).top)||88,H=cards[0].offsetHeight;
-    const cov=cards.map(c=>clamp01((top+H+28-c.getBoundingClientRect().top)/(H+28)));
-    for(let i=0;i<cards.length;i++){let d=0;for(let j=i+1;j<cards.length;j++)d+=cov[j];d=Math.min(d,2.5);
-      cards[i].style.transform=reduce?'':'translateY('+(-d*16).toFixed(1)+'px) scale('+(1-d*.05).toFixed(4)+')';cards[i].style.setProperty('--d',Math.min(1,d).toFixed(3));if(cov[i]>.5)k=i}}
+  if(stOn){const cov=cards.map(c=>clamp01((cardTop+cardH-c.getBoundingClientRect().top)/cardH)),L=cards.length-1,done=cards[L].getBoundingClientRect().top<cardTop-2;
+    cards.forEach((c,i)=>{if(i<L)c.style.opacity=done?'0':''});
+    for(let i=0;i<cards.length;i++){let d=0;for(let j=i+1;j<cards.length;j++)d+=cov[j];d=Math.min(d,2.5);const c=cards[i];
+      c.style.transform='translateY('+(-d*16).toFixed(1)+'px) scale('+(1-d*.05).toFixed(4)+')';c.style.setProperty('--d',Math.min(1,d).toFixed(3));if(cov[i]>.5)k=i;
+      const B=nBeats(i),local=(scrollY-(statics[i]-cardTop))/beatStep;c.style.setProperty('--bp',clamp01(local/(B-1)).toFixed(3));
+      const bi=beatOf(i);if(bi!==c._b){c._b=bi;const els=c.classList.contains('papers')?$$('.pt',c):$$('.beats li',c);els.forEach((el,j)=>{el.classList.toggle('on',j<=bi);el.classList.toggle('cur',j===bi)});if(i===curCard)playOnly(i)}}}
   else{let best=1e9;cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),dist=Math.abs(r.top+r.height/2-innerHeight/2);if(dist<best){best=dist;k=i}})}
   if(k!==curCard){curCard=k;playOnly(k)}}
+let lastY=scrollY,dir=1,settleT=0,glideA=0,gliding=false;
+function glideTo(y){const from=scrollY,d=y-from,D=Math.max(380,Math.min(680,Math.abs(d)*.75)),t0=performance.now();cancelAnimationFrame(glideA);gliding=true;
+  const ease=t=>1-Math.pow(1-t,3),f=now=>{const t=Math.min(1,(now-t0)/D);scrollTo({top:from+d*ease(t),behavior:'instant'});if(t<1)glideA=requestAnimationFrame(f);else gliding=false};glideA=requestAnimationFrame(f)}
+const stopGlide=()=>{if(gliding){cancelAnimationFrame(glideA);gliding=false}};
+['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,stopGlide,{passive:true}));
+addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY){dir=y>lastY?1:-1;lastY=y}if(!stOn||gliding||reduce||th.open)return;clearTimeout(settleT);settleT=setTimeout(()=>{
+  for(let j=1;j<cards.length;j++){const full=statics[j]-cardTop,start=full-cardH;if(scrollY>start+cardH*.06&&scrollY<full-cardH*.06){glideTo(dir>0?full:start);break}}},170)},{passive:true});
 new IntersectionObserver(es=>{roomOn=es[0].isIntersecting;if(roomOn){curCard=-1;stackFx()}else cards.forEach(c=>$$('video',c).forEach(v=>v.pause()))},{rootMargin:'100px 0px'}).observe($('work'));
 addEventListener('scroll',stackFx,{passive:true});
 addEventListener('resize',()=>{clearTimeout(placeSnaps.t);placeSnaps.t=setTimeout(()=>{placeSnaps();stackFx()},150)});
