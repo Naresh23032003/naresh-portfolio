@@ -68,15 +68,25 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 .rc[aria-pressed=true] i{background:#0a1238;border-color:#0a1238}
 .askb{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:0 8px 0 14px;border-radius:999px;border:0;background:var(--peri);color:#fff;font-size:14px;font-weight:650;white-space:nowrap}
 .askb kbd{font:500 12px var(--m);padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.18)}
-@media(max-width:860px){.nav{display:none}.rc{padding:0 12px}.rx{display:none}.rc span span+*{}.me{margin-right:auto}.bar{gap:10px}}
+.menub{display:none;flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;background:none;padding:0;place-content:center;gap:5px}
+.menub i{display:block;width:16px;height:1.8px;background:currentColor;border-radius:2px}
+.menu{position:fixed;inset:10px 10px auto auto;margin:0;width:min(320px,calc(100vw - 20px));padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 30px 60px -20px rgba(5,10,34,.5)}
+.menu::backdrop{background:rgba(5,10,34,.35)}
+.menu nav{display:grid;gap:2px;margin-bottom:16px}
+.menu nav a{font-size:30px;font-weight:700;font-stretch:90%;text-decoration:none;padding:4px 0}
+.menu p{margin:0 0 12px;font-size:15px;overflow-wrap:anywhere}
+.menu .ms{display:flex;flex-wrap:wrap;gap:14px;color:var(--mute)}
+@media(max-width:860px){.menub{display:grid}.nav{display:none}.rc{padding:0 12px}.rx{display:none}.rc span span+*{}.me{margin-right:auto}.bar{gap:10px}}
 @media(max-width:860px),(pointer:coarse){.askb kbd{display:none}.askb{padding:0 16px}}
 </style>
 <header class="bar" id="bar">
   <a class="me" href="#top">Naresh R</a>
-  <nav class="nav" aria-label="Sections"><a href="#work">Work</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#work">Work</a><a href="#research">Research</a><a href="#build">What I build</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
   <button class="rc" id="rcpt" aria-pressed="false" title="Highlight every claim and link it to its evidence"><i></i><span><span class="rx">Show </span>receipts</span></button>
   <button class="askb" id="askb" aria-label="Ask the watch">Ask <kbd>⌘K</kbd></button>
+  <button class="menub" id="menub" aria-label="Open the menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<dialog class="menu" id="menu" aria-label="Menu"><nav><a href="#work">Work</a><a href="#research">Research</a><a href="#build">What I build</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav><p><a href="mailto:rnaresh23032003r@gmail.com">rnaresh23032003r@gmail.com</a></p><p class="ms"><a href="https://linkedin.com/in/naresh23">LinkedIn</a><a href="https://github.com/Naresh23032003">GitHub</a><a href="resume.pdf">Résumé</a></p><button class="btn" id="menux">Close</button></dialog>
 
 <style>
 .hero{position:relative;overflow-x:clip;padding:clamp(28px,4.5vh,56px) max(4vw,18px) clamp(40px,7vh,84px);background:radial-gradient(ellipse 46% 52% at 50% 36%,var(--soft),transparent 70%)}
@@ -384,7 +394,44 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 </section>
 
 <style>
-#experience{border-top:1px solid var(--line)}
+.build{padding:clamp(64px,11vh,130px) 0}
+.bg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:start}
+.bside{position:sticky;top:100px;display:grid;gap:22px}
+.bside p{color:var(--nmute);max-width:34ch}
+.cta{display:flex;align-items:center;gap:8px}
+.cta .btn.solid{min-height:50px;padding:0 24px}
+.cta .arr{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#8a97f8;color:#0a1238;text-decoration:none;transition:rotate .3s}
+.cta:hover .arr{rotate:-45deg}
+.cta .arr svg{width:20px;height:20px}
+.svc{list-style:none;margin:0;padding:0}
+.svc li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-top:1px solid var(--nline)}
+.svc li:first-child{border-top:0;padding-top:0}
+.svc h3{font-size:clamp(23px,2.2vw,30px);line-height:1.12;font-weight:650;font-stretch:96%;letter-spacing:-.01em;text-wrap:balance}
+.svc p{color:#d4d9ee}
+.svc .seen{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:15px;color:var(--nmute)}
+.svc .seen a{color:#c9cffd;font-weight:600}
+@media(max-width:900px){.bg{grid-template-columns:minmax(0,1fr)}.bside{position:static}.svc li{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section class="night build" id="build" aria-labelledby="bh">
+  <div class="wrap bg">
+    <div class="bside">
+      <h2 id="bh">What I can build for your team.</h2>
+      <p>Six kinds of work I've shipped, each linked to the film, paper or role where you can see it.</p>
+      <div class="cta"><a class="btn solid" href="#contact">Email me</a><a class="arr" href="#contact" aria-label="Go to contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+    </div>
+    <ul class="svc">
+      <li><h3>Agents that act on real systems, and prove what they did</h3><div><p>Agents pick from a closed, typed action catalog behind a policy gate. Risky steps wait for a signed human approval, and every step lands in a hash-chained log.</p><div class="seen">Seen in <a href="#work" data-film="aegis">AEGIS</a></div></div></li>
+      <li><h3>Assistants inside the tools people already use</h3><div><p>An agent that chats in Teams, joins and speaks in calls, handles email and calendars, builds decks and reaches Jira through MCP, with per-person memory, permissions and cost controls.</p><div class="seen">Seen in <a href="#experience">my current role</a></div></div></li>
+      <li><h3>Retrieval that cites its source or says it can't</h3><div><p>Air-gapped RAG on self-hosted models with zero external API calls, a verifier that traces every figure to its page, and a staged evaluation harness.</p><div class="seen">Seen in <a href="#experience">VaultStack AI</a></div></div></li>
+      <li><h3>Voice assistants that feel instant</h3><div><p>Simple commands take a fast path that never waits for a language model, so a timer is running about half a second after you stop talking. Harder questions go to a model, and the answer is spoken back.</p><div class="seen">Seen in <a href="#work" data-film="relay">Relay</a><a href="#work" data-film="nikki">Nikki</a></div></div></li>
+      <li><h3>Planning and optimisation models</h3><div><p>MILP on CPLEX, Gurobi and HiGHS, and large neighborhood search with coordinated parallel agents, benchmarked under equal work and against exact solvers.</p><div class="seen">Seen in <a href="#research">the preprint</a><a href="#experience">Accenture</a></div></div></li>
+      <li><h3>Private tools, shipped end to end</h3><div><p>Files read and redacted in the browser, strict content security policies, and live products people use without signing up.</p><div class="seen">Seen in <a href="#work" data-film="inhand">InHand</a><a href="#work" data-film="dripcheck">Dripcheck</a></div></div></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+#experience{border-top:0}
 .xh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:28px}
 .xh p{color:var(--mute);max-width:56ch}
 .xh .racts{margin-top:16px}
@@ -445,6 +492,8 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:clamp(28px,5vh,48px) 0}
 .mail a{font-size:clamp(19px,5.4vw,48px);font-weight:700;font-stretch:84%;letter-spacing:-.01em;text-decoration-thickness:2px;text-underline-offset:8px;overflow-wrap:anywhere}
 .outs{display:flex;flex-wrap:wrap;gap:10px}
+.giant{margin:clamp(40px,8vh,90px) 0 calc(-.2em);font-size:clamp(48px,21vw,360px);line-height:.8;font-weight:850;font-stretch:125%;letter-spacing:-.055em;color:#1b2669;white-space:nowrap;user-select:none;text-align:center}
+.contact{overflow:clip}
 .foot{margin-top:clamp(56px,10vh,110px);padding-top:22px;border-top:1px solid var(--nline);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--nmute)}
 </style>
 <section class="night contact" id="contact" aria-labelledby="ch">
@@ -454,6 +503,7 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
     <div class="outs"><a class="btn" href="https://linkedin.com/in/naresh23">LinkedIn</a><a class="btn" href="https://github.com/Naresh23032003">GitHub</a><a class="btn" href="https://orcid.org/0009-0000-0735-2066">ORCID</a><a class="btn" href="resume.pdf">Résumé (PDF)</a><a class="btn" href="research/cv.pdf">Research CV (PDF)</a></div>
     <div class="foot"><p>Turn on Show receipts and every claim links to its evidence. The watch matches your words against this page without a language model, and says so when it can't help.</p><p>Updated December 2026</p></div>
   </div>
+  <p class="giant" aria-hidden="true">Naresh&nbsp;R</p>
 </section>
 </main>
 
@@ -606,7 +656,7 @@ function stopTimer(){if(!timer)return false;clearInterval(timer);timer=null;retu
 
 /* ---------- the engine: rules and facts, no language model ---------- */
 const NUM={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,twenty:20,'twenty-five':25,thirty:30,forty:40,'forty-five':45,fifty:50,sixty:60,ninety:90,half:.5};
-const AL=[['relay',/\b(relay|galaxy watch|wear ?os)\b/],['nikki',/\b(nikki|niki|nicky|nikky|nicki|companion)\b/],['inhand',/\b(in ?hand|in-hand|offer letter|salary)\b/],['dripcheck',/\b(drip ?check|drip|subscriptions?)\b/],['aegis',/\b(aegis|egis|incident agents?|self[- ]healing)\b/],['pocket',/\b(pocket professor|pocket|flash ?cards?)\b/],['skills',/\b(product[- ]factory|agent skills|skills)\b/],['pcmalns',/\b(pc[- ]?malns|malns|lns|neighbou?rhood search|capacity paper|heuristics)\b/],['idr',/\b(indonesia|indonesian|crypto|cryptocurrency|stablecoin|idr)\b/],['email',/\b(email ticketing|ticketing|support inbox)\b/],['delivery',/\b(delivery|urban|som 2024)\b/]];
+const AL=[['relay',/\b(relay|galaxy watch|wear ?os)\b/],['nikki',/\b(nikki|niki|nicky|nikky|nicki|companion)\b/],['inhand',/\b(in ?hand|in-hand|offer letter|salary)\b/],['dripcheck',/\b(drip ?check|drip|subscriptions?)\b/],['aegis',/\b(aegis|egis|incident agents?|self[- ]healing)\b/],['pocket',/\b(pocket professor|pocket|flash ?cards?)\b/],['skills',/\b(product[- ]factory|agent skills|skills (film|video|demo))\b/],['pcmalns',/\b(pc[- ]?malns|malns|lns|neighbou?rhood search|capacity paper|heuristics)\b/],['idr',/\b(indonesia|indonesian|crypto|cryptocurrency|stablecoin|idr)\b/],['email',/\b(email ticketing|ticketing|support inbox)\b/],['delivery',/\b(delivery|urban|som 2024)\b/]];
 const KB=[
 {k:'agent agents agentic langgraph built shipped build autonomous assistant copilot',a:'He leads engineering on a Microsoft 365 agent for executives (under NDA), and built AEGIS: open-source incident agents that act only through a closed action catalog behind an OPA policy gate.',go:'aegis'},
 {k:'weak weakest weakness fail failure failed limitation limitations honest wrong mistake lose loses worst',a:'Two he states himself: AEGIS\'s trace tool was never called across 29 live diagnoses, and on 26 classical instances an exact MILP solver reached a 0.20% gap against about 2.6% for his LNS methods.',c:'j'},
@@ -650,7 +700,7 @@ function parse(raw){
     if(/\b(live|site|open|try|use)\b/.test(q)&&!/\b(film|video|demo|play|watch)\b/.test(q)){const live=p.l.find(x=>/^Open/.test(x[0]));if(live)return{s:'done',l:'Here\'s the link',say:'<b>'+p.t+'</b> is live: <a href="'+live[1]+'">'+live[1].replace('https://','')+'</a>'}}
     const what=p.m[mi][0].toLowerCase();
     return{s:'done',l:'Playing',cap:p.t,say:'<b>'+p.t+'</b>: '+p.k+'. Playing the '+what+'.',run:()=>openTh(pid,mi)}}
-  const nav=[[/\b(research|optimi[sz]ation|toy|capacity)\b/,'research','Here\'s the research.'],[/\b(experience|career|jobs?|worked|resume|cv|background|education|history)\b/,'experience','Here\'s his experience, as a commit graph.'],[/\b(films?|videos?|projects?|portfolio|products?|work|built)\b/,'work','Here are the films.'],[/\b(contact|email|mail|hire|hiring|reach|linkedin)\b/,'contact','Here\'s how to reach him: rnaresh23032003r@gmail.com'],[/\b(top|home|start)\b/,'top','Back to the top.']];
+  const nav=[[/\b(services?|offer|what can (he|you) (build|do)|hire him for|skills?)\b/,'build','Here\'s what he can build for your team.'],[/\b(research|optimi[sz]ation|toy|capacity)\b/,'research','Here\'s the research.'],[/\b(experience|career|jobs?|worked|resume|cv|background|education|history)\b/,'experience','Here\'s his experience, as a commit graph.'],[/\b(films?|videos?|projects?|portfolio|products?|work|built)\b/,'work','Here are the films.'],[/\b(contact|email|mail|hire|hiring|reach|linkedin)\b/,'contact','Here\'s how to reach him: rnaresh23032003r@gmail.com'],[/\b(top|home|start)\b/,'top','Back to the top.']];
   if(/\b(show|go|take|open|jump|scroll|see|where|let)\b/.test(q)||toks(raw).length<=2)for(const [re,id,say] of nav)if(re.test(q))return{s:'done',l:'Going there',say,run:()=>go(id)};
   if(/^\s*(hi|hello|hey|yo|hola|namaste|vanakkam)\b/.test(q))return{s:'done',l:'Hi',say:'Hi. Try “play the Nikki film”, “show me the research” or “set a ten minute timer”.'};
   const t=toks(raw);let best=null,bs=0;for(const x of KBt){let s=0;for(const w of t)if(x.t.has(w))s++;if(s>bs){bs=s;best=x}}
@@ -791,6 +841,11 @@ new ResizeObserver(drawGraph).observe($('commits'));
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)}
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('rnaresh23032003r@gmail.com');$('copy').textContent='Copied';toast('Email copied')}catch(e){$('copy').textContent='Select the address to copy'}setTimeout(()=>$('copy').textContent='Copy email',2600)});
 $('askb').addEventListener('click',focusAsk);
+const menu=$('menu'),menub=$('menub');
+menub.addEventListener('click',()=>{menu.showModal();menub.setAttribute('aria-expanded','true')});
+menu.addEventListener('close',()=>menub.setAttribute('aria-expanded','false'));
+$('menux').addEventListener('click',()=>menu.close());
+menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('nav a'))menu.close()});
 document.addEventListener('keydown',e=>{const typing=/input|textarea/i.test(e.target.tagName);
   if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!typing)){e.preventDefault();focusAsk()}
   if(e.key==='Escape'){hidePop();if(!mp.hidden){closeMini();mw.focus()}}});
