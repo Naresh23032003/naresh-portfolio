@@ -233,6 +233,7 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 .it.on .t{translate:10px 0}
 .it.on .st{border-color:#8a97f8;color:#c9cffd}
 .screen{position:sticky;top:96px;display:grid;gap:16px}
+.track{position:relative}
 .scr{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000 center/cover no-repeat;box-shadow:0 40px 80px -30px #000,0 0 0 1px var(--nline);cursor:pointer}
 .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
 .scr video.show{opacity:1}
@@ -247,6 +248,23 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 .night .btn.solid:hover,.th-d .btn.solid:hover{background:#8a97f8;border-color:#8a97f8;color:#0a1238}
 .btn small{font:500 13px var(--m);opacity:.7}
 .also{margin-top:30px;color:var(--nmute);font-size:15px}
+.pos,.rail{display:none}
+.picker{padding-top:0}
+.picker .pin{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center}
+.picker .pin>.wrap{width:100%}
+.picker .room{align-items:center}
+.picker .reelbox{position:relative;padding-left:30px}
+.picker .pos{display:block;font-size:15px;color:var(--nmute);margin-bottom:14px;min-height:1.5em}
+.picker .rail{display:grid;position:absolute;left:0;top:50%;translate:0 -50%;gap:7px;padding-top:20px}
+.picker .rail i{display:block;width:3px;height:14px;border-radius:2px;background:var(--nline);transition:height .3s,background .3s}
+.picker .rail i.on{height:34px;background:#8a97f8}
+.picker .reel{position:relative;height:min(520px,calc(100vh - 230px));overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
+.picker .reel .grp{display:none}
+.picker .reel li{position:absolute;left:0;right:0;top:50%;will-change:transform,opacity}
+.picker .it{border-bottom:0;padding:0}
+.picker .it.on .t{translate:none}
+.picker .screen{position:static;top:auto}
+.picker .also{margin-top:10px}
 .also a{color:var(--nink)}
 @media(max-width:900px){
  .whead,.room{grid-template-columns:minmax(0,1fr)}
@@ -262,12 +280,11 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 </style>
 <div class="dusk" aria-hidden="true"></div>
 <section class="night work" id="work" aria-labelledby="workh">
+  <h2 class="sr" id="workh">Work: seven products and four papers, each with a short film</h2>
+  <div class="track" id="track"><div class="pin" id="pin">
   <div class="wrap">
-    <div class="whead">
-      <h2 id="workh">Seven products, four papers, eleven&nbsp;films.</h2>
-      <p>Point at a title to preview its film. Open it for the full film, the demos, the code and the evidence, plus a straight answer on what isn't finished yet.</p>
-    </div>
     <div class="room">
+      <div class="reelbox"><p class="pos" id="pos" aria-live="polite"></p><div class="rail" id="rail" aria-hidden="true"></div>
       <ul class="reel" id="reel">
         <li class="grp">Products and agents</li>
         <li><button class="it" data-id="relay"><img class="th" loading="lazy" src="media/relay-poster.jpg" alt=""><span class="t">Relay</span><span class="k">Voice assistant for Galaxy Watch</span><span class="st">Live</span></button></li>
@@ -282,7 +299,7 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
         <li><button class="it pp" data-id="idr"><img class="th" loading="lazy" src="media/idr-premium-poster.jpg" alt=""><span class="t">The Indonesian crypto premium</span><span class="k">Empirical finance, sole author, 2026</span><span class="st">Under review</span></button></li>
         <li><button class="it pp" data-id="email"><img class="th" loading="lazy" src="media/email-ticketing-poster.jpg" alt=""><span class="t">GenAI email ticketing</span><span class="k">Applied NLP, Springer Nature chapter, 2025</span><span class="st">Published</span></button></li>
         <li><button class="it pp" data-id="delivery"><img class="th" loading="lazy" src="media/delivery-ops-poster.jpg" alt=""><span class="t">Urban delivery operations</span><span class="k">Operations research, SOM 2024</span><span class="st">Presented</span></button></li>
-      </ul>
+      </ul></div>
       <div class="screen" aria-live="off">
         <div class="scr" id="scr" tabindex="0" role="button" aria-label="Open the film">
           <video muted playsinline loop preload="none" aria-hidden="true"></video><video muted playsinline loop preload="none" aria-hidden="true"></video>
@@ -292,6 +309,9 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
           <div class="sacts"><button class="btn solid" id="sFilm">Watch the film <small id="sFd">0:32</small></button><button class="btn" id="sDemo">Demo <small id="sDd">1:29</small></button></div></div>
       </div>
     </div>
+  </div>
+  </div></div>
+  <div class="wrap">
     <p class="also">Building now, no film yet: <a href="https://github.com/Naresh23032003/mcp-approval-gateway">mcp-approval-gateway</a>, a self-hosted MCP gateway where every write by Claude or ChatGPT waits for your approval. <span class="cl" data-c="q">The repository says plainly that it isn't ready to run yet.</span></p>
   </div>
 </section>
@@ -752,7 +772,7 @@ new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;mini.classList.to
 function openMini(){mp.hidden=false;mw.setAttribute('aria-expanded','true');mp.querySelector('input').focus({preventScroll:true})}
 function closeMini(){mp.hidden=true;mw.setAttribute('aria-expanded','false')}
 mw.addEventListener('click',()=>mp.hidden?openMini():closeMini());
-const bar=$('bar'),nights=$$('.night');const barTone=()=>bar.classList.toggle('night',nights.some(n=>{const r=n.getBoundingClientRect();return r.top<=40&&r.bottom>40}));addEventListener('scroll',barTone,{passive:true});barTone();
+const bar=$('bar'),nights=$$('.night');const barTone=()=>bar.classList.toggle('night',nights.some(n=>{const r=n.getBoundingClientRect();return r.top<=80&&r.bottom>40}));addEventListener('scroll',barTone,{passive:true});barTone();
 
 /* ---------- screening room ---------- */
 const items=$$('.it'),scr=$('scr'),vids=$$('video',scr);let cur=null,front=0,seq=0,roomOn=false;
@@ -767,8 +787,41 @@ function activate(id){if(id===cur)return;cur=id;const p=P[id];
   const tok=++seq,nx=vids[1-front];nx.src='media/'+p.m[0][1]+'.mp4';
   nx.addEventListener('loadeddata',()=>{if(tok!==seq)return;if(roomOn)nx.play().catch(()=>{});nx.classList.add('show');const old=vids[front];old.classList.remove('show');setTimeout(()=>old.pause(),460);front=1-front},{once:true});
   nx.load()}
-items.forEach(b=>{b.addEventListener('mouseenter',()=>wide.matches&&activate(b.dataset.id));b.addEventListener('focus',()=>activate(b.dataset.id));b.addEventListener('click',()=>openTh(b.dataset.id,0))});
-const itIO=new IntersectionObserver(es=>{if(!wide.matches)return;for(const e of es)if(e.isIntersecting)activate(e.target.dataset.id)},{rootMargin:'-42% 0px -52% 0px'});items.forEach(b=>itIO.observe(b));
+/* the reel: on laptops the section pins, each scroll gesture moves one film, and it always settles on one */
+const work=$('work'),track=$('track'),reel=$('reel'),rail=$('rail'),pos=$('pos'),lis=items.map(b=>b.parentElement),N=items.length,PAPER0=items.findIndex(b=>b.classList.contains('pp'));
+rail.innerHTML='<i></i>'.repeat(N);const rticks=[...rail.children];
+let picker=false,stp=0,start=0,pv=-1,anim=null,quietT=0,locked=false,acc=0,lastWheel=0;
+const GAP=()=>Math.max(84,Math.min(108,innerHeight*.11));
+function layout(){picker=wide.matches&&!reduce&&matchMedia('(pointer:fine)').matches;work.classList.toggle('picker',picker);
+  if(!picker){track.style.height='';lis.forEach(li=>{li.style.transform='';li.style.opacity=''});return}
+  stp=Math.round(innerHeight*.5);const pinH=innerHeight-64;track.style.height=(pinH+(N-1)*stp)+'px';
+  start=track.getBoundingClientRect().top+scrollY-64;pv=-1;render()}
+const progress=()=>(scrollY-start)/stp;
+function render(){if(!picker)return;const p=Math.max(-.6,Math.min(N-1+.6,progress()));if(Math.abs(p-pv)<.001)return;pv=p;const g=GAP();
+  lis.forEach((li,i)=>{const d=i-p,a=Math.abs(d);li.style.transform='translateY(calc(-50% + '+(d*g).toFixed(1)+'px)) scale('+(1-Math.min(.16,a*.055)).toFixed(3)+')';li.style.transformOrigin='left center';li.style.opacity=Math.max(0,1-a*.34).toFixed(3);li.style.visibility=a>3.2?'hidden':''});
+  const k=Math.max(0,Math.min(N-1,Math.round(p)));rticks.forEach((t,i)=>t.classList.toggle('on',i===k));
+  pos.textContent=k<PAPER0?'Products and agents, '+(k+1)+' of '+PAPER0:'Papers, '+(k-PAPER0+1)+' of '+(N-PAPER0);
+  activate(items[k].dataset.id)}
+function glide(i,ms){const to=start+i*stp,from=scrollY,t0=performance.now(),D=ms||720;cancelAnimationFrame(anim);locked=true;
+  const ease=t=>1-Math.pow(1-t,4);
+  const f=now=>{const t=Math.min(1,(now-t0)/D);scrollTo({top:from+(to-from)*ease(t),behavior:'instant'});if(t<1)anim=requestAnimationFrame(f);else{anim=null;locked=false}};anim=requestAnimationFrame(f)}
+addEventListener('wheel',e=>{if(!picker||th.open||e.ctrlKey)return;const p=progress(),dy=e.deltaMode===1?e.deltaY*32:e.deltaY;if(!dy)return;
+  const down=dy>0,t=down?Math.floor(p+.02)+1:Math.ceil(p-.02)-1;
+  if(p<-1||p>N||t<0||t>N-1)return;
+  e.preventDefault();const now=performance.now();
+  if(locked||now-lastWheel<170&&quietT>now){lastWheel=now;quietT=now+170;return}
+  lastWheel=now;acc+=dy;
+  if(Math.abs(acc)<38)return;
+  acc=0;quietT=now+170;glide(t)},{passive:false});
+let settleT=0;
+addEventListener('scroll',()=>{requestAnimationFrame(render);if(!picker||locked)return;clearTimeout(settleT);settleT=setTimeout(()=>{const p=progress();if(p>-.25&&p<N-1.02){const i=Math.max(0,Math.round(p));if(Math.abs(p-i)>.01)glide(i,420)}},140)},{passive:true});
+items.forEach((b,i)=>{
+  b.addEventListener('mouseenter',()=>{if(wide.matches&&!picker)activate(b.dataset.id)});
+  b.addEventListener('focus',()=>{if(picker){if(Math.round(progress())!==i)glide(i,520)}else activate(b.dataset.id)});
+  b.addEventListener('click',()=>{if(picker&&Math.round(progress())!==i){glide(i,620);return}openTh(b.dataset.id,0)})});
+const itIO=new IntersectionObserver(es=>{if(!wide.matches||picker)return;for(const e of es)if(e.isIntersecting)activate(e.target.dataset.id)},{rootMargin:'-42% 0px -52% 0px'});items.forEach(b=>itIO.observe(b));
+addEventListener('resize',()=>{clearTimeout(layout.t);layout.t=setTimeout(layout,120)});wide.addEventListener('change',layout);
+document.fonts&&document.fonts.ready.then(layout);addEventListener('load',layout);layout();
 new IntersectionObserver(es=>{roomOn=es[0].isIntersecting;if(roomOn){if(!cur)activate('relay');const v=vids[front];if(!reduce&&v.src)v.play().catch(()=>{})}else vids.forEach(v=>v.pause())},{rootMargin:'200px 0px'}).observe($('work'));
 scr.addEventListener('click',()=>cur&&openTh(cur,0));scr.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&cur){e.preventDefault();openTh(cur,0)}});
 $('sFilm').addEventListener('click',()=>cur&&openTh(cur,0));
