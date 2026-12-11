@@ -483,7 +483,8 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:clamp(28px,5vh,48px) 0}
 .mail a{font-size:clamp(19px,5.4vw,48px);font-weight:700;font-stretch:84%;letter-spacing:-.01em;text-decoration-thickness:2px;text-underline-offset:8px;overflow-wrap:anywhere}
 .outs{display:flex;flex-wrap:wrap;gap:10px}
-.giant{margin:clamp(40px,8vh,90px) 0 calc(-.2em);font-size:clamp(48px,21vw,360px);line-height:.8;font-weight:850;font-stretch:125%;letter-spacing:-.055em;color:#1b2669;white-space:nowrap;user-select:none;text-align:center}
+.giant{margin:clamp(40px,8vh,90px) 0 0;padding:0 0 clamp(20px,3.5vw,44px);font-size:clamp(48px,17vw,300px);line-height:.86;font-weight:850;font-stretch:125%;letter-spacing:-.05em;color:#1b2669;white-space:nowrap;user-select:none;text-align:left}
+.giant span{display:inline-block}
 .contact{overflow:clip}
 .foot{margin-top:clamp(56px,10vh,110px);padding-top:22px;border-top:1px solid var(--nline);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--nmute)}
 </style>
@@ -493,8 +494,8 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:750;font-stretc
     <p class="mail"><a href="mailto:rnaresh23032003r@gmail.com">rnaresh23032003r@gmail.com</a><button class="btn" id="copy">Copy email</button></p>
     <div class="outs"><a class="btn" href="https://linkedin.com/in/naresh23">LinkedIn</a><a class="btn" href="https://github.com/Naresh23032003">GitHub</a><a class="btn" href="https://orcid.org/0009-0000-0735-2066">ORCID</a><a class="btn" href="resume.pdf">Résumé (PDF)</a><a class="btn" href="research/cv.pdf">Research CV (PDF)</a></div>
     <div class="foot"><p>Turn on Show receipts and every claim links to its evidence. The watch matches your words against this page without a language model, and says so when it can't help.</p><p>Updated December 2026</p></div>
+    <p class="giant" id="giant" aria-hidden="true"><span>Naresh&nbsp;R</span></p>
   </div>
-  <p class="giant" aria-hidden="true">Naresh&nbsp;R</p>
 </section>
 </main>
 
@@ -875,6 +876,13 @@ new ResizeObserver(drawGraph).observe($('commits'));
 (async()=>{if(!(crypto&&crypto.subtle)){$$('.cm code').forEach(c=>c.remove());return}let prev='';const enc=new TextEncoder();
   for(const li of [...cms].reverse()){const txt=prev+'\n'+li.querySelector('time').textContent+'\n'+li.querySelector('.msg').textContent.replace(/\s+/g,' ').trim();
     const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(txt)))].map(b=>b.toString(16).padStart(2,'0')).join('');li.querySelector('code').textContent=h.slice(0,7);li.querySelector('code').title='sha256 '+h;prev=h}})();
+
+/* ---------- the closing name: full width of the content, never under the docked watch ---------- */
+const giant=$('giant');
+function fitGiant(){const sp=giant.firstElementChild,box=giant.getBoundingClientRect(),dk=innerWidth<=600?64:84,m=Math.max(innerWidth*.02,14);
+  const right=Math.min(box.right,innerWidth-m-dk-18),avail=right-box.left;if(avail<=0)return;
+  giant.style.fontSize='100px';const w=sp.getBoundingClientRect().width;if(!w)return;giant.style.fontSize=Math.min(360,Math.floor(100*avail/w))+'px'}
+addEventListener('resize',()=>{clearTimeout(fitGiant.t);fitGiant.t=setTimeout(fitGiant,120)});document.fonts&&document.fonts.ready.then(fitGiant);addEventListener('load',fitGiant);fitGiant();
 
 /* ---------- misc ---------- */
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)}
