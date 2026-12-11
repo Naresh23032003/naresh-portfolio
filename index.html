@@ -13,11 +13,11 @@
 <meta property="og:description" content="Talk to the watch, watch the films, and check every claim against its evidence.">
 <meta property="og:image" content="https://naresh-ai.com/media/relay-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.svg?v=nr2" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png?v=nr2" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon.ico?v=nr2" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=nr2">
+<link rel="manifest" href="site.webmanifest?v=nr2">
 <meta name="theme-color" content="#0a1238">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Naresh R","url":"https://naresh-ai.com/","jobTitle":"Applied AI engineer","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Madras"},{"@type":"CollegeOrUniversity","name":"Birla Institute of Technology and Science, Pilani"}],"sameAs":["https://github.com/Naresh23032003","https://linkedin.com/in/naresh23","https://orcid.org/0009-0000-0735-2066"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -776,6 +776,11 @@ function cardHTML(id){const p=P[id],demo=p.m.findIndex(x=>/demo/i.test(x[0])),li
   return '<article class="card" style="--tint:'+p.tint+'" data-id="'+id+'"><div class="ci"><p class="ck"><span class="st">'+p.st+'</span>'+esc(p.k)+'</p><h3 class="ct'+(p.t.length>14?' long':'')+'">'+esc(p.t)+'</h3><ol class="beats">'+BEATS[id].map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="cacts"><button class="btn solid" data-open="'+id+'" data-m="0">Watch the film <small>'+p.m[0][2]+'</small></button>'+(demo>0?'<button class="btn" data-open="'+id+'" data-m="'+demo+'">'+p.m[demo][0]+' <small>'+p.m[demo][2]+'</small></button>':'')+(live?'<a class="btn" href="'+live[1]+'">'+live[0]+'</a>':code?'<a class="btn" href="'+code[1]+'">'+code[0]+'</a>':'')+'</div></div><div class="cv" style="background-image:url('+psrc(p.m[0][1])+')" data-open="'+id+'" data-m="0" role="button" tabindex="0" aria-label="Open the '+esc(p.t)+' film"><video muted playsinline loop preload="none" data-src="'+vsrc(p.m[0][1])+'" aria-hidden="true"></video><span class="hint">Open the full film</span></div></article>'}
 stack.innerHTML=prod.map(cardHTML).join('')+'<article class="card papers" style="--tint:#8a97f8"><div class="ci"><p class="ck"><span class="st">Research</span>Optimisation, finance, NLP, operations</p><h3 class="ct">Four papers</h3><p class="cb">Two sole-author papers under review, a Springer Nature chapter, and a conference paper. Each has a short film.</p><div class="cacts"><a class="btn solid" href="#research">Try the capacity toy</a></div></div><div class="pgrid">'+papers.map(id=>{const p=P[id];return '<button class="pt" data-open="'+id+'" data-m="0"><span class="cv" style="background-image:url('+psrc(p.m[0][1])+')"><video muted playsinline loop preload="none" data-src="'+vsrc(p.m[0][1])+'" aria-hidden="true"></video><span class="hint">Open the film</span></span><b>'+esc(p.t)+'</b><span>'+p.st+', '+esc(p.k.split(',')[0])+'</span></button>'}).join('')+'</div></article>';
 const cards=$$('.card',stack);markClaims(stack);
+function fitTitles(){$$('.ct',stack).forEach(h=>{h.style.fontSize='';const avail=h.clientWidth;if(!avail)return;
+  const pr=document.createElement('span');pr.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';h.appendChild(pr);let mw=0;
+  for(const w of h.firstChild.textContent.split(/\s+|(?<=-)/)){pr.textContent=w;mw=Math.max(mw,pr.getBoundingClientRect().width)}pr.remove();
+  if(mw>avail){const fs=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=Math.floor(fs*avail/mw*.97)+'px'}})}
+fitTitles();document.fonts&&document.fonts.ready.then(fitTitles);addEventListener('load',fitTitles);addEventListener('resize',()=>{clearTimeout(fitTitles.t);fitTitles.t=setTimeout(fitTitles,120)});
 stack.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&!e.target.closest('a')&&!(document.body.classList.contains('rcon')&&e.target.closest('.cl')))openTh(b.dataset.open,+b.dataset.m||0)});
 stack.addEventListener('keydown',e=>{const b=e.target.closest('.cv[role=button]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTh(b.dataset.open,0)}});
 let roomOn=false,curCard=-1,snaps=[],statics=[],beatStep=0,cardTop=88,cardH=0,stOn=false;
