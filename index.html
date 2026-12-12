@@ -736,6 +736,13 @@ $('home').addEventListener('click',listen);
 $$('[data-mic]').forEach(m=>m.addEventListener('click',listen));
 function focusAsk(){if(heroVisible){const i=document.querySelector('.talk input');i&&i.focus({preventScroll:true})}else openMini()}
 
+/* the headline halves sit beside the watch: size them so the widest unbreakable phrase never runs under it */
+const hA=document.querySelector('.hA'),hB=document.querySelector('.hB');
+function fitHero(){hA.style.fontSize=hB.style.fontSize='';const base=parseFloat(getComputedStyle(hA).fontSize);let sc=1;
+  for(const el of [hA,hB]){const avail=el.clientWidth-18;if(avail<=0)continue;const pr=document.createElement('span');pr.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:inherit';el.appendChild(pr);let mw=0;
+    for(const w of el.firstChild.textContent.split(' ')){pr.textContent=w;mw=Math.max(mw,pr.getBoundingClientRect().width)}pr.remove();if(mw>avail)sc=Math.min(sc,avail/mw)}
+  if(sc<1)hA.style.fontSize=hB.style.fontSize=Math.floor(base*sc)+'px'}
+fitHero();document.fonts&&document.fonts.ready.then(fitHero);addEventListener('load',fitHero);addEventListener('resize',()=>{clearTimeout(fitHero.t);fitHero.t=setTimeout(()=>{fitHero();fly()},120)});
 /* tilt the watch toward the pointer */
 const watch=$('watch');
 if(!reduce&&matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{if(flyT>.02){hin.style.transform='';return}const r=watch.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;const tf='perspective(900px) rotateY('+(x*14).toFixed(2)+'deg) rotateX('+(-y*12).toFixed(2)+'deg)';watch.style.transform=tf;hin.style.transform=tf},{passive:true})}
